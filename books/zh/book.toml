@@ -1,0 +1,18 @@
+[book]
+title = "nlopt4r 理论讲义与软件帮助"
+description = "Pure-Rust nonlinear optimization: theory lectures and software help for nlopt4r"
+authors = ["nlopt4r contributors"]
+language = "zh"
+src = "src"
+
+[build]
+build-dir = "../../book"
+
+[output.html]
+site-url = "/nlopt4r/"
+git-repository-url = "https://github.com/qchen-fdii-cardc/nlopt4r"
+edit-url-template = "https://github.com/qchen-fdii-cardc/nlopt4r/edit/master/books/zh/src/{path}"
+default-theme = "rust"
+preferred-dark-theme = "navy"
+mathjax-support = true
+additional-js = ["lang-switch.js"]

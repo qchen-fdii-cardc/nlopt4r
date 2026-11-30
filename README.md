@@ -53,6 +53,42 @@ cargo test -p nlopt4r --doc
 These checks reject undocumented public items and broken API links, and compile
 and run the examples. Numerical behavior tests remain separate.
 
+## Theory and software help book
+
+A bilingual (中文 / English) book combines theory lectures and software help for
+every solver family. The Chinese book serves the site root and the English book
+is served under `/en/`; a menu-bar button switches to the same chapter in the
+other language:
+
+<https://www.windtunnel.cn/nlopt4r/>
+
+The book sources live in [`books/zh/src/`](books/zh/src) and
+[`books/en/src/`](books/en/src), with one mdBook per language:
+
+```sh
+cargo install mdbook --version 0.5.4 --locked
+mdbook build books/zh && mdbook build books/en
+python3 -m http.server 8000 -d book   # open http://localhost:8000/
+```
+
+For a single language, `mdbook serve books/zh` (or `books/en`) is enough; the
+language-switch button resolves when the combined site is served.
+
+Deployment is manual: open **Actions → Deploy nlopt4r book to GitHub Pages →
+Run workflow**. The workflow builds both books and publishes `book/` through
+GitHub Pages (Source: GitHub Actions; HTTPS enforced). To rehearse the build job
+locally before dispatching it, install [wrkflw](https://github.com/bahdotsh/wrkflw)
+(`cargo install wrkflw`) and run:
+
+```sh
+WRKFLW_SKIP_ACTIONS=actions/upload-pages-artifact \
+  wrkflw run --runtime emulation --job build .github/workflows/pages.yml
+```
+
+wrkflw reports a partial pass: checkout, the pinned mdBook install and both book
+builds run; the artifact upload step is skipped because its tar file lies outside
+wrkflw's emulated workspace. GitHub runs that step natively.
+
 ## Use from another Rust application or library
 
 Add a path dependency (adjust the path to your checkout):
