@@ -1,6 +1,6 @@
 # Introduction
 
-This book documents the mathematics, interface usage and measured results of **nlopt4r**, a pure-Rust nonlinear optimization library. The crate version is `0.1.0`, the minimum Rust version is 1.88, and the edition is 2024. Every solver takes dynamically sized `f64` vectors; the runtime dependencies are the Rust crates `nalgebra`, `rand` and `rand_chacha`.
+This book documents the mathematics, interface usage and measured results of **nlopt4r**, a pure-Rust nonlinear optimization library. The crate version is `1.0.0`, the minimum Rust version is 1.88, and the edition is 2024. Every solver takes dynamically sized `f64` vectors; the runtime dependencies are the Rust crates `nalgebra`, `rand` and `rand_chacha`.
 
 The book tracks source snapshot commit `6c4ce5a` (2026-11-30). All code excerpts match the public API at that snapshot.
 

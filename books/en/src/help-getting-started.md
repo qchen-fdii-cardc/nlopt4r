@@ -24,7 +24,7 @@ Add nlopt4r to the application's `Cargo.toml` as a path dependency (adjust the p
 nlopt4r = { path = "../optimization/nlopt" }
 ```
 
-The nlopt4r package version is `0.1.0` with `rust-version = "1.88"`. The repository workspace contains three members: the solver, the benchmark tool and the native comparison tool; applications depend on the solver package alone.
+The nlopt4r package version is `1.0.0` with `rust-version = "1.88"`. The repository workspace contains three members: the solver, the benchmark tool and the native comparison tool; applications depend on the solver package alone.
 
 ## 14.3 First program
 

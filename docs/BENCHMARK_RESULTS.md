@@ -120,8 +120,9 @@ The data do **not** show Rust L-BFGS beating native NLopt in objective-call cost
 - Publication dry-run succeeds and explicitly aborts upload. The pre-report
   archive contains 55 files, about 98.2 KiB compressed, with native/tooling
   directories excluded. Repeat packaging after documentation updates.
-- Licensing and MATLAB-source redistribution approval remain release blockers.
-  No license was guessed and nothing was uploaded.
+- Licensing and MATLAB-source redistribution were release blockers for this pass;
+  no license was guessed and nothing was uploaded. The later 2026-11-30 provenance
+  review and dual-license declaration are recorded in ROADMAP.md.
 
 `cargo llvm-cov -p nlopt4r --json --output-path target/coverage-full.json`
 measured **90.05% lines** (3331/3699), **93.91% functions** (262/279) and

@@ -5,9 +5,12 @@ This is a solver library, **not** a binding to the unrelated upstream NLopt C li
 
 See the [improvement roadmap](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROADMAP.md) for the proposed architecture,
 PSO/DE algorithms, benchmark suites, theory documentation and publication checklist.
-Implementation is tracked there with validated completion gates. The project is
-dual-licensed under MIT OR Apache-2.0; publication has not been performed because
-the source-provenance review remains a release blocker.
+Implementation is tracked there with validated completion gates. Version 1.0.0
+is the current crate version, dual-licensed under MIT OR Apache-2.0. A
+source-provenance review found no MATLAB source files, generated data, textbook
+text or scanned figures in the repository; implementations follow published
+mathematical descriptions and document their behavioral differences from the
+MATLAB programs.
 
 The [foundation guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/FOUNDATIONS.md) covers validated bounds, shared
 evaluation budgets, observers and the external algorithm extension example.

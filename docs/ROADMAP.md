@@ -7,8 +7,8 @@ Do not attempt to duplicate every NLopt algorithm before a first release.
 
 ## Implementation status
 
-- [ ] M0 release gate: metadata/MSRV/dry-run/consumer checks passed; license set to
-  MIT OR Apache-2.0; **blocked** on source redistribution confirmation.
+- [x] M0 release audit: metadata/MSRV/dry-run/consumer checks passed; MIT OR
+  Apache-2.0 declared; 2026-11-30 provenance review recorded in section 8.
 - [x] M1 foundation and baseline:
   - [x] Finite/fixed bounds, scaling, projection and seeded sampling.
   - [x] Public checked evaluation context, strict budgets, target/cancellation,
@@ -405,9 +405,15 @@ categories and the dual MIT OR Apache-2.0 license with LICENSE-MIT and
 LICENSE-APACHE. The maintainer selected this license on 2026-11-30. Do not
 rename the repository remote.
 
-**Release blocker:** unconfirmed redistribution rights for the MATLAB-derived
-work. The maintainer must confirm those rights; local compilation cannot
-establish them.
+### Provenance review (2026-11-30)
+
+The package and repository contain no MATLAB source files, MATLAB-generated
+data, textbook text or scanned figures. MATLAB program names appear only in the
+README correspondence table, the book cross-reference and the documented
+behavioral comparisons; the implementations follow published mathematical
+descriptions and state their differences from the reference routines in the
+README. The maintainer accepted this review and authorized the 1.0.0 release
+under MIT OR Apache-2.0.
 
 The manifest now declares Rust 1.88 after a successful locked library check with
 Rust 1.88.0. The locked nalgebra 0.34.2 declares Rust 1.87, while nlopt4r uses
@@ -461,7 +467,8 @@ No release tag or actual upload should happen until these gates are satisfied.
 
 Repeat the dry-run on the final committed source whenever metadata or package
 contents change. The earlier missing-license warning is resolved by the dual
-license declaration; redistribution confirmation remains outside Cargo's checks.
+license declaration. Cargo cannot verify provenance; the 2026-11-30 review is
+recorded in section 8.
 
 ## 9. References
 

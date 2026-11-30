@@ -1,6 +1,6 @@
 # 导言
 
-本书记录 **nlopt4r** 的数学方法、接口用法与实测结果。nlopt4r 是一个纯 Rust 的非线性优化库，crate 版本 `0.1.0`，最低 Rust 版本 1.88，使用 edition 2024。全部求解器以 `f64` 动态向量为输入，运行期依赖为 `nalgebra`、`rand` 与 `rand_chacha` 三个 Rust crate。
+本书记录 **nlopt4r** 的数学方法、接口用法与实测结果。nlopt4r 是一个纯 Rust 的非线性优化库，crate 版本 `1.0.0`，最低 Rust 版本 1.88，使用 edition 2024。全部求解器以 `f64` 动态向量为输入，运行期依赖为 `nalgebra`、`rand` 与 `rand_chacha` 三个 Rust crate。
 
 本书对应仓库源码快照 commit `6c4ce5a`（2026-11-30），全部代码摘录以该快照的公共 API 为准。
 
