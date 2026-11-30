@@ -1,8 +1,8 @@
 # 导言
 
-本书记录 **nlopt4r** 的数学方法、接口用法与实测结果。nlopt4r 是一个纯 Rust 的非线性优化库，crate 版本 `1.0.0`，最低 Rust 版本 1.88，使用 edition 2024。全部求解器以 `f64` 动态向量为输入，运行期依赖为 `nalgebra`、`rand` 与 `rand_chacha` 三个 Rust crate。
+本书记录 **nlopt4r** 的数学方法、接口用法与实测结果。nlopt4r 是一个纯 Rust 的非线性优化库，crate 版本 `1.0.1`，最低 Rust 版本 1.88，使用 edition 2024。全部求解器以 `f64` 动态向量为输入，运行期依赖为 `nalgebra`、`rand` 与 `rand_chacha` 三个 Rust crate。
 
-本书对应已发布的 1.0.0 公共 API。代码摘录、默认值与命令示例均按 1.0.0 源码核对。
+本书对应已发布的 1.0.1 公共 API。代码摘录、默认值与命令示例均按 1.0.1 源码核对。
 
 ## 发布与 API 文档
 
@@ -10,10 +10,10 @@ crate 已发布到 [crates.io](https://crates.io/crates/nlopt4r)：
 
 ```toml
 [dependencies]
-nlopt4r = "1.0.0"
+nlopt4r = "1.0.1"
 ```
 
-生成的 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。帮助章中的接口名链接到 docs.rs 上对应的条目页。
+生成的 API 文档位于 <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>。帮助章中的接口名链接到 docs.rs 上对应的条目页。
 
 ## 全书结构
 
@@ -79,4 +79,4 @@ cargo run --example global_search
 
 `rosenbrock` 使用 BFGS 最小化二维 Rosenbrock 函数；`global_search` 在三维球函数上比较 DE 与 PSO。两个示例都检查已知解或目标值，并以非零退出码报告未达到的情况。
 
-已发布的 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>；在本地可用 `cargo doc -p nlopt4r --no-deps --open` 生成同样的文档。
+已发布的 API 文档位于 <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>；在本地可用 `cargo doc -p nlopt4r --no-deps --open` 生成同样的文档。

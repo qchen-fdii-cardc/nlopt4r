@@ -6,12 +6,12 @@ differential evolution and particle swarm, nonlinear least squares, convex
 quadratic programming and nonlinear constraints. It is a solver library, **not**
 a binding to the upstream NLopt C library.
 
-Version 1.0.0 was published to [crates.io](https://crates.io/crates/nlopt4r) on
+Version 1.0.1 was published to [crates.io](https://crates.io/crates/nlopt4r) on
 2026-11-30. The crate requires Rust 1.88 (edition 2024) and is dual-licensed
 under MIT OR Apache-2.0. Runtime dependencies are the pure-Rust crates
 `nalgebra` 0.34, `rand` 0.9 and `rand_chacha` 0.9.
 
-- API documentation: <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>
+- API documentation: <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>
 - Theory and software-help book (Chinese at the root, English under `/en/`):
   <https://www.windtunnel.cn/nlopt4r/>
 - Repository and issue tracker:
@@ -21,7 +21,7 @@ under MIT OR Apache-2.0. Runtime dependencies are the pure-Rust crates
 
 ```toml
 [dependencies]
-nlopt4r = "1.0.0"
+nlopt4r = "1.0.1"
 ```
 
 For a local checkout, replace the version with a path dependency:
@@ -246,7 +246,7 @@ RUSTDOCFLAGS="-D warnings -D missing_docs" cargo doc -p nlopt4r --no-deps
 cargo test -p nlopt4r --doc
 ```
 
-As of 1.0.0, the solver package has 90 integration tests, 3 unit tests and 16
+As of 1.0.1, the solver package has 90 integration tests, 3 unit tests and 16
 doctests. The unpublished native-reference package has 10 tests and the
 benchmark tool has 28 tests; `cargo test` runs the solver package only, so use
 `cargo test --workspace` to include the tools. The native-reference tests

@@ -95,7 +95,7 @@ Each outer iteration requests one combined value/gradient evaluation; rejected t
 - `trust_region::{minimize, subproblem, TrustRegionOptions}`: see [chapter 16](help-local.md).
 - `local::{trust_region_cg, steihaug, SteihaugOptions, TrustRegionCgOptions}` and the `HessianVector` trait: see [chapter 16](help-local.md).
 - Option defaults: see [chapter 20](help-reference.md).
-- API reference (docs.rs): [`trust_region`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/index.html).
+- API reference (docs.rs): [`trust_region`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/index.html).
 
 ## References
 

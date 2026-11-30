@@ -105,7 +105,7 @@ Chapter 6 covers limited-memory and matrix-free alternatives for large problems.
 - The `Method` enum and `minimize`: see [chapter 16](help-local.md).
 - The Hessian callback `Function::with_hessian`: see [chapter 15](help-callbacks.md).
 - Line-search settings `Options::line_search`: see [chapter 2](theory-line-search.md) and [chapter 20](help-reference.md).
-- API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html), [`Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Options.html).
+- API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Method.html), [`Options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Options.html).
 
 ## References
 

@@ -98,7 +98,7 @@ This entry performs a single KKT solve and records 1 objective evaluation.
 - `QuadraticProgram`, `minimize`, `equality_constrained`: see [chapter 18](help-ls-qp.md).
 - `QuadraticSolution` fields and KKT diagnostics: see [chapter 20](help-reference.md).
 - Sign conventions for constraint multipliers: see [chapter 1](theory-problem.md).
-- API reference (docs.rs): [`quadratic`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/index.html).
+- API reference (docs.rs): [`quadratic`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/index.html).
 
 ## References
 

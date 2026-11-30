@@ -21,7 +21,7 @@ impl<'a, P: Evaluator + ?Sized> EvaluationContext<'a, P> {
 }
 ```
 
-docs.rs API：[`EvaluationContext`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationContext.html)、[`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html)、[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html)、[`EvaluatedPoint`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluatedPoint.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html)。
+docs.rs API：[`EvaluationContext`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.EvaluationContext.html)、[`BudgetOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.BudgetOptions.html)、[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.EvaluationCounts.html)、[`EvaluatedPoint`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.EvaluatedPoint.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/enum.SearchTermination.html)。
 
 调用语义：
 
@@ -73,7 +73,7 @@ pub type Observer<'a> =
     dyn for<'b> FnMut(&EvaluationEvent<'b>) -> Result<Control, EvaluationError> + 'a;
 ```
 
-docs.rs API：[`Control`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.Control.html)、[`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationEvent.html)、[`Observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/type.Observer.html)。
+docs.rs API：[`Control`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/enum.Control.html)、[`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.EvaluationEvent.html)、[`Observer`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/type.Observer.html)。
 
 `failure(source)` 在已有最佳点时把错误包装为 `Error::SearchFailure { source, last_point, evaluations }`，保留检查点。
 
@@ -116,7 +116,7 @@ impl Bounds {
 }
 ```
 
-docs.rs API：[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html)。
+docs.rs API：[`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html)。
 
 约定：
 
@@ -135,7 +135,7 @@ docs.rs API：[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bo
 
 RNG 重导出：`utils::ChaCha8Rng`、`utils::Rng`、`utils::SeedableRng`。全局算法用 `ChaCha8Rng::seed_from_u64(seed)` 创建可复现流。
 
-docs.rs API：[`validate_slice`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.validate_slice.html)、[`solve_dense`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.solve_dense.html)、[`directional_difference`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.directional_difference.html)、[`ChaCha8Rng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/struct.ChaCha8Rng.html)、[`Rng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/trait.Rng.html)、[`SeedableRng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/trait.SeedableRng.html)。
+docs.rs API：[`validate_slice`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/fn.validate_slice.html)、[`solve_dense`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/fn.solve_dense.html)、[`directional_difference`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/fn.directional_difference.html)、[`ChaCha8Rng`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/struct.ChaCha8Rng.html)、[`Rng`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/trait.Rng.html)、[`SeedableRng`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/trait.SeedableRng.html)。
 
 ## 21.5 自定义有界模式搜索
 

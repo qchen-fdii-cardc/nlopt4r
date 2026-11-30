@@ -31,7 +31,7 @@ pub struct Constraints {
 }
 ```
 
-docs.rs API：[`Constraints`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.Constraints.html)。
+docs.rs API：[`Constraints`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.Constraints.html)。
 
 构造函数：
 
@@ -58,7 +58,7 @@ pub trait ConstrainedProblem: Evaluator {
 }
 ```
 
-docs.rs API：[`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/trait.ConstrainedProblem.html)。
+docs.rs API：[`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/trait.ConstrainedProblem.html)。
 
 - 目标值/梯度来自 `Evaluator` 或 `Objective` 适配器；
 - `lagrangian_hessian` 返回 \\(L\\) 的 Hessian，两个精确 Hessian 方法要求该值；
@@ -66,7 +66,7 @@ docs.rs API：[`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/const
 
 ## 19.3 入口与选项
 
-docs.rs API：[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/enum.Method.html)、[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.minimize.html)、[`augmented_lagrangian`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.augmented_lagrangian.html)、[`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedOptions.html)、[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html)。
+docs.rs API：[`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/enum.Method.html)、[`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/fn.minimize.html)、[`augmented_lagrangian`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/fn.augmented_lagrangian.html)、[`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedOptions.html)、[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedSolution.html)。
 
 | 入口 | 算法 | 约束类型 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ pub fn sqp_with_restoration<P: ConstrainedProblem + ?Sized>(
 ) -> Result<SqpSolution, SqpError>
 ```
 
-docs.rs API：[`sqp_with_restoration`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.sqp_with_restoration.html)、[`SqpOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpOptions.html)、[`SqpSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpSolution.html)、[`SqpError`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpError.html)、[`RestorationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.RestorationEvent.html)。
+docs.rs API：[`sqp_with_restoration`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/fn.sqp_with_restoration.html)、[`SqpOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpOptions.html)、[`SqpSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpSolution.html)、[`SqpError`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpError.html)、[`RestorationEvent`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.RestorationEvent.html)。
 
 线性化 QP 不可行时进入仅约束的恢复阶段：
 
@@ -166,7 +166,7 @@ pub struct SqpSolution {
 
 ## 19.5 结果判读
 
-docs.rs API：[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html)。
+docs.rs API：[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedSolution.html)。
 
 `ConstrainedSolution` 字段：
 

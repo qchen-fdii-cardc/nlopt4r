@@ -1,24 +1,24 @@
 # 20. 选项、报告与错误参考
 
-本章把全部公开选项的默认值与报告字段汇总为查阅表。各入口的用法见第 14–19 章，数学定义见第一部分对应章节。已发布的 API 参考：<https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
+本章把全部公开选项的默认值与报告字段汇总为查阅表。各入口的用法见第 14–19 章，数学定义见第一部分对应章节。已发布的 API 参考：<https://docs.rs/nlopt4r/1.0.1/nlopt4r/>。
 
 ## 20.1 模块地图
 
 | 模块 | 内容 |
 | --- | --- |
-| [根](https://docs.rs/nlopt4r/1.0.0/nlopt4r/) | `Vector`、`Matrix`、`Objective`、`Evaluator`、`Function`、`ValueOnly`、`value_only`、`Bounds`、`EvaluationCounts`、`StopOptions`、`TerminationReason`、`Tolerance`、`EvaluationError`、`Solution`、`Status`、`Error`、`minimize`、`Method`、`Options` |
-| [`line_search`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/index.html) | `armijo`、`minimize_scalar`、`minimize_scalar_with_options`、`ScalarMethod`、`ScalarOptions`、`ScalarSolution` |
-| [`local`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/index.html) | `lbfgs`、`newton_cg`、`trust_region_cg`、`steihaug`、`strong_wolfe`、`HessianVector`、`SteihaugTermination` |
-| [`bounded`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/index.html) | `projected_gradient`、`projected_gradient_norm` |
-| [`trust_region`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/index.html) | 稠密牛顿信赖域 `minimize`、`subproblem`，并重导出 Steihaug 族 |
-| [`problem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/index.html) | `Bounds`（构造、投影、单位盒映射、抽样） |
-| [`derivative_free`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/index.html) | `pattern_search`、`nelder_mead` |
-| [`global`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/index.html) | `differential_evolution`、`particle_swarm` 及观察者变体 |
-| [`least_squares`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/index.html) | `LeastSquares`、两个 LM 入口 |
-| [`quadratic`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/index.html) | `QuadraticProgram`、`minimize`、`equality_constrained` |
-| [`constrained`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/index.html) | `ConstrainedProblem`、`Constraints`、SQP/PHR 入口 |
-| [`core`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/index.html) | `EvaluationContext`、`BudgetOptions`、`EvaluatedPoint`、`Control`、`EvaluationEvent`、`Observer`、`SearchTermination` |
-| [`utils`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/index.html) | `validate_slice`、`solve_dense`、`directional_difference`、RNG 重导出 |
+| [根](https://docs.rs/nlopt4r/1.0.1/nlopt4r/) | `Vector`、`Matrix`、`Objective`、`Evaluator`、`Function`、`ValueOnly`、`value_only`、`Bounds`、`EvaluationCounts`、`StopOptions`、`TerminationReason`、`Tolerance`、`EvaluationError`、`Solution`、`Status`、`Error`、`minimize`、`Method`、`Options` |
+| [`line_search`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/index.html) | `armijo`、`minimize_scalar`、`minimize_scalar_with_options`、`ScalarMethod`、`ScalarOptions`、`ScalarSolution` |
+| [`local`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/index.html) | `lbfgs`、`newton_cg`、`trust_region_cg`、`steihaug`、`strong_wolfe`、`HessianVector`、`SteihaugTermination` |
+| [`bounded`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/bounded/index.html) | `projected_gradient`、`projected_gradient_norm` |
+| [`trust_region`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/index.html) | 稠密牛顿信赖域 `minimize`、`subproblem`，并重导出 Steihaug 族 |
+| [`problem`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/index.html) | `Bounds`（构造、投影、单位盒映射、抽样） |
+| [`derivative_free`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/derivative_free/index.html) | `pattern_search`、`nelder_mead` |
+| [`global`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/global/index.html) | `differential_evolution`、`particle_swarm` 及观察者变体 |
+| [`least_squares`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/least_squares/index.html) | `LeastSquares`、两个 LM 入口 |
+| [`quadratic`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/index.html) | `QuadraticProgram`、`minimize`、`equality_constrained` |
+| [`constrained`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/index.html) | `ConstrainedProblem`、`Constraints`、SQP/PHR 入口 |
+| [`core`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/index.html) | `EvaluationContext`、`BudgetOptions`、`EvaluatedPoint`、`Control`、`EvaluationEvent`、`Observer`、`SearchTermination` |
+| [`utils`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/index.html) | `validate_slice`、`solve_dense`、`directional_difference`、RNG 重导出 |
 
 各模块页列出其函数、结构体、trait 与枚举。
 
@@ -46,7 +46,7 @@
 
 `ScalarOptions`：`interval_tolerance = {absolute: 1e-8, relative: sqrt(ε)}`。
 
-docs.rs API：[`StopOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.StopOptions.html)、[`Tolerance`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Tolerance.html)、[`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html)、[`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ArmijoOptions.html)、[`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html)、[`ScalarOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarOptions.html)。
+docs.rs API：[`StopOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.StopOptions.html)、[`Tolerance`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Tolerance.html)、[`BudgetOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.BudgetOptions.html)、[`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ArmijoOptions.html)、[`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html)、[`ScalarOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ScalarOptions.html)。
 
 ## 20.3 各求解器选项
 
@@ -83,7 +83,7 @@ docs.rs API：[`StopOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.StopO
 
 各求解器选项类型公开 `validate()`：`LbfgsOptions`、`NewtonCgOptions`、`StrongWolfeOptions`、`SteihaugOptions`、`TrustRegionCgOptions`、`derivative_free::Options`。入口在首次回调之前调用该检查，覆盖预算、越界参数与容差。
 
-docs.rs API：[`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs/struct.LbfgsOptions.html)、[`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html)、[`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.SteihaugOptions.html)、[`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html)、[`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/struct.TrustRegionOptions.html)、[`LmOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/struct.LmOptions.html)、[`derivative_free::Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Options.html)、[`DeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.DeOptions.html)、[`PsoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.PsoOptions.html)、[`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedOptions.html)、[`SqpOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpOptions.html)。
+docs.rs API：[`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/lbfgs/struct.LbfgsOptions.html)、[`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html)、[`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.SteihaugOptions.html)、[`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html)、[`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/struct.TrustRegionOptions.html)、[`LmOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/least_squares/struct.LmOptions.html)、[`derivative_free::Options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/derivative_free/struct.Options.html)、[`DeOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/global/struct.DeOptions.html)、[`PsoOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/global/struct.PsoOptions.html)、[`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedOptions.html)、[`SqpOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpOptions.html)。
 
 ## 20.4 报告类型
 
@@ -108,7 +108,7 @@ docs.rs API：[`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs
 | QP | KKT 驻点范数 |
 | 标量搜索 | 不评估梯度，错误检查点中为 NaN |
 
-docs.rs API：[`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html)、[`GlobalSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.GlobalSolution.html)、[`derivative_free::Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Solution.html)、[`ScalarSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarSolution.html)、[`QuadraticSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/struct.QuadraticSolution.html)、[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html)、[`SqpSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpSolution.html)。
+docs.rs API：[`Solution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Solution.html)、[`GlobalSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/global/struct.GlobalSolution.html)、[`derivative_free::Solution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/derivative_free/struct.Solution.html)、[`ScalarSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ScalarSolution.html)、[`QuadraticSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/struct.QuadraticSolution.html)、[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedSolution.html)、[`SqpSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpSolution.html)。
 
 ## 20.5 状态枚举
 
@@ -129,7 +129,7 @@ docs.rs API：[`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution
 
 `SearchTermination`（值域方法）：`TargetReached`、`MaxEvaluations`、`MaxIterations`、`Stagnated`、`Cancelled`。
 
-docs.rs API：[`Status`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Status.html)、[`TerminationReason`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.TerminationReason.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html)。
+docs.rs API：[`Status`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Status.html)、[`TerminationReason`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.TerminationReason.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/enum.SearchTermination.html)。
 
 ## 20.6 评估计数
 
@@ -147,7 +147,7 @@ docs.rs API：[`Status`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Status.html)
 
 值/梯度联合请求在两个类别各计一次。只有 `objective` 消耗 `max_evaluations`。
 
-docs.rs API：[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html)。
+docs.rs API：[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.EvaluationCounts.html)。
 
 ## 20.7 错误与恢复
 
@@ -199,7 +199,7 @@ match minimize(&problem, &Vector::from_element(1, 1.0), Method::Bfgs, &Options::
 - 检查点是完整评估过的状态，用作重启初值；预算耗尽时未必是见过的最小目标点；
 - `Evaluation` 的 `operation` 取值：`"objective"`、`"gradient"`、`"Hessian"`、`"residuals"`、`"Jacobian"`、`"constraints"`、`"observer"`。
 
-docs.rs API：[`Error`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Error.html)。
+docs.rs API：[`Error`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Error.html)。
 
 ## 20.8 配置迁移
 

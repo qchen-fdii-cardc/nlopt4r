@@ -111,7 +111,7 @@ $$
 - `StopOptions`、`Tolerance`、`EvaluationCounts`：见[第 20 章](help-reference.md)。
 - 错误处理示例与恢复方法：见[第 20 章](help-reference.md)。
 - 各求解器族的默认值：见[第 16–19 章](help-local.md)。
-- docs.rs API：[`StopOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.StopOptions.html)、[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html)、[`Error`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Error.html)。
+- docs.rs API：[`StopOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.StopOptions.html)、[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.EvaluationCounts.html)、[`Error`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Error.html)。
 
 ## 参考
 

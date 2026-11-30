@@ -1,6 +1,6 @@
 # 22. Validation, Benchmarks and Site Build
 
-This chapter collects the repository check commands, benchmark runs and the build/release flow of this book. The published crate is <https://crates.io/crates/nlopt4r>, with API documentation at <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>.
+This chapter collects the repository check commands, benchmark runs and the build/release flow of this book. The published crate is <https://crates.io/crates/nlopt4r>, with API documentation at <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>.
 
 ## 22.1 Routine checks
 
@@ -20,7 +20,7 @@ cargo test -p nlopt4r --doc
 - the rustdoc check rejects missing documentation and broken links;
 - doctests compile and run the public examples.
 
-Current 1.0.0 counts: 90 solver integration tests, 3 solver unit tests, 16 solver doctests, 10 native comparisons and 28 benchmark-tool tests. The extension example has no tests. The historical 118-test baseline for an earlier revision is recorded in `docs/BENCHMARK_RESULTS.md`.
+Current 1.0.1 counts: 90 solver integration tests, 3 solver unit tests, 16 solver doctests, 10 native comparisons and 28 benchmark-tool tests. The extension example has no tests. The historical 118-test baseline for an earlier revision is recorded in `docs/BENCHMARK_RESULTS.md`.
 
 ## 22.2 Native comparison and NIST
 

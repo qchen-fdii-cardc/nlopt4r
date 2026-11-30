@@ -105,7 +105,7 @@ $$
 - `Method` 枚举与 `minimize`：见[第 16 章](help-local.md)。
 - Hessian 回调 `Function::with_hessian`：见[第 15 章](help-callbacks.md)。
 - 线搜索参数 `Options::line_search`：见[第 2 章](theory-line-search.md)与[第 20 章](help-reference.md)。
-- docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html)、[`Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Options.html)。
+- docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Method.html)、[`Options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Options.html)。
 
 ## 参考
 

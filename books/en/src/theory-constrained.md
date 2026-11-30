@@ -154,7 +154,7 @@ The convergence test checks stationarity, feasibility and complementarity togeth
 - `Constraints` constructors and the `ConstrainedProblem` trait: see [chapter 19](help-constrained.md).
 - `SqpOptions`, `SqpSolution`, `SqpError` and `RestorationEvent`: see [chapter 19](help-constrained.md).
 - Line search and budgets: see [chapter 2](theory-line-search.md) and [chapter 12](theory-stopping.md).
-- API reference (docs.rs): [`constrained`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/index.html).
+- API reference (docs.rs): [`constrained`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/index.html).
 
 ## References
 

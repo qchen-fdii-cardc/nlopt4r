@@ -130,7 +130,7 @@ $$
 - 报告结构 `Solution`、`Status`、`TerminationReason`：见[第 20 章](help-reference.md)。
 - 箱约束与投影：见[第 16 章](help-local.md)与[第 21 章](help-extension.md)。
 - 约束诊断与乘子：见[第 19 章](help-constrained.md)。
-- docs.rs API：[`Objective`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Objective.html)、[`Evaluator`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Evaluator.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html)、[`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html)。
+- docs.rs API：[`Objective`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trait.Objective.html)、[`Evaluator`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trait.Evaluator.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html)、[`Solution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Solution.html)。
 
 ## 参考
 

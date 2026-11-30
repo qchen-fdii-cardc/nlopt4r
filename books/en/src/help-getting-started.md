@@ -21,10 +21,10 @@ Add nlopt4r to the application's `Cargo.toml` from crates.io:
 
 ```toml
 [dependencies]
-nlopt4r = "1.0.0"
+nlopt4r = "1.0.1"
 ```
 
-The crate page is <https://crates.io/crates/nlopt4r>, and the generated API reference for 1.0.0 is <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>.
+The crate page is <https://crates.io/crates/nlopt4r>, and the generated API reference for 1.0.1 is <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>.
 
 For a local checkout, use a path dependency instead (adjust the path):
 
@@ -33,7 +33,7 @@ For a local checkout, use a path dependency instead (adjust the path):
 nlopt4r = { path = "../optimization/nlopt" }
 ```
 
-The nlopt4r package version is `1.0.0` with `rust-version = "1.88"`. The repository workspace contains four members: the solver, the benchmark tool, the native comparison tool and the extension example; applications depend on the solver package alone.
+The nlopt4r package version is `1.0.1` with `rust-version = "1.88"`. The repository workspace contains four members: the solver, the benchmark tool, the native comparison tool and the extension example; applications depend on the solver package alone.
 
 ## 14.3 First program
 
@@ -101,7 +101,7 @@ Standard reading flow: read `status`; with `Converged`, use `x` and `value`; wit
 
 ## 14.6 API documentation: docs.rs and local
 
-The published 1.0.0 API reference is at <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>. To generate the same documentation from a checkout:
+The published 1.0.1 API reference is at <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>. To generate the same documentation from a checkout:
 
 ```sh
 cargo doc -p nlopt4r --no-deps --open

@@ -130,7 +130,7 @@ The first-order test confirms a stationary point within the supplied tolerance; 
 - Report structures `Solution`, `Status`, `TerminationReason`: see [chapter 20](help-reference.md).
 - Box constraints and projection: see [chapter 16](help-local.md) and [chapter 21](help-extension.md).
 - Constraint diagnostics and multipliers: see [chapter 19](help-constrained.md).
-- API pages (docs.rs): [`Objective`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Objective.html), [`Evaluator`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Evaluator.html), [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html), [`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html).
+- API pages (docs.rs): [`Objective`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trait.Objective.html), [`Evaluator`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trait.Evaluator.html), [`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html), [`Solution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Solution.html).
 
 ## References
 

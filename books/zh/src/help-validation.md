@@ -1,6 +1,6 @@
 # 22. 验证、基准与站点构建
 
-本章汇总仓库的检查命令、基准运行方式与本书的构建/发布流程。已发布的 crate 位于 <https://crates.io/crates/nlopt4r>，API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
+本章汇总仓库的检查命令、基准运行方式与本书的构建/发布流程。已发布的 crate 位于 <https://crates.io/crates/nlopt4r>，API 文档位于 <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>。
 
 ## 22.1 日常检查
 
@@ -20,7 +20,7 @@ cargo test -p nlopt4r --doc
 - rustdoc 检查拒绝缺失文档与失效链接；
 - doctest 编译并运行公开示例。
 
-当前 1.0.0 计数：求解器集成测试 90 条、求解器单元测试 3 条、求解器 doctest 16 条、原生对照 10 条、基准工具测试 28 条。扩展示例没有测试。早期版本的 118 条历史基线记录在 `docs/BENCHMARK_RESULTS.md`。
+当前 1.0.1 计数：求解器集成测试 90 条、求解器单元测试 3 条、求解器 doctest 16 条、原生对照 10 条、基准工具测试 28 条。扩展示例没有测试。早期版本的 118 条历史基线记录在 `docs/BENCHMARK_RESULTS.md`。
 
 ## 22.2 原生对照与 NIST
 

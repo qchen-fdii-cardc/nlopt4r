@@ -95,7 +95,7 @@ $$
 - `trust_region::{minimize, subproblem, TrustRegionOptions}`：见[第 16 章](help-local.md)。
 - `local::{trust_region_cg, steihaug, SteihaugOptions, TrustRegionCgOptions}` 与 `HessianVector` 特征：见[第 16 章](help-local.md)。
 - 选项默认值汇总：见[第 20 章](help-reference.md)。
-- docs.rs API：[`trust_region`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/index.html)。
+- docs.rs API：[`trust_region`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/index.html)。
 
 ## 参考
 

@@ -2,7 +2,7 @@
 
 The nlopt4r solvers read objective values, gradients, Hessians, residuals and constraints through one callback interface family. This chapter lists the three interfaces, their adapters and the output validation rules.
 
-API reference (docs.rs): [`Objective`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Objective.html), [`Evaluator`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Evaluator.html), [`Function`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Function.html), [`ValueOnly`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.ValueOnly.html), [`value_only`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.value_only.html), [`EvaluationError`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationError.html), [`Vector`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/type.Vector.html), [`Matrix`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/type.Matrix.html).
+API reference (docs.rs): [`Objective`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trait.Objective.html), [`Evaluator`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trait.Evaluator.html), [`Function`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Function.html), [`ValueOnly`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.ValueOnly.html), [`value_only`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.value_only.html), [`EvaluationError`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.EvaluationError.html), [`Vector`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/type.Vector.html), [`Matrix`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/type.Matrix.html).
 
 ## 15.1 Type aliases
 

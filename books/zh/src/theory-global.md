@@ -122,7 +122,7 @@ $$
 - `DeOptions`、`PsoOptions`、`differential_evolution`、`particle_swarm`：见[第 17 章](help-global.md)。
 - 观察者与 `EvaluationContext`：见[第 21 章](help-extension.md)。
 - 基准协议与实测结果：见[第 13 章](theory-benchmarking.md)。
-- docs.rs API：[`global`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/index.html)。
+- docs.rs API：[`global`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/global/index.html)。
 
 ## 参考
 

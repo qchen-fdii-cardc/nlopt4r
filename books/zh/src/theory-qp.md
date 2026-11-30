@@ -98,7 +98,7 @@ $$
 - `QuadraticProgram`、`minimize`、`equality_constrained`：见[第 18 章](help-ls-qp.md)。
 - `QuadraticSolution` 字段与 KKT 诊断：见[第 20 章](help-reference.md)。
 - 约束乘子的符号约定：见[第 1 章](theory-problem.md)。
-- docs.rs API：[`quadratic`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/index.html)。
+- docs.rs API：[`quadratic`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/index.html)。
 
 ## 参考
 

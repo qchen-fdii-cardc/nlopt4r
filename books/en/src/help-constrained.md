@@ -31,7 +31,7 @@ pub struct Constraints {
 }
 ```
 
-API page (docs.rs): [`Constraints`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.Constraints.html).
+API page (docs.rs): [`Constraints`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.Constraints.html).
 
 Constructors:
 
@@ -58,7 +58,7 @@ pub trait ConstrainedProblem: Evaluator {
 }
 ```
 
-API page (docs.rs): [`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/trait.ConstrainedProblem.html).
+API page (docs.rs): [`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/trait.ConstrainedProblem.html).
 
 - objective values and gradients come from `Evaluator` or the `Objective` adapter;
 - `lagrangian_hessian` returns the Hessian of \\(L\\), and both exact-Hessian methods require it;
@@ -66,7 +66,7 @@ API page (docs.rs): [`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r
 
 ## 19.3 Entries and options
 
-API pages (docs.rs): [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/enum.Method.html), [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.minimize.html), [`augmented_lagrangian`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.augmented_lagrangian.html), [`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedOptions.html), [`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html).
+API pages (docs.rs): [`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/enum.Method.html), [`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/fn.minimize.html), [`augmented_lagrangian`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/fn.augmented_lagrangian.html), [`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedOptions.html), [`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedSolution.html).
 
 | Entry | Algorithm | Constraint types |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ pub fn sqp_with_restoration<P: ConstrainedProblem + ?Sized>(
 ) -> Result<SqpSolution, SqpError>
 ```
 
-API pages (docs.rs): [`sqp_with_restoration`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.sqp_with_restoration.html), [`SqpOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpOptions.html), [`SqpSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpSolution.html), [`SqpError`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpError.html), [`RestorationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.RestorationEvent.html).
+API pages (docs.rs): [`sqp_with_restoration`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/fn.sqp_with_restoration.html), [`SqpOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpOptions.html), [`SqpSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpSolution.html), [`SqpError`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.SqpError.html), [`RestorationEvent`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.RestorationEvent.html).
 
 An infeasible linearized QP starts a constraint-only restoration phase:
 
@@ -166,7 +166,7 @@ Failures return `SqpError`:
 
 ## 19.5 Reading results
 
-API page (docs.rs): [`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html).
+API page (docs.rs): [`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/constrained/struct.ConstrainedSolution.html).
 
 `ConstrainedSolution` fields:
 

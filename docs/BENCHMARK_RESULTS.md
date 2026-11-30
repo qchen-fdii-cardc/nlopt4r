@@ -113,7 +113,7 @@ The data do **not** show Rust L-BFGS beating native NLopt in objective-call cost
 At the baseline revision, stable and Rust 1.88.0 workspace tests passed: 90
 solver integration tests, three solver unit tests, one doctest, ten native
 comparisons and 14 tooling tests (118 total). Those counts are historical; the
-current 1.0.0 release has 90 solver integration tests, 3 unit tests, 16
+the 1.0.0 release has 90 solver integration tests, 3 unit tests, 16
 doctests, 10 native comparisons and 28 benchmark-tool tests. The extension
 example has no tests, and default `cargo test` runs the solver package only.
 

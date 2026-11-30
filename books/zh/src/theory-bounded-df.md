@@ -85,7 +85,7 @@ $$
 - `bounded::projected_gradient` 与 `Bounds`：见[第 16 章](help-local.md)与[第 21 章](help-extension.md)。
 - `derivative_free::{pattern_search, nelder_mead, Options}`：见[第 17 章](help-global.md)。
 - `SearchTermination` 枚举：见[第 20 章](help-reference.md)。
-- docs.rs API：[`projected_gradient`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/fn.projected_gradient.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html)。
+- docs.rs API：[`projected_gradient`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/bounded/fn.projected_gradient.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html)。
 
 ## 参考
 

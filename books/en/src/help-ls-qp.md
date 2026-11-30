@@ -25,7 +25,7 @@ pub trait LeastSquares {
 }
 ```
 
-API page (docs.rs): [`LeastSquares`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/trait.LeastSquares.html).
+API page (docs.rs): [`LeastSquares`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/least_squares/trait.LeastSquares.html).
 
 A `(residuals, jacobian)` closure tuple implements the trait automatically. The residual count \\(m\\) stays fixed and positive during a solve, and all outputs are finite.
 
@@ -48,7 +48,7 @@ pub fn levenberg_marquardt_with_options<P: LeastSquares + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`levenberg_marquardt`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/fn.levenberg_marquardt.html), [`levenberg_marquardt_with_options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/fn.levenberg_marquardt_with_options.html), [`LmOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/struct.LmOptions.html).
+API pages (docs.rs): [`levenberg_marquardt`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/least_squares/fn.levenberg_marquardt.html), [`levenberg_marquardt_with_options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/least_squares/fn.levenberg_marquardt_with_options.html), [`LmOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/least_squares/struct.LmOptions.html).
 
 `LmOptions` defaults:
 
@@ -102,7 +102,7 @@ pub struct QuadraticProgram {
 }
 ```
 
-API page (docs.rs): [`QuadraticProgram`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/struct.QuadraticProgram.html).
+API page (docs.rs): [`QuadraticProgram`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/struct.QuadraticProgram.html).
 
 Objective and constraints:
 
@@ -129,7 +129,7 @@ pub fn equality_constrained(
 ) -> Result<QuadraticSolution, Error>
 ```
 
-API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/fn.minimize.html), [`equality_constrained`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/fn.equality_constrained.html).
+API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/fn.minimize.html), [`equality_constrained`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/fn.equality_constrained.html).
 
 - `minimize`: active-set iteration; a feasible initial point enters the main loop directly, and an infeasible one first runs phase I,
 <div class="math">
@@ -141,7 +141,7 @@ $$
 - each phase receives the `max_iterations` allowance and both share the strict `max_evaluations`;
 - `equality_constrained` solves the KKT system directly, including consistent rank-deficient cases; an LU failure switches to the SVD minimum-norm solution.
 
-API page (docs.rs): [`QuadraticSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/struct.QuadraticSolution.html).
+API page (docs.rs): [`QuadraticSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/struct.QuadraticSolution.html).
 
 `QuadraticSolution` fields:
 

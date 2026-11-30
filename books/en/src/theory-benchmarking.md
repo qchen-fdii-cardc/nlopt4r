@@ -117,14 +117,14 @@ Historical baseline at the recorded benchmark revision:
 - 13 Criterion kernel smoke checks passed;
 - an allocation regression checks workspace scale at dimensions 512 and 2048.
 
-Current 1.0.0 counts are 90 solver integration tests, 3 unit tests, 16 doctests, 10 native comparisons and 28 benchmark-tool tests; the extension example has no tests. Coverage figures come from `cargo llvm-cov`. Branch coverage was not instrumented, so no branch-coverage percentage is claimed.
+Current 1.0.1 counts are 90 solver integration tests, 3 unit tests, 16 doctests, 10 native comparisons and 28 benchmark-tool tests; the extension example has no tests. Coverage figures come from `cargo llvm-cov`. Branch coverage was not instrumented, so no branch-coverage percentage is claimed.
 
 ## Software interface
 
 - benchmark commands, options and summaries: see [chapter 22](help-validation.md).
 - transform and noise field definitions: see `docs/BENCHMARKS.md` in the repository.
 - full record files: `tools/bench/results/*.jsonl.gz`.
-- published API reference for the benchmarked entries: <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>.
+- published API reference for the benchmarked entries: <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>.
 
 ## References
 

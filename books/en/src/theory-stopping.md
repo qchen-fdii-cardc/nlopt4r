@@ -111,7 +111,7 @@ A checkpoint is a fully evaluated accepted state with current counts. A failure 
 - `StopOptions`, `Tolerance`, `EvaluationCounts`: see [chapter 20](help-reference.md).
 - Error-handling examples and recovery methods: see [chapter 20](help-reference.md).
 - Defaults per solver family: see [chapters 16–19](help-local.md).
-- API pages (docs.rs): [`StopOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.StopOptions.html), [`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html), [`Error`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Error.html).
+- API pages (docs.rs): [`StopOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.StopOptions.html), [`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.EvaluationCounts.html), [`Error`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Error.html).
 
 ## References
 

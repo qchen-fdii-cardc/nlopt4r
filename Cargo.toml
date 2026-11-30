@@ -1,6 +1,6 @@
 [package]
 name = "nlopt4r"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Pure-Rust nonlinear optimization with local, global and constrained solvers"

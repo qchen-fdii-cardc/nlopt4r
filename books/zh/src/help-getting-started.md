@@ -21,10 +21,10 @@ cargo --version
 
 ```toml
 [dependencies]
-nlopt4r = "1.0.0"
+nlopt4r = "1.0.1"
 ```
 
-crate 页面为 <https://crates.io/crates/nlopt4r>，1.0.0 的 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
+crate 页面为 <https://crates.io/crates/nlopt4r>，1.0.1 的 API 文档位于 <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>。
 
 本地检出可改用路径依赖（路径按实际目录调整）：
 
@@ -33,7 +33,7 @@ crate 页面为 <https://crates.io/crates/nlopt4r>，1.0.0 的 API 文档位于 
 nlopt4r = { path = "../optimization/nlopt" }
 ```
 
-nlopt4r 的包版本为 `1.0.0`，`rust-version = "1.88"`。仓库工作区包含求解器、基准工具、原生对照工具与扩展示例四个成员；应用依赖只使用求解器包。
+nlopt4r 的包版本为 `1.0.1`，`rust-version = "1.88"`。仓库工作区包含求解器、基准工具、原生对照工具与扩展示例四个成员；应用依赖只使用求解器包。
 
 ## 14.3 第一个程序
 
@@ -101,7 +101,7 @@ cargo run --example global_search  # 三维球函数上的 DE/PSO 比较
 
 ## 14.6 API 文档：docs.rs 与本地生成
 
-已发布的 1.0.0 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。要在本地生成同样的文档：
+已发布的 1.0.1 API 文档位于 <https://docs.rs/nlopt4r/1.0.1/nlopt4r/>。要在本地生成同样的文档：
 
 ```sh
 cargo doc -p nlopt4r --no-deps --open

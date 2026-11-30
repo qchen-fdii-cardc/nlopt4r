@@ -62,7 +62,7 @@ Each outer iteration requests one combined value/gradient evaluation, and each l
 
 - `minimize` and the `Method` enum: see [chapter 16](help-local.md).
 - Callback interfaces: see [chapter 15](help-callbacks.md).
-- API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html).
+- API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Method.html).
 
 ## References
 

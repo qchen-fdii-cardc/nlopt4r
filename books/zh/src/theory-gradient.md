@@ -62,7 +62,7 @@ $$
 
 - `minimize` 与 `Method` 枚举：见[第 16 章](help-local.md)。
 - 回调接口：见[第 15 章](help-callbacks.md)。
-- docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html)。
+- docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Method.html)。
 
 ## 参考
 

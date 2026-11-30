@@ -13,7 +13,7 @@ pub fn minimize<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html)、[`Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Options.html)、[`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html)。
+docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Method.html)、[`Options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Options.html)、[`Solution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Solution.html)。
 
 `Method` 的取值：
 
@@ -66,7 +66,7 @@ pub fn armijo<P: Evaluator + ?Sized>(
 ) -> Result<Step, Error>
 ```
 
-docs.rs API：[`armijo`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/fn.armijo.html)、[`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ArmijoOptions.html)、[`Step`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.Step.html)。
+docs.rs API：[`armijo`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/fn.armijo.html)、[`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ArmijoOptions.html)、[`Step`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.Step.html)。
 
 - 只在起点请求一次值/梯度，后续试探点只请求值；
 - `Step` 字段：`alpha`（接受步长）、`value`（试探点值）、`evaluations`（试探次数，起点调用另计）；
@@ -92,7 +92,7 @@ pub fn projected_gradient<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-docs.rs API：[`projected_gradient`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/fn.projected_gradient.html)、[`projected_gradient_norm`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/fn.projected_gradient_norm.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html)。
+docs.rs API：[`projected_gradient`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/bounded/fn.projected_gradient.html)、[`projected_gradient_norm`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/bounded/fn.projected_gradient_norm.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html)。
 
 性质：
 
@@ -137,7 +137,7 @@ pub fn lbfgs<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-docs.rs API：[`lbfgs`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs/fn.lbfgs.html)、[`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs/struct.LbfgsOptions.html)。
+docs.rs API：[`lbfgs`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/lbfgs/fn.lbfgs.html)、[`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/lbfgs/struct.LbfgsOptions.html)。
 
 - 存储 `history_size` 组修正对，内存 \\(O(m n)\\)；
 - 外层步长使用强 Wolfe 条件，接受点的值/梯度直接复用；
@@ -192,7 +192,7 @@ pub fn newton_cg<P: HessianVector + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-docs.rs API：[`HessianVector`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/trait.HessianVector.html)、[`newton_cg`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/fn.newton_cg.html)、[`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html)。
+docs.rs API：[`HessianVector`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/trait.HessianVector.html)、[`newton_cg`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/fn.newton_cg.html)、[`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html)。
 
 - 内层截断 CG 的迭代上限为 `min(max_cg_iterations, n)`；
 - 内层终止条件 \\(\lVert r\rVert\le\texttt{cg\_tolerance}\cdot\lVert g\rVert\\)；
@@ -247,7 +247,7 @@ pub fn minimize<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-docs.rs API：[`trust_region::minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/fn.minimize.html)、[`subproblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/fn.subproblem.html)、[`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/struct.TrustRegionOptions.html)、[`TrustRegionStep`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/struct.TrustRegionStep.html)。
+docs.rs API：[`trust_region::minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/fn.minimize.html)、[`subproblem`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/fn.subproblem.html)、[`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/struct.TrustRegionOptions.html)、[`TrustRegionStep`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/struct.TrustRegionStep.html)。
 
 - 每步用特征分解全局求解二次子问题 \\(\min g^\top d+\tfrac12 d^\top B d\\)，\\(\lVert d\rVert\le\Delta\\)；
 - 比值 \\(\rho=\text{实际下降}/\text{模型下降}\\) 超过 `acceptance_threshold` 时接受；
@@ -294,7 +294,7 @@ pub fn trust_region_cg<P: HessianVector + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-docs.rs API：[`steihaug`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/fn.steihaug.html)、[`trust_region_cg`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/fn.trust_region_cg.html)、[`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.SteihaugOptions.html)、[`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html)、[`SteihaugStep`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.SteihaugStep.html)、[`SteihaugTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/enum.SteihaugTermination.html)。
+docs.rs API：[`steihaug`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/fn.steihaug.html)、[`trust_region_cg`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/fn.trust_region_cg.html)、[`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.SteihaugOptions.html)、[`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html)、[`SteihaugStep`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.SteihaugStep.html)、[`SteihaugTermination`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/enum.SteihaugTermination.html)。
 
 `SteihaugStep` 字段：`step`、`value`、`iterations`、`hessian_products`、`termination: SteihaugTermination`。内层终止原因：
 
@@ -322,7 +322,7 @@ where
     F: FnMut(f64) -> Result<(f64, Vector), Error>
 ```
 
-docs.rs API：[`strong_wolfe`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/fn.strong_wolfe.html)、[`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html)、[`StrongWolfeStep`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/struct.StrongWolfeStep.html)。
+docs.rs API：[`strong_wolfe`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/fn.strong_wolfe.html)、[`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html)、[`StrongWolfeStep`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/struct.StrongWolfeStep.html)。
 
 回调按步长返回试探点的值与梯度；接受状态 `StrongWolfeStep` 含 `alpha`、`value`、`gradient`，可直接复用。`StrongWolfeOptions` 默认：`sufficient_decrease = 1e-4`、`curvature = 0.9`、`initial_step = 1`、`maximum_step = 1e20`、`max_evaluations = 80`。
 
@@ -345,7 +345,7 @@ pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
 ) -> Result<ScalarSolution, Error>
 ```
 
-docs.rs API：[`minimize_scalar`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/fn.minimize_scalar.html)、[`minimize_scalar_with_options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/fn.minimize_scalar_with_options.html)、[`ScalarMethod`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/enum.ScalarMethod.html)、[`ScalarOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarOptions.html)、[`ScalarSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarSolution.html)。
+docs.rs API：[`minimize_scalar`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/fn.minimize_scalar.html)、[`minimize_scalar_with_options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/fn.minimize_scalar_with_options.html)、[`ScalarMethod`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/enum.ScalarMethod.html)、[`ScalarOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ScalarOptions.html)、[`ScalarSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ScalarSolution.html)。
 
 - `minimize_scalar` 为便捷入口：单一绝对区间容差与迭代上限，相对容差固定为 \\(\sqrt{\varepsilon_{\text{mach}}}\\)；
 - `minimize_scalar_with_options` 接受完整的 `ScalarOptions` 与严格目标预算；

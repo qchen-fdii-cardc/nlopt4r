@@ -13,7 +13,7 @@ pub fn minimize<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html), [`Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Options.html), [`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html).
+API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/enum.Method.html), [`Options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Options.html), [`Solution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.Solution.html).
 
 `Method` values:
 
@@ -66,7 +66,7 @@ pub fn armijo<P: Evaluator + ?Sized>(
 ) -> Result<Step, Error>
 ```
 
-API pages (docs.rs): [`armijo`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/fn.armijo.html), [`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ArmijoOptions.html), [`Step`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.Step.html).
+API pages (docs.rs): [`armijo`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/fn.armijo.html), [`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ArmijoOptions.html), [`Step`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.Step.html).
 
 - one value/gradient request at the starting point, then value-only requests at trial points;
 - `Step` fields: `alpha` (accepted step), `value` (trial value), `evaluations` (trial count, with the starting call counted separately);
@@ -92,7 +92,7 @@ pub fn projected_gradient<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`projected_gradient`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/fn.projected_gradient.html), [`projected_gradient_norm`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/fn.projected_gradient_norm.html), [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html).
+API pages (docs.rs): [`projected_gradient`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/bounded/fn.projected_gradient.html), [`projected_gradient_norm`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/bounded/fn.projected_gradient_norm.html), [`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html).
 
 Properties:
 
@@ -137,7 +137,7 @@ pub fn lbfgs<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`lbfgs`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs/fn.lbfgs.html), [`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs/struct.LbfgsOptions.html).
+API pages (docs.rs): [`lbfgs`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/lbfgs/fn.lbfgs.html), [`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/lbfgs/struct.LbfgsOptions.html).
 
 - stores `history_size` correction pairs with \\(O(m n)\\) memory;
 - outer steps use the strong Wolfe conditions, and the accepted point's value/gradient is reused directly;
@@ -192,7 +192,7 @@ pub fn newton_cg<P: HessianVector + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`HessianVector`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/trait.HessianVector.html), [`newton_cg`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/fn.newton_cg.html), [`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html).
+API pages (docs.rs): [`HessianVector`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/trait.HessianVector.html), [`newton_cg`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/fn.newton_cg.html), [`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html).
 
 - the inner truncated CG caps iterations at `min(max_cg_iterations, n)`;
 - the inner termination condition is \\(\lVert r\rVert\le\texttt{cg\_tolerance}\cdot\lVert g\rVert\\);
@@ -247,7 +247,7 @@ pub fn minimize<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`trust_region::minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/fn.minimize.html), [`subproblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/fn.subproblem.html), [`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/struct.TrustRegionOptions.html), [`TrustRegionStep`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/struct.TrustRegionStep.html).
+API pages (docs.rs): [`trust_region::minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/fn.minimize.html), [`subproblem`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/fn.subproblem.html), [`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/struct.TrustRegionOptions.html), [`TrustRegionStep`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/trust_region/struct.TrustRegionStep.html).
 
 - each step solves the quadratic subproblem \\(\min g^\top d+\tfrac12 d^\top B d\\), \\(\lVert d\rVert\le\Delta\\), globally via eigendecomposition;
 - the ratio \\(\rho=\text{actual decrease}/\text{model decrease}\\) above `acceptance_threshold` accepts the step;
@@ -294,7 +294,7 @@ pub fn trust_region_cg<P: HessianVector + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-API pages (docs.rs): [`steihaug`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/fn.steihaug.html), [`trust_region_cg`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/fn.trust_region_cg.html), [`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.SteihaugOptions.html), [`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html), [`SteihaugStep`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.SteihaugStep.html), [`SteihaugTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/enum.SteihaugTermination.html).
+API pages (docs.rs): [`steihaug`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/fn.steihaug.html), [`trust_region_cg`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/fn.trust_region_cg.html), [`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.SteihaugOptions.html), [`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html), [`SteihaugStep`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/struct.SteihaugStep.html), [`SteihaugTermination`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/steihaug/enum.SteihaugTermination.html).
 
 `SteihaugStep` fields: `step`, `value`, `iterations`, `hessian_products`, `termination: SteihaugTermination`. Inner termination reasons:
 
@@ -322,7 +322,7 @@ where
     F: FnMut(f64) -> Result<(f64, Vector), Error>
 ```
 
-API pages (docs.rs): [`strong_wolfe`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/fn.strong_wolfe.html), [`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html), [`StrongWolfeStep`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/struct.StrongWolfeStep.html).
+API pages (docs.rs): [`strong_wolfe`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/fn.strong_wolfe.html), [`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html), [`StrongWolfeStep`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/local/wolfe/struct.StrongWolfeStep.html).
 
 The callback returns trial value and gradient for a step length; the accepted state `StrongWolfeStep` carries `alpha`, `value` and `gradient` for direct reuse. `StrongWolfeOptions` defaults: `sufficient_decrease = 1e-4`, `curvature = 0.9`, `initial_step = 1`, `maximum_step = 1e20`, `max_evaluations = 80`.
 
@@ -345,7 +345,7 @@ pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
 ) -> Result<ScalarSolution, Error>
 ```
 
-API pages (docs.rs): [`minimize_scalar`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/fn.minimize_scalar.html), [`minimize_scalar_with_options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/fn.minimize_scalar_with_options.html), [`ScalarMethod`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/enum.ScalarMethod.html), [`ScalarOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarOptions.html), [`ScalarSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarSolution.html).
+API pages (docs.rs): [`minimize_scalar`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/fn.minimize_scalar.html), [`minimize_scalar_with_options`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/fn.minimize_scalar_with_options.html), [`ScalarMethod`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/enum.ScalarMethod.html), [`ScalarOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ScalarOptions.html), [`ScalarSolution`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/struct.ScalarSolution.html).
 
 - `minimize_scalar` is the convenience entry: one absolute interval tolerance and an iteration cap, with the relative tolerance fixed at \\(\sqrt{\varepsilon_{\text{mach}}}\\);
 - `minimize_scalar_with_options` takes the full `ScalarOptions` and a strict objective budget;

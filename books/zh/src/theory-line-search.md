@@ -111,7 +111,7 @@ $$
 
 - `line_search::{armijo, minimize_scalar, minimize_scalar_with_options}`：见[第 16 章](help-local.md)。
 - `Step`、`StrongWolfeStep` 与失败错误的恢复：见[第 20 章](help-reference.md)。
-- docs.rs API：[`line_search`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/index.html)。
+- docs.rs API：[`line_search`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/line_search/index.html)。
 
 ## 参考
 

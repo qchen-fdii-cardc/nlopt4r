@@ -75,4 +75,4 @@ cargo test -p nlopt4r-reference    # requires CMake/C, not a published dependenc
 The reference target still uses [tests/nlopt](../tests/nlopt/comparison.rs).
 Implemented local, global, bounded, least-squares, QP and constrained families
 are documented in [THEORY](THEORY.md) and the book; [ROADMAP](ROADMAP.md)
-records the 1.0.0 release status and remaining extension work.
+records the 1.0.1 release status and remaining extension work.

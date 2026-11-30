@@ -3,7 +3,8 @@
 Assessment date: 2026-11-25; release record updated 2026-11-30. This page
 preserves the original implementation plan and records what was actually
 implemented. Version 1.0.0 was published to crates.io on 2026-11-30 under
-MIT OR Apache-2.0. The pure-Rust default library and its borrowed callback
+MIT OR Apache-2.0; version 1.0.1 followed on the same day. The pure-Rust
+default library and its borrowed callback
 interfaces remain the compatibility boundary; the crate does not attempt to
 duplicate every NLopt algorithm.
 
@@ -418,6 +419,11 @@ The manifest supplies the package name/version, pure-Rust runtime dependencies,
 repository, documentation, homepage, keywords, categories and both license
 files. The maintainer selected the dual license on 2026-11-30.
 
+Version 1.0.1 was published to crates.io on 2026-11-30 as a 126-file,
+249,819-byte patch release under the same dual license. It updates the
+crates.io/docs.rs installation references, records the manual release
+procedure in [RELEASING.md](RELEASING.md), and leaves solver code unchanged.
+
 ### Provenance review (2026-11-30)
 
 The package and repository contain no MATLAB source files, MATLAB-generated
@@ -463,12 +469,13 @@ maintainer authorization.
 A successful dry-run verifies local packaging/builds, not license rights,
 registry name ownership/availability, token permissions or final server
 acceptance. A license warning means not release-ready even if Cargo exits zero.
-These gates were satisfied for 1.0.0 and must be satisfied again for any later
-release.
+These gates were satisfied for 1.0.0 and 1.0.1 and must be satisfied again for
+any later release.
 
-### Current 1.0.0 validation record
+### Validation records (1.0.0 and 1.0.1)
 
-- Published crate: 125 files, 242,967 bytes compressed (crates.io metadata).
+- Published crates: 1.0.0 has 125 files and 242,967 compressed bytes; 1.0.1
+  has 126 files and 249,819 compressed bytes (crates.io metadata).
 - Solver package: 90 integration tests, 3 unit tests and 16 doctests.
 - Native-reference package: 10 tests; benchmark tool: 28 tests. The extension
   example has no tests. Default `cargo test` runs the solver package only.

@@ -21,7 +21,7 @@ impl<'a, P: Evaluator + ?Sized> EvaluationContext<'a, P> {
 }
 ```
 
-API pages (docs.rs): [`EvaluationContext`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationContext.html), [`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html), [`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html), [`EvaluatedPoint`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluatedPoint.html), [`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html).
+API pages (docs.rs): [`EvaluationContext`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.EvaluationContext.html), [`BudgetOptions`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.BudgetOptions.html), [`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/struct.EvaluationCounts.html), [`EvaluatedPoint`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.EvaluatedPoint.html), [`SearchTermination`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/enum.SearchTermination.html).
 
 Call semantics:
 
@@ -73,7 +73,7 @@ pub type Observer<'a> =
     dyn for<'b> FnMut(&EvaluationEvent<'b>) -> Result<Control, EvaluationError> + 'a;
 ```
 
-API pages (docs.rs): [`Control`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.Control.html), [`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationEvent.html), [`Observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/type.Observer.html).
+API pages (docs.rs): [`Control`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/enum.Control.html), [`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/struct.EvaluationEvent.html), [`Observer`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/core/type.Observer.html).
 
 `failure(source)`, with a best point present, wraps the error as `Error::SearchFailure { source, last_point, evaluations }` and keeps the checkpoint.
 
@@ -116,7 +116,7 @@ impl Bounds {
 }
 ```
 
-API page (docs.rs): [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html).
+API page (docs.rs): [`Bounds`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/problem/struct.Bounds.html).
 
 Conventions:
 
@@ -135,7 +135,7 @@ Conventions:
 
 RNG re-exports: `utils::ChaCha8Rng`, `utils::Rng`, `utils::SeedableRng`. The global algorithms create reproducible streams with `ChaCha8Rng::seed_from_u64(seed)`.
 
-API pages (docs.rs): [`validate_slice`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.validate_slice.html), [`solve_dense`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.solve_dense.html), [`directional_difference`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.directional_difference.html), [`ChaCha8Rng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/struct.ChaCha8Rng.html), [`Rng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/trait.Rng.html), [`SeedableRng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/trait.SeedableRng.html).
+API pages (docs.rs): [`validate_slice`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/fn.validate_slice.html), [`solve_dense`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/fn.solve_dense.html), [`directional_difference`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/fn.directional_difference.html), [`ChaCha8Rng`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/struct.ChaCha8Rng.html), [`Rng`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/trait.Rng.html), [`SeedableRng`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/utils/trait.SeedableRng.html).
 
 ## 21.5 A custom bounded pattern search
 

@@ -122,7 +122,7 @@ Reproduction conditions: identical seed, dependency versions and floating-point 
 - `DeOptions`, `PsoOptions`, `differential_evolution`, `particle_swarm`: see [chapter 17](help-global.md).
 - Observers and `EvaluationContext`: see [chapter 21](help-extension.md).
 - Benchmark protocol and measured results: see [chapter 13](theory-benchmarking.md).
-- API reference (docs.rs): [`global`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/index.html).
+- API reference (docs.rs): [`global`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/global/index.html).
 
 ## References
 
