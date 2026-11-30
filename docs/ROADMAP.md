@@ -7,8 +7,8 @@ Do not attempt to duplicate every NLopt algorithm before a first release.
 
 ## Implementation status
 
-- [ ] M0 release gate: metadata/MSRV/dry-run/consumer checks passed; **blocked**
-  on maintainer-approved license and source redistribution confirmation.
+- [ ] M0 release gate: metadata/MSRV/dry-run/consumer checks passed; license set to
+  MIT OR Apache-2.0; **blocked** on source redistribution confirmation.
 - [x] M1 foundation and baseline:
   - [x] Finite/fixed bounds, scaling, projection and seeded sampling.
   - [x] Public checked evaluation context, strict budgets, target/cancellation,
@@ -400,12 +400,14 @@ performance improvements. Push only when repository authentication is resolved.
 ## 8. Publication preparation (no upload authorized)
 
 The current manifest retains the package name/version and pure-Rust runtime
-dependency, and now supplies repository, documentation, keywords and categories.
-Do not rename the repository remote or fabricate a license.
+dependency, and now supplies repository, documentation, homepage, keywords,
+categories and the dual MIT OR Apache-2.0 license with LICENSE-MIT and
+LICENSE-APACHE. The maintainer selected this license on 2026-11-30. Do not
+rename the repository remote.
 
-**Release blockers:** no license declaration/file and unconfirmed redistribution
-rights for the MATLAB-derived work. The maintainer must select the license and
-confirm those rights; local compilation cannot establish them.
+**Release blocker:** unconfirmed redistribution rights for the MATLAB-derived
+work. The maintainer must confirm those rights; local compilation cannot
+establish them.
 
 The manifest now declares Rust 1.88 after a successful locked library check with
 Rust 1.88.0. The locked nalgebra 0.34.2 declares Rust 1.87, while nlopt4r uses
@@ -458,7 +460,8 @@ No release tag or actual upload should happen until these gates are satisfied.
   dependency versions will preserve the MSRV.
 
 Repeat the dry-run on the final committed source whenever metadata or package
-contents change. The missing-license warning is deliberately not suppressed.
+contents change. The earlier missing-license warning is resolved by the dual
+license declaration; redistribution confirmation remains outside Cargo's checks.
 
 ## 9. References
 

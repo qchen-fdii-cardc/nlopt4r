@@ -5,9 +5,9 @@ This is a solver library, **not** a binding to the unrelated upstream NLopt C li
 
 See the [improvement roadmap](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROADMAP.md) for the proposed architecture,
 PSO/DE algorithms, benchmark suites, theory documentation and publication checklist.
-Implementation is tracked there with validated completion gates. Publication has
-not been performed; a maintainer-approved license and source-provenance review
-remain release blockers.
+Implementation is tracked there with validated completion gates. The project is
+dual-licensed under MIT OR Apache-2.0; publication has not been performed because
+the source-provenance review remains a release blocker.
 
 The [foundation guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/FOUNDATIONS.md) covers validated bounds, shared
 evaluation budgets, observers and the external algorithm extension example.
@@ -415,3 +415,16 @@ use starts of both signs and compare objective values rather than demanding a
 unique step. NLopt's L-BFGS, truncated Newton and SLSQP methods serve as numerical
 references, not identical algorithm implementations. Stopping rules and iteration
 counts differ, so these are correctness comparisons, not performance benchmarks.
+
+## License
+
+Dual-licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/LICENSE-MIT))
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted
+for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
+dual licensed as above, without any additional terms or conditions.
