@@ -171,7 +171,7 @@ fn main() -> Result<(), Error> {
 要点：
 
 - `stop_reason()` 覆盖目标命中、预算、迭代与观察者取消；
-- 每次 `evaluate` 前检查停止状态，预算耗尽后不再调用回调；
+- 每次 `evaluate` 前检查停止状态，预算耗尽后的请求在回调之前返回停止错误；
 - `Bounds::project` 保证试探点可行；
 - 结束状态由 `stop_reason()` 给出，`None` 对应步长阈值（此示例以 `step <= 1e-7` 退出）。
 
