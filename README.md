@@ -3,32 +3,32 @@
 A reusable, pure-Rust library implementing the optimization families.
 This is a solver library, **not** a binding to the unrelated upstream NLopt C library.
 
-See the [improvement roadmap](docs/ROADMAP.md) for the proposed architecture,
+See the [improvement roadmap](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROADMAP.md) for the proposed architecture,
 PSO/DE algorithms, benchmark suites, theory documentation and publication checklist.
 Implementation is tracked there with validated completion gates. Publication has
 not been performed; a maintainer-approved license and source-provenance review
 remain release blockers.
 
-The [foundation guide](docs/FOUNDATIONS.md) covers validated bounds, shared
+The [foundation guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/FOUNDATIONS.md) covers validated bounds, shared
 evaluation budgets, observers and the external algorithm extension example.
-Seeded [DE and PSO](docs/GLOBAL.md) provide bounded, derivative-free population
+Seeded [DE and PSO](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/GLOBAL.md) provide bounded, derivative-free population
 search; run `cargo run --example global_search`.
-The [scalable local guide](docs/SCALABLE_LOCAL.md) describes strong-Wolfe
+The [scalable local guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/SCALABLE_LOCAL.md) describes strong-Wolfe
 L-BFGS, Newton-CG and matrix-free trust regions. Bounded pattern search and
 Nelder-Mead are available in `derivative_free` (also `local::derivative_free`).
-The [robustness guide](docs/ROBUSTNESS.md) covers adaptive QR least squares,
-projected gradients and explicit SQP restoration. [NIST verification](docs/NIST.md)
+The [robustness guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROBUSTNESS.md) covers adaptive QR least squares,
+projected gradients and explicit SQP restoration. [NIST verification](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/NIST.md)
 checks QR LM against certified fitting data.
-The [theory and solver-selection guide](docs/THEORY.md) explains assumptions,
-complexity and references. The [benchmark guide](docs/BENCHMARKS.md) documents
+The [theory and solver-selection guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/THEORY.md) explains assumptions,
+complexity and references. The [benchmark guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md) documents
 the verified problem catalog, repeatable runs and failure-inclusive summaries.
-See the [measured baseline](docs/BENCHMARK_RESULTS.md) for 30-seed results,
+See the [measured baseline](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARK_RESULTS.md) for 30-seed results,
 native comparisons, coverage and known limitations.
 Benchmark runners support independent seeded shift/rotation switches with
-recorded coefficients; see the [instance protocol](docs/BENCHMARKS.md#optional-recorded-shifts-and-rotations)
+recorded coefficients; see the [instance protocol](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md#optional-recorded-shifts-and-rotations)
 for paired orientation/center-bias comparisons.
 The main harness also supports optional seeded Gaussian, uniform and Laplace
-[evaluation noise](docs/BENCHMARKS.md#optional-reproducible-evaluation-noise),
+[evaluation noise](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md#optional-reproducible-evaluation-noise),
 with configurable standard deviation and separate noise-free target/recommendation metrics.
 
 ## Generated API documentation
@@ -62,8 +62,13 @@ other language:
 
 <https://www.windtunnel.cn/nlopt4r/>
 
-The book sources live in [`books/zh/src/`](books/zh/src) and
-[`books/en/src/`](books/en/src), with one mdBook per language:
+The account's user-site custom domain (`www.windtunnel.cn`) applies to its
+project sites, so the book is served under
+`https://www.windtunnel.cn/nlopt4r/`; the `github.io` project URL redirects
+there.
+
+The book sources live in [`books/zh/src/`](https://github.com/qchen-fdii-cardc/nlopt4r/tree/master/books/zh/src) and
+[`books/en/src/`](https://github.com/qchen-fdii-cardc/nlopt4r/tree/master/books/en/src), with one mdBook per language:
 
 ```sh
 cargo install mdbook --version 0.5.4 --locked
@@ -380,7 +385,7 @@ The tests do not require a MATLAB installation.
 
 ### Comparison with crates.io NLopt
 
-The additional integration-test group in [tests/nlopt/](tests/nlopt/) compares
+The additional integration-test group in [tests/nlopt/](https://github.com/qchen-fdii-cardc/nlopt4r/tree/master/tests/nlopt) compares
 `nlopt4r` against the crates.io [`nlopt`](https://crates.io/crates/nlopt) wrapper:
 
 ```sh
