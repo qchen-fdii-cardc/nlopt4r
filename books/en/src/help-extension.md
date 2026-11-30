@@ -30,6 +30,15 @@ Call semantics:
 5. with all outputs valid, the best point updates (ties keep the earlier point);
 6. the observer runs last, and `Control::Stop` or an error ends subsequent calls.
 
+`EvaluatedPoint` fields:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `x` | `Vector` | Successfully evaluated point |
+| `value` | `f64` | Finite objective at that point |
+
+`best()` returns the smallest valid point recorded; ties keep the earlier point.
+
 Example:
 
 ```rust

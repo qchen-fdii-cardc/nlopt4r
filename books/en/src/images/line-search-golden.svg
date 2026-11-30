@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img">
+<style>
+text{font-family:"Noto Sans SC","Source Han Sans SC","DejaVu Sans",sans-serif;fill:#333;font-size:13px}
+.lbl{font-size:12px;fill:#555}
+.small{font-size:11px;fill:#666}
+.title{font-size:15px;font-weight:600;fill:#222}
+.axis{stroke:#555;stroke-width:1.2}
+.grid{stroke:#e3e3e3;stroke-width:1}
+.curve{fill:none;stroke:#1f5fa8;stroke-width:2.4}
+.tangent{fill:none;stroke:#8a5a00;stroke-width:1.6;stroke-dasharray:6 4}
+.contour{fill:none;stroke:#9aa6b2;stroke-width:1.3}
+.dashline{fill:none;stroke:#777;stroke-width:1.6;stroke-dasharray:6 5}
+.green{fill:none;stroke:#2e7d32;stroke-width:2.6}
+.teal{fill:none;stroke:#00796b;stroke-width:1.8;stroke-dasharray:5 4}
+.band{fill:#dcecdc}
+.keep{fill:#cfe7cf;stroke:#2e7d32;stroke-width:1.2}
+.feas{fill:#e7f2e7;stroke:#5d8a5d;stroke-width:1.6}
+.circle{fill:#e8f0fa;fill-opacity:.55;stroke:#1f5fa8;stroke-width:2}
+.dot{fill:#2e7d32}
+.hollow{fill:#fff;stroke:#b3261e;stroke-width:2}
+.ghost{fill:#fff;stroke:#777;stroke-width:2}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00796b"/></marker>
+</defs>
+<text x="90.0" y="26.0" class="title">Two contraction cases of golden section (t ≈ 0.618)</text>
+<text x="90.0" y="56.0" class="title">Case (1) φ(p) ≤ φ(q): keep [a, q]</text>
+<line x1="90.0" y1="92" x2="570.0" y2="92" stroke="#555" stroke-width="1.4"/>
+<line x1="90.0" y1="87" x2="90.0" y2="97" stroke="#555"/>
+<text x="90.0" y="112.0" class="lbl" text-anchor="middle">a</text>
+<line x1="273.36" y1="87" x2="273.36" y2="97" stroke="#555"/>
+<text x="273.4" y="112.0" class="lbl" text-anchor="middle">p</text>
+<line x1="386.64" y1="87" x2="386.64" y2="97" stroke="#555"/>
+<text x="386.6" y="112.0" class="lbl" text-anchor="middle">q</text>
+<line x1="570.0" y1="87" x2="570.0" y2="97" stroke="#555"/>
+<text x="570.0" y="112.0" class="lbl" text-anchor="middle">b</text>
+<rect class="keep" x="90.0" y="122" width="296.6" height="22" rx="3"/>
+<circle class="dot" cx="273.36" cy="133" r="5"/>
+<text x="96.0" y="160.0" class="small">new interval</text>
+<text x="285.4" y="137.0" class="small" fill="#1e5e22">q′ = p (reused)</text>
+<line x1="90.0" y1="178" x2="386.6" y2="178" stroke="#666" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="238.3" y="172.0" class="small" text-anchor="middle">length × t</text>
+<text x="90.0" y="228.0" class="title">Case (2) φ(p) &gt; φ(q): keep [p, b]</text>
+<line x1="90.0" y1="264" x2="570.0" y2="264" stroke="#555" stroke-width="1.4"/>
+<line x1="90.0" y1="259" x2="90.0" y2="269" stroke="#555"/>
+<text x="90.0" y="284.0" class="lbl" text-anchor="middle">a</text>
+<line x1="273.36" y1="259" x2="273.36" y2="269" stroke="#555"/>
+<text x="273.4" y="284.0" class="lbl" text-anchor="middle">p</text>
+<line x1="386.64" y1="259" x2="386.64" y2="269" stroke="#555"/>
+<text x="386.6" y="284.0" class="lbl" text-anchor="middle">q</text>
+<line x1="570.0" y1="259" x2="570.0" y2="269" stroke="#555"/>
+<text x="570.0" y="284.0" class="lbl" text-anchor="middle">b</text>
+<rect class="keep" x="273.36" y="294" width="296.6" height="22" rx="3"/>
+<circle class="dot" cx="386.64" cy="305" r="5"/>
+<text x="279.4" y="332.0" class="small">new interval</text>
+<text x="398.6" y="309.0" class="small" fill="#1e5e22">p′ = q (reused)</text>
+<line x1="273.36" y1="350" x2="570.0" y2="350" stroke="#666" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="421.7" y="344.0" class="small" text-anchor="middle">length × t</text>
+
+</svg>

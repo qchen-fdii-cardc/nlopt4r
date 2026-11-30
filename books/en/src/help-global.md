@@ -114,7 +114,7 @@ where \\(p_i\\) is the personal best, \\(g\\) the previous generation's global-b
 
 ## 17.4 Observers and cancellation
 
-Both algorithms have `*_with_observer` variants; the observer runs after each valid evaluation and returns `Control::Continue` or `Control::Stop`:
+Both algorithms have `*_with_observer` variants (`differential_evolution_with_observer` and `particle_swarm_with_observer`); the observer runs after each valid evaluation and returns `Control::Continue` or `Control::Stop`:
 
 ```rust
 use nlopt4r::{Bounds, value_only, core::{Control, EvaluationEvent, SearchTermination},

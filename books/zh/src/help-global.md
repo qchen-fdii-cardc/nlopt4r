@@ -114,7 +114,7 @@ $$
 
 ## 17.4 观察者与取消
 
-两个算法各有 `*_with_observer` 变体，观察者在每次有效评估后调用，返回 `Control::Continue` 或 `Control::Stop`：
+两个算法各有 `*_with_observer` 变体（`differential_evolution_with_observer` 与 `particle_swarm_with_observer`），观察者在每次有效评估后调用，返回 `Control::Continue` 或 `Control::Stop`：
 
 ```rust
 use nlopt4r::{Bounds, value_only, core::{Control, EvaluationEvent, SearchTermination},

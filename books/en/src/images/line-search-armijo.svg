@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img">
+<style>
+text{font-family:"Noto Sans SC","Source Han Sans SC","DejaVu Sans",sans-serif;fill:#333;font-size:13px}
+.lbl{font-size:12px;fill:#555}
+.small{font-size:11px;fill:#666}
+.title{font-size:15px;font-weight:600;fill:#222}
+.axis{stroke:#555;stroke-width:1.2}
+.grid{stroke:#e3e3e3;stroke-width:1}
+.curve{fill:none;stroke:#1f5fa8;stroke-width:2.4}
+.tangent{fill:none;stroke:#8a5a00;stroke-width:1.6;stroke-dasharray:6 4}
+.contour{fill:none;stroke:#9aa6b2;stroke-width:1.3}
+.dashline{fill:none;stroke:#777;stroke-width:1.6;stroke-dasharray:6 5}
+.green{fill:none;stroke:#2e7d32;stroke-width:2.6}
+.teal{fill:none;stroke:#00796b;stroke-width:1.8;stroke-dasharray:5 4}
+.band{fill:#dcecdc}
+.keep{fill:#cfe7cf;stroke:#2e7d32;stroke-width:1.2}
+.feas{fill:#e7f2e7;stroke:#5d8a5d;stroke-width:1.6}
+.circle{fill:#e8f0fa;fill-opacity:.55;stroke:#1f5fa8;stroke-width:2}
+.dot{fill:#2e7d32}
+.hollow{fill:#fff;stroke:#b3261e;stroke-width:2}
+.ghost{fill:#fff;stroke:#777;stroke-width:2}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00796b"/></marker>
+</defs>
+<text x="80.0" y="24.0" class="title">Armijo backtracking (c₁ = 0.2)</text>
+<line class="grid" x1="80" y1="227.8" x2="600" y2="227.8"/>
+<text x="72.0" y="231.8" class="lbl" text-anchor="end">0.5</text>
+<line class="grid" x1="80" y1="155.6" x2="600" y2="155.6"/>
+<text x="72.0" y="159.6" class="lbl" text-anchor="end">1.0</text>
+<line class="grid" x1="80" y1="83.3" x2="600" y2="83.3"/>
+<text x="72.0" y="87.3" class="lbl" text-anchor="end">1.5</text>
+<rect class="band" x="80" y="40" width="297.1" height="260"/>
+<line x1="377.1" y1="40" x2="377.1" y2="300" stroke="#7aa874" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="200.0" y="60.0" class="lbl">accepted steps</text>
+<polyline class="curve" points="80.0,155.6 98.6,176.1 117.1,194.6 135.7,210.8 154.3,224.9 172.9,236.8 191.4,246.6 210.0,254.1 228.6,259.6 247.1,262.8 265.7,263.9 284.3,262.8 302.9,259.6 321.4,254.1 340.0,246.6 358.6,236.8 377.1,224.9 395.7,210.8 414.3,194.6 432.9,176.1 451.4,155.6 470.0,132.8 488.6,107.9 507.1,80.8 525.7,51.6"/>
+<line class="tangent" x1="80.0" y1="155.6" x2="525.7" y2="259.6"/>
+<circle class="dot" cx="265.7" cy="263.9" r="5"/>
+<circle class="hollow" cx="451.4" cy="155.6" r="5"/>
+<line class="axis" x1="80" y1="300" x2="612" y2="300" marker-end="url(#a)"/>
+<line class="axis" x1="80" y1="300" x2="80" y2="28" marker-end="url(#a)"/>
+<line x1="80.0" y1="300" x2="80.0" y2="305" stroke="#555"/>
+<text x="80.0" y="320.0" class="lbl" text-anchor="middle">0</text>
+<line x1="228.6" y1="300" x2="228.6" y2="305" stroke="#555"/>
+<text x="228.6" y="320.0" class="lbl" text-anchor="middle">0.4</text>
+<line x1="377.1" y1="300" x2="377.1" y2="305" stroke="#555"/>
+<text x="377.1" y="320.0" class="lbl" text-anchor="middle">0.8</text>
+<line x1="525.7" y1="300" x2="525.7" y2="305" stroke="#555"/>
+<text x="525.7" y="320.0" class="lbl" text-anchor="middle">1.2</text>
+<text x="620.0" y="304.0" class="lbl">α</text>
+<text x="90.0" y="44.0" class="lbl">φ(α)</text>
+<text x="300.0" y="112.0" class="lbl">φ(α)=f(x+αd)</text>
+<text x="432.0" y="286.0" class="lbl">φ(0)+c₁αφ′(0)</text>
+<text x="261.7" y="289.9" class="small" text-anchor="middle">α=0.5</text>
+<text x="457.4" y="141.6" class="small">α=1</text>
+<text x="385.1" y="328.0" class="small">α = 0.8</text>
+<text x="150.0" y="282.0" class="small">φ(0.5) on the curve</text>
+<text x="322.0" y="188.0" class="small">φ(1) above the tangent</text>
+
+</svg>

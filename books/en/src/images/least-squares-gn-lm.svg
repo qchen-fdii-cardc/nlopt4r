@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<style>
+text{font-family:"Noto Sans SC","Source Han Sans SC","DejaVu Sans",sans-serif;fill:#333;font-size:13px}
+.lbl{font-size:12px;fill:#555}
+.small{font-size:11px;fill:#666}
+.title{font-size:15px;font-weight:600;fill:#222}
+.axis{stroke:#555;stroke-width:1.2}
+.grid{stroke:#e3e3e3;stroke-width:1}
+.curve{fill:none;stroke:#1f5fa8;stroke-width:2.4}
+.tangent{fill:none;stroke:#8a5a00;stroke-width:1.6;stroke-dasharray:6 4}
+.contour{fill:none;stroke:#9aa6b2;stroke-width:1.3}
+.dashline{fill:none;stroke:#777;stroke-width:1.6;stroke-dasharray:6 5}
+.green{fill:none;stroke:#2e7d32;stroke-width:2.6}
+.teal{fill:none;stroke:#00796b;stroke-width:1.8;stroke-dasharray:5 4}
+.band{fill:#dcecdc}
+.keep{fill:#cfe7cf;stroke:#2e7d32;stroke-width:1.2}
+.feas{fill:#e7f2e7;stroke:#5d8a5d;stroke-width:1.6}
+.circle{fill:#e8f0fa;fill-opacity:.55;stroke:#1f5fa8;stroke-width:2}
+.dot{fill:#2e7d32}
+.hollow{fill:#fff;stroke:#b3261e;stroke-width:2}
+.ghost{fill:#fff;stroke:#777;stroke-width:2}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00796b"/></marker>
+</defs>
+<text x="60.0" y="24.0" class="title">Gauss–Newton and damped LM steps (f = ½(x₁² + 4x₂²))</text>
+<ellipse class="contour" cx="147.1" cy="223.1" rx="174.2" ry="65.4"/>
+<ellipse class="contour" cx="147.1" cy="223.1" rx="348.4" ry="130.8"/>
+<ellipse class="contour" cx="147.1" cy="223.1" rx="440.7" ry="165.4"/>
+<text x="173.2" y="72.7" class="lbl">f contours</text>
+<line x1="495.5" y1="92.3" x2="147.1" y2="223.1" stroke="#1f5fa8" stroke-width="2.4" marker-end="url(#ab)"/>
+<line x1="495.5" y1="92.3" x2="263.2" y2="208.5" class="teal" marker-end="url(#at)"/>
+<text x="330.0" y="226.0" class="small">μ = 0.5</text>
+<line x1="495.5" y1="92.3" x2="379.3" y2="179.5" class="teal" marker-end="url(#at)"/>
+<text x="392.0" y="146.0" class="small">μ = 2</text>
+<line x1="495.5" y1="92.3" x2="417.6" y2="209.3" stroke="#777" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="418.0" y="218.0" class="small">−∇f direction</text>
+<line class="axis" x1="60" y1="223.1" x2="608" y2="223.1" marker-end="url(#a)" opacity=".6"/>
+<line class="axis" x1="147.1" y1="380" x2="147.1" y2="34" marker-end="url(#a)" opacity=".6"/>
+<text x="614.0" y="227.1" class="lbl">x₁</text>
+<text x="155.1" y="44.0" class="lbl">x₂</text>
+<circle cx="495.5" cy="92.3" r="4.5" fill="#c0392b"/>
+<text x="503.5" y="84.3" class="lbl">x₀</text>
+<circle class="ghost" cx="147.1" cy="223.1" r="4"/>
+<text x="123.1" y="243.1" class="lbl">x*</text>
+<text x="300.0" y="140.0" class="small">GN step (μ = 0)</text>
+
+</svg>

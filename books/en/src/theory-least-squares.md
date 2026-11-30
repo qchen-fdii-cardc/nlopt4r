@@ -28,6 +28,10 @@ $$
 $$
 </div>
 
+![Gauss–Newton and damped LM steps](images/least-squares-gn-lm.svg)
+
+Figure 7-1 Three directions from x₀=(2,1) on f(x)=½(x₁²+4x₂²): the GN step reaches the unconstrained minimizer directly, while the LM steps for μ=0.5 and μ=2 shorten and rotate toward the negative gradient. Section 7.2 of the textbook tunes step length and direction with the damping parameter, and section 7.3 lists the lmm.m program.
+
 The legacy implementation takes
 
 <div class="math">
@@ -115,6 +119,7 @@ The published reference parameters are \\(b_1=238.94212918\\) and \\(b_2=0.00055
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapter 7.
 - K. Levenberg, “A method for the solution of certain non-linear problems in least squares,” *Quart. Appl. Math.* 2 (1944), 164–168.
 - D. W. Marquardt, “An algorithm for least-squares estimation of nonlinear parameters,” *SIAM J. Appl. Math.* 11 (1963), 431–441.
 - K. Madsen, H. B. Nielsen, O. Tingleff, *Methods for Non-Linear Least Squares Problems*, 2nd ed., DTU, 2004.

@@ -30,6 +30,10 @@ $$
 
 接受时返回 `Step { alpha, value, evaluations }`，`value` 为接受点的目标值。`armijo` 在入口处自行计算原点梯度，调用方提供方向与参数。
 
+![Armijo 回溯的接受区间](images/line-search-armijo.svg)
+
+图 2-1 Armijo 回溯的接受区间：φ(α)=1−3α+3α²，c₁=0.2。虚线为线性上界 φ(0)+c₁αφ′(0)，浅色带覆盖 α∈[0,0.8]；α=0.5 的试探点在曲线上，α=1 的试探点位于切线上方。教材第 2 章 2.2 节用同一不等式组织非精确线搜索。
+
 ## 2.2 强 Wolfe 条件
 
 强 Wolfe 搜索同时要求充分下降与曲率条件：
@@ -57,6 +61,10 @@ $$
 
 - 黄金分割（`ScalarMethod::GoldenSection`）：按比例 \\(\rho=(3-\sqrt5)/2\approx0.382\\) 收缩区间；
 - 抛物线/布伦特插值（`ScalarMethod::Parabolic`）：带保护的抛物线插值，区间保护与黄金分割配合。
+
+![黄金分割的两种收缩情形](images/line-search-golden.svg)
+
+图 2-2 黄金分割的区间收缩：试探点取 a+0.382(b−a) 与 a+0.618(b−a)。情形 (1) 保留 [a, q]，情形 (2) 保留 [p, b]；两种情形都保留一个试探点供下一轮使用，区间长度乘以 t≈0.618。教材第 2 章 2.1.1 节给出 t 的方程 t²=1−t（式 (2.6)）与完整算法步骤。
 
 停止判据为区间宽度满足混合容差
 
@@ -106,5 +114,6 @@ $$
 
 ## 参考
 
+- 马昌凤，《最优化方法及其 Matlab 程序设计》，2010，第 2 章。
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 3.
 - R. P. Brent, *Algorithms for Minimization without Derivatives*, Prentice-Hall, 1973.

@@ -30,6 +30,15 @@ impl<'a, P: Evaluator + ?Sized> EvaluationContext<'a, P> {
 5. 全部输出有效后更新最佳点（平局保留较早的点）；
 6. 观察者最后调用，返回 `Control::Stop` 或错误时终止后续调用。
 
+`EvaluatedPoint` 字段：
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `x` | `Vector` | 成功评估的点 |
+| `value` | `f64` | 该点的有限目标值 |
+
+`best()` 返回当前记录的最小有效点；目标值相同时保留较早的点。
+
 示例：
 
 ```rust

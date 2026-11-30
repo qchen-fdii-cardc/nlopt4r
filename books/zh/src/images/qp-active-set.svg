@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img">
+<style>
+text{font-family:"Noto Sans SC","Source Han Sans SC","DejaVu Sans",sans-serif;fill:#333;font-size:13px}
+.lbl{font-size:12px;fill:#555}
+.small{font-size:11px;fill:#666}
+.title{font-size:15px;font-weight:600;fill:#222}
+.axis{stroke:#555;stroke-width:1.2}
+.grid{stroke:#e3e3e3;stroke-width:1}
+.curve{fill:none;stroke:#1f5fa8;stroke-width:2.4}
+.tangent{fill:none;stroke:#8a5a00;stroke-width:1.6;stroke-dasharray:6 4}
+.contour{fill:none;stroke:#9aa6b2;stroke-width:1.3}
+.dashline{fill:none;stroke:#777;stroke-width:1.6;stroke-dasharray:6 5}
+.green{fill:none;stroke:#2e7d32;stroke-width:2.6}
+.teal{fill:none;stroke:#00796b;stroke-width:1.8;stroke-dasharray:5 4}
+.band{fill:#dcecdc}
+.keep{fill:#cfe7cf;stroke:#2e7d32;stroke-width:1.2}
+.feas{fill:#e7f2e7;stroke:#5d8a5d;stroke-width:1.6}
+.circle{fill:#e8f0fa;fill-opacity:.55;stroke:#1f5fa8;stroke-width:2}
+.dot{fill:#2e7d32}
+.hollow{fill:#fff;stroke:#b3261e;stroke-width:2}
+.ghost{fill:#fff;stroke:#777;stroke-width:2}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00796b"/></marker>
+</defs>
+<text x="60.0" y="24.0" class="title">有效集迭代：阻挡约束加入有效集</text>
+<polygon class="feas" points="109.1,342.2 477.3,342.2 109.1,58.9"/>
+<ellipse class="contour" cx="526.4" cy="228.9" rx="61.4" ry="47.2"/>
+<ellipse class="contour" cx="526.4" cy="228.9" rx="122.7" ry="94.4"/>
+<ellipse class="contour" cx="526.4" cy="228.9" rx="184.1" ry="141.7"/>
+<text x="123.8" y="257.2" class="lbl">f 等值线</text>
+<line x1="477.3" y1="342.2" x2="109.1" y2="58.9" stroke="#2e7d32" stroke-width="3"/>
+<text x="176.6" y="120.3" class="lbl">有效约束 x₁ + x₂ = 3</text>
+<line x1="109.1" y1="342.2" x2="477.3" y2="342.2" stroke="#8a8a8a" stroke-width="1.4"/>
+<line x1="109.1" y1="342.2" x2="109.1" y2="58.9" stroke="#8a8a8a" stroke-width="1.4"/>
+<polyline class="dashline" points="231.8,247.8 345.1,240.5 477.3,266.7" marker-end="url(#a)"/>
+<circle cx="231.8" cy="247.8" r="4.5" fill="#444"/>
+<circle cx="345.1" cy="240.5" r="4.5" fill="#444"/>
+<circle cx="477.3" cy="266.7" r="4.5" fill="#2e7d32"/>
+<circle class="ghost" cx="526.4" cy="228.9" r="4"/>
+<line class="axis" x1="60" y1="342.2" x2="608" y2="342.2" marker-end="url(#a)" opacity=".6"/>
+<line class="axis" x1="109.1" y1="380" x2="109.1" y2="34" marker-end="url(#a)" opacity=".6"/>
+<text x="614.0" y="346.2" class="lbl">x₁</text>
+<text x="117.1" y="30.0" class="lbl">x₂</text>
+<text x="213.8" y="269.8" class="lbl">x⁰</text>
+<text x="305.1" y="224.5" class="small">阻挡点</text>
+<text x="485.3" y="288.7" class="lbl">x*</text>
+<text x="520.4" y="250.9" class="small" text-anchor="end">无约束极小点</text>
+
+</svg>

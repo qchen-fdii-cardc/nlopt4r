@@ -28,6 +28,10 @@ $$
 $$
 </div>
 
+![GN 步与 LM 阻尼步](images/least-squares-gn-lm.svg)
+
+图 7-1 f(x)=½(x₁²+4x₂²) 上从 x₀=(2,1) 出发的三条方向：GN 步直达无约束极小点；μ=0.5 与 μ=2 的 LM 步缩短并向负梯度方向转动。教材第 7 章 7.2 节用阻尼参数调节步长与方向，7.3 节给出 lmm.m 程序。
+
 旧版实现取
 
 <div class="math">
@@ -115,6 +119,7 @@ $$
 
 ## 参考
 
+- 马昌凤，《最优化方法及其 Matlab 程序设计》，2010，第 7 章。
 - K. Levenberg, “A method for the solution of certain non-linear problems in least squares,” *Quart. Appl. Math.* 2 (1944), 164–168.
 - D. W. Marquardt, “An algorithm for least-squares estimation of nonlinear parameters,” *SIAM J. Appl. Math.* 11 (1963), 431–441.
 - K. Madsen, H. B. Nielsen, O. Tingleff, *Methods for Non-Linear Least Squares Problems*, 2nd ed., DTU, 2004.

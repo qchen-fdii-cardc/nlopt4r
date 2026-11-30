@@ -22,6 +22,10 @@ $$
 
 两种方向都满足下降条件 \\(g_k^\top d_k<0\\)。步长由 Armijo 回溯给出。在全书统一的平滑性与下水平集有界假设下，回溯最速下降的梯点列收敛到驻点。
 
+![最速下降在二次目标上的折线](images/steepest-descent-zigzag.svg)
+
+图 3-1 f(x)=½(x₁²+10x₂²) 上的精确线搜索最速下降：相邻搜索方向满足 gₖ₊₁ᵀgₖ=0，折线在两条坐标轴附近交替；虚线为从 x₀ 出发的牛顿步，二次目标上一次到达 x*。教材第 3 章 3.1 节表 3.1 记录同类二次目标在多个起点上的迭代次数。
+
 ## 3.2 Fletcher–Reeves 共轭梯度
 
 Fletcher–Reeves 方向为
@@ -61,5 +65,6 @@ $$
 
 ## 参考
 
+- 马昌凤，《最优化方法及其 Matlab 程序设计》，2010，第 3 章。
 - R. Fletcher, C. M. Reeves, “Function minimization by conjugate gradients,” *Computer Journal* 7 (1964), 149–154.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 5.

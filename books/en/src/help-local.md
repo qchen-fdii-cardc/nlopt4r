@@ -282,7 +282,7 @@ pub fn trust_region_cg<P: HessianVector + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-`SteihaugStep` fields: `step`, `value`, `iterations`, `hessian_products`, `termination`. Inner termination reasons:
+`SteihaugStep` fields: `step`, `value`, `iterations`, `hessian_products`, `termination: SteihaugTermination`. Inner termination reasons:
 
 | Variant | Condition |
 | --- | --- |
@@ -313,6 +313,14 @@ The callback returns trial value and gradient for a step length; the accepted st
 ## 16.9 Scalar search
 
 ```rust,ignore
+pub fn minimize_scalar<F: Fn(f64) -> f64>(
+    f: F,
+    bounds: (f64, f64),
+    tolerance: f64,
+    max_iterations: usize,
+    method: ScalarMethod,
+) -> Result<ScalarSolution, Error>
+
 pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
     f: F,
     bounds: (f64, f64),
@@ -321,6 +329,8 @@ pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
 ) -> Result<ScalarSolution, Error>
 ```
 
+- `minimize_scalar` is the convenience entry: one absolute interval tolerance and an iteration cap, with the relative tolerance fixed at \\(\sqrt{\varepsilon_{\text{mach}}}\\);
+- `minimize_scalar_with_options` takes the full `ScalarOptions` and a strict objective budget;
 - `ScalarMethod::GoldenSection` and `ScalarMethod::Parabolic` (Brent-protected interpolation);
 - interval defaults: absolute \\(10^{-8}\\), relative \\(\sqrt{\varepsilon_{\text{mach}}}\\);
 - `ScalarSolution` fields: `x`, `value`, `bracket`, `iterations`, `status`, `termination_reason`, `evaluations`.
@@ -352,7 +362,7 @@ Ok::<(), nlopt4r::Error>(())
 
 ## Theory background
 
-- Line-search conditions: see [chapter 3](theory-line-search.md).
+- Line-search conditions: see [chapter 2](theory-line-search.md).
 - Quasi-Newton and Newton methods: see [chapter 4](theory-newton.md).
 - Trust regions: see [chapter 5](theory-trust-region.md).
 - Large scale and matrix-free: see [chapter 6](theory-large-scale.md).

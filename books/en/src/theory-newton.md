@@ -108,5 +108,6 @@ Chapter 6 covers limited-memory and matrix-free alternatives for large problems.
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapters 3 and 5.
 - C. G. Broyden, “The convergence of a class of double-rank minimization algorithms,” *J. Inst. Math. Appl.* 6 (1970), 76–90.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 6.

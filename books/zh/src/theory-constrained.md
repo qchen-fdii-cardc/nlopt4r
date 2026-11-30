@@ -122,6 +122,10 @@ $$
 $$
 </div>
 
+![二次罚函数的极小点路径](images/penalty-path.svg)
+
+图 11-1 等式约束 x₁²+x₂²=1 与目标 (x₁−2)²+(x₂−1)² 的二次罚函数极小点路径：ρ 依次取 0.25、0.5、1、4、16，x(ρ) 沿可行曲线逼近 x*=(0.894,0.447)；无乘子更新时增广目标退化为该罚函数。教材第 9 章 9.1 节与 9.3 节分别给出外罚函数法与乘子法的推导，9.4 节给出 multphr.m 程序。
+
 外层流程：
 
 1. 内层 BFGS 最小化 \\(\Phi_\rho\\)，内层容差为 \\(0.1\,\tau_g\\)（下界 \\(10^{-12}\\)），迭代上限 `max_inner_iterations`（默认 1000）；
@@ -153,6 +157,7 @@ $$
 
 ## 参考
 
+- 马昌凤，《最优化方法及其 Matlab 程序设计》，2010，第 9 章与第 12 章。
 - M. J. D. Powell, “A method for nonlinear constraints in minimization problems,” in *Optimization*, Academic Press, 1969.
 - M. R. Hestenes, “Multiplier and gradient methods,” *J. Optim. Theory Appl.* 4 (1969), 303–320.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapters 15, 18.

@@ -30,6 +30,10 @@ $$
 
 When \\(H_k\\) is indefinite and \\(g_k\\) is orthogonal to the minimal-eigenvalue subspace, the solution lies on the boundary: the hard case. The dense implementation covers this case with a symmetric eigendecomposition and a multiplier search.
 
+![Geometry of the trust-region subproblem](images/trust-region-geometry.svg)
+
+Figure 5-1 Subproblem with g=(3,2.4), H=diag(1,4), Δ=1.5: the unconstrained minimizer of q (hollow dot) lies outside the circle, the solution d* lies on the boundary with multiplier λ≈1.106, the thin lines are q contours, and the dashed line is the boundary tangent. Sections 6.1 and 6.3 of the textbook discuss interior solutions, boundary solutions and the multiplier of the same subproblem.
+
 ## 5.2 Dense spectral solver
 
 `trust_region::subproblem(g, H, radius)` solves the subproblem directly:
@@ -94,5 +98,6 @@ Each outer iteration requests one combined value/gradient evaluation; rejected t
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapter 6.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 4.
 - T. Steihaug, “The conjugate gradient method and trust regions in large scale optimization,” *SIAM J. Numer. Anal.* 20 (1983), 626–637.

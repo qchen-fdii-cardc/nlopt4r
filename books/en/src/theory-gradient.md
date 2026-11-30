@@ -22,6 +22,10 @@ $$
 
 Both directions satisfy the descent condition \\(g_k^\top d_k<0\\). Armijo backtracking supplies the step. Under the book-wide assumptions of smoothness and a bounded sublevel set, backtracked steepest descent produces iterates whose gradients converge to a stationary point.
 
+![Steepest-descent path on a quadratic](images/steepest-descent-zigzag.svg)
+
+Figure 3-1 Exact line-search steepest descent on f(x)=½(x₁²+10x₂²): consecutive search directions satisfy gₖ₊₁ᵀgₖ=0, and the polyline alternates near the two coordinate axes; the dashed line is the Newton step from x₀, which reaches x* in one step on a quadratic. Table 3.1 in section 3.1 of the textbook records iteration counts for the same quadratic from several starting points.
+
 ## 3.2 Fletcher–Reeves conjugate gradients
 
 The Fletcher–Reeves direction is
@@ -61,5 +65,6 @@ Each outer iteration requests one combined value/gradient evaluation, and each l
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapter 3.
 - R. Fletcher, C. M. Reeves, “Function minimization by conjugate gradients,” *Computer Journal* 7 (1964), 149–154.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 5.

@@ -6,17 +6,18 @@ This chapter collects the defaults of every public option and the report fields 
 
 | Module | Contents |
 | --- | --- |
-| root | `Vector`, `Matrix`, `Objective`, `Evaluator`, `Function`, `value_only`, `Bounds`, `StopOptions`, `Tolerance`, `Solution`, `Status`, `Error`, `minimize`, `Method`, `Options` |
-| `line_search` | `armijo`, `minimize_scalar`, `minimize_scalar_with_options`, `ScalarMethod` |
-| `local` | `lbfgs`, `newton_cg`, `trust_region_cg`, `steihaug`, `strong_wolfe`, `HessianVector` |
+| root | `Vector`, `Matrix`, `Objective`, `Evaluator`, `Function`, `ValueOnly`, `value_only`, `Bounds`, `EvaluationCounts`, `StopOptions`, `TerminationReason`, `Tolerance`, `EvaluationError`, `Solution`, `Status`, `Error`, `minimize`, `Method`, `Options` |
+| `line_search` | `armijo`, `minimize_scalar`, `minimize_scalar_with_options`, `ScalarMethod`, `ScalarOptions`, `ScalarSolution` |
+| `local` | `lbfgs`, `newton_cg`, `trust_region_cg`, `steihaug`, `strong_wolfe`, `HessianVector`, `SteihaugTermination` |
 | `bounded` | `projected_gradient`, `projected_gradient_norm` |
 | `trust_region` | Dense Newton trust region `minimize`, `subproblem`, plus Steihaug-family re-exports |
+| `problem` | `Bounds` (construction, projection, unit-box mapping, sampling) |
 | `derivative_free` | `pattern_search`, `nelder_mead` |
 | `global` | `differential_evolution`, `particle_swarm` and observer variants |
 | `least_squares` | `LeastSquares`, the two LM entries |
 | `quadratic` | `QuadraticProgram`, `minimize`, `equality_constrained` |
 | `constrained` | `ConstrainedProblem`, `Constraints`, SQP/PHR entries |
-| `core` | `EvaluationContext`, `BudgetOptions`, `SearchTermination`, observer types |
+| `core` | `EvaluationContext`, `BudgetOptions`, `EvaluatedPoint`, `Control`, `EvaluationEvent`, `Observer`, `SearchTermination` |
 | `utils` | `validate_slice`, `solve_dense`, `directional_difference`, RNG re-exports |
 
 ## 20.2 Stopping and tolerances
@@ -34,6 +35,8 @@ This chapter collects the defaults of every public option and the report fields 
 `Tolerance`: `absolute` and `relative` finite and nonnegative with at least one positive; criterion `difference <= absolute + relative * scale`.
 
 `BudgetOptions` (value-search): `max_evaluations` default 10000, `target_value` default `None`.
+
+`StopOptions`, `Tolerance` and `BudgetOptions` expose a public `validate()`: entry points call it before the first callback and reject nonpositive budgets, non-finite targets, negative tolerances and all-zero tolerances with `Error::InvalidInput`.
 
 `ArmijoOptions`: 1, 0.5, 0.2, 60 (initial step, contraction factor, sufficient-decrease coefficient, trial cap).
 
@@ -73,6 +76,8 @@ Valid domains:
 | `PsoOptions::velocity_limit` | \\((0,1]\\) |
 | `derivative_free::Options::initial_step` | \\((0,1]\\) |
 | `Broyden { phi }` | \\([0,1]\\) |
+
+The solver option types expose `validate()`: `LbfgsOptions`, `NewtonCgOptions`, `StrongWolfeOptions`, `SteihaugOptions`, `TrustRegionCgOptions`, `derivative_free::Options`. Entry points call this check before the first callback, covering budgets, out-of-range parameters and tolerances.
 
 ## 20.4 Report types
 
@@ -185,6 +190,27 @@ Rules:
 ## 20.8 Configuration migration
 
 Stop fields that earlier versions kept at the top level of `Options` now live in `Options::stopping`; `TrustRegionOptions.solver` became `TrustRegionOptions.stopping`; QP receives `&options.stopping`; shared constraint criteria live in `ConstrainedOptions.solver.stopping`.
+
+## 20.9 Textbook and program cross-reference
+
+The course materials for *最优化方法及其 Matlab 程序设计* (Ma Changfeng, 2010) comprise 12 chapter PDFs and accompanying Matlab programs; the chapter files live in `PPT课件CTEX/` and `PPT课件PDF/`, the programs in `Matlab程序/`. The table below sets textbook chapters, program files, and the matching nlopt4r entries side by side.
+
+| Textbook chapter | Matlab programs | nlopt4r entries and components |
+| --- | --- | --- |
+| 1 Foundations of optimization | `fun.m`, `gfun.m`, `Hess.m` | `StopOptions`, `TerminationReason`; chapter 1 |
+| 2 Line-search techniques | `golds.m`, `qmin.m`, `armijo.m` | `line_search::{minimize_scalar_with_options, armijo}`; chapter 2 |
+| 3 Steepest descent and Newton methods | `grad.m`, `dampnm.m`, `revisenm.m` | `Method::{SteepestDescent, DampedNewton, ModifiedNewton}`; chapters 3–4 |
+| 4 Conjugate gradient methods | `frcg.m` | `Method::FletcherReeves`; chapter 3 |
+| 5 Quasi-Newton methods | `bfgs.m`, `dfp.m`, `sr1.m`, `broyden.m` | `Method::{Bfgs, Dfp, Sr1, Broyden}`; chapter 4 |
+| 6 Trust-region methods | `trustq.m`, `trustm.m` | `trust_region::{subproblem, minimize}`, `local::{steihaug, trust_region_cg}`; chapter 5 |
+| 7 Nonlinear least squares | `lmm.m` | `least_squares::{levenberg_marquardt, levenberg_marquardt_with_options}`; chapter 7 |
+| 8 Optimality conditions | theoretical derivations | the three KKT diagnostics in `ConstrainedSolution`; chapter 1 |
+| 9 Penalty function methods | `multphr.m` | `constrained::augmented_lagrangian`; chapter 11 |
+| 10 Feasible direction methods | theoretical derivations | `bounded::{projected_gradient, projected_gradient_norm}`, `quadratic::minimize`; chapters 8 and 10 |
+| 11 Quadratic programming | `qpact.m`, `qlag.m`, `callqpact.m` | `quadratic::{QuadraticProgram, minimize, equality_constrained}`; chapter 10 |
+| 12 Sequential quadratic programming | `sqpm.m`, `qpsubp.m`, `newtlagr.m`, `lagsqp.m` | `constrained::{sqp_with_restoration, minimize}`; chapter 11 |
+
+Chapters 2, 3, 5, 7, 10, and 11 carry diagrams redrawn from the textbook derivations; each caption names the corresponding textbook section and program file.
 
 ## Theory background
 

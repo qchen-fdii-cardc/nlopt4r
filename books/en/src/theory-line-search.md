@@ -30,6 +30,10 @@ Backtracking returns explicit errors in these cases:
 
 An accepted step returns `Step { alpha, value, evaluations }`, where `value` is the objective at the accepted point. `armijo` computes the origin gradient on entry; the caller supplies the direction and options.
 
+![Accepted interval of Armijo backtracking](images/line-search-armijo.svg)
+
+Figure 2-1 Accepted interval of Armijo backtracking: φ(α)=1−3α+3α², c₁=0.2. The dashed line is the linear upper bound φ(0)+c₁αφ′(0) and the shaded band covers α∈[0,0.8]; the trial α=0.5 lies on the curve and the trial α=1 lies above the tangent. Section 2.2 of the textbook organizes inexact line search with the same inequality.
+
 ## 2.2 Strong Wolfe conditions
 
 The strong-Wolfe search requires sufficient decrease and a curvature condition:
@@ -57,6 +61,10 @@ Scalar search minimizes a continuous unimodal function on a finite closed interv
 
 - golden section (`ScalarMethod::GoldenSection`), contracting the interval by \\(\rho=(3-\sqrt5)/2\approx0.382\\);
 - parabolic/Brent interpolation (`ScalarMethod::Parabolic`), with safeguarded interpolation combined with golden-section protection.
+
+![Two contraction cases of golden section](images/line-search-golden.svg)
+
+Figure 2-2 Golden-section interval contraction: trial points sit at a+0.382(b−a) and a+0.618(b−a). Case (1) keeps [a, q] and case (2) keeps [p, b]; both keep one trial point for the next round and multiply the interval length by t≈0.618. Section 2.1.1 of the textbook derives t from t²=1−t (equation (2.6)) and gives the complete algorithm.
 
 The stopping test uses the mixed interval tolerance
 
@@ -106,5 +114,6 @@ The mathematical assumption is continuity and unimodality on the interval. The i
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapter 2.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 3.
 - R. P. Brent, *Algorithms for Minimization without Derivatives*, Prentice-Hall, 1973.

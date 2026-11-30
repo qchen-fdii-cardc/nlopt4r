@@ -122,6 +122,10 @@ $$
 $$
 </div>
 
+![Quadratic-penalty minimizer path](images/penalty-path.svg)
+
+Figure 11-1 Quadratic-penalty minimizer path for the equality constraint x₁²+x₂²=1 and objective (x₁−2)²+(x₂−1)²: with ρ=0.25, 0.5, 1, 4, 16, x(ρ) approaches x*=(0.894,0.447) along the feasible curve; with no multiplier update the augmented objective reduces to this penalty. Sections 9.1 and 9.3 of the textbook derive the exterior penalty and multiplier methods, and section 9.4 lists the multphr.m program.
+
 The outer flow:
 
 1. inner BFGS minimization of \\(\Phi_\rho\\) with inner tolerance \\(0.1\,\tau_g\\) (lower bound \\(10^{-12}\\)) and iteration cap `max_inner_iterations` (default 1000);
@@ -153,6 +157,7 @@ The convergence test checks stationarity, feasibility and complementarity togeth
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapters 9 and 12.
 - M. J. D. Powell, “A method for nonlinear constraints in minimization problems,” in *Optimization*, Academic Press, 1969.
 - M. R. Hestenes, “Multiplier and gradient methods,” *J. Optim. Theory Appl.* 4 (1969), 303–320.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapters 15, 18.

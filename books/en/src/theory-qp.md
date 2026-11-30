@@ -53,6 +53,10 @@ The active-set iteration:
 
 Equality multipliers and inequality multipliers are reported separately; inequality rows outside the active set carry zero multiplier.
 
+![Active-set iteration geometry](images/qp-active-set.svg)
+
+Figure 10-1 Feasible set x₁≥0, x₂≥0, x₁+x₂≤3 with objective ½‖x−(3.4,1.2)‖²: the step from x⁰ meets the blocking constraint x₁+x₂=3 at the blocking point, which joins the active set, and the iterate then moves along the constraint to x*=(3,0.8); thin lines are objective contours. Section 11.2 of the textbook gives the step formula and algorithm of the active-set method.
+
 ## 10.3 Phase I
 
 When the initial point is infeasible, phase I solves the auxiliary problem with a scalar \\(t\\):
@@ -97,5 +101,6 @@ This entry performs a single KKT solve and records 1 objective evaluation.
 
 ## References
 
+- 马昌凤, *最优化方法及其 Matlab 程序设计* (in Chinese), 2010, chapter 11.
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 16.
 - P. E. Gill, W. Murray, M. H. Wright, *Practical Optimization*, Academic Press, 1981.

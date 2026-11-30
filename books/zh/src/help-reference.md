@@ -6,17 +6,18 @@
 
 | 模块 | 内容 |
 | --- | --- |
-| 根 | `Vector`、`Matrix`、`Objective`、`Evaluator`、`Function`、`value_only`、`Bounds`、`StopOptions`、`Tolerance`、`Solution`、`Status`、`Error`、`minimize`、`Method`、`Options` |
-| `line_search` | `armijo`、`minimize_scalar`、`minimize_scalar_with_options`、`ScalarMethod` |
-| `local` | `lbfgs`、`newton_cg`、`trust_region_cg`、`steihaug`、`strong_wolfe`、`HessianVector` |
+| 根 | `Vector`、`Matrix`、`Objective`、`Evaluator`、`Function`、`ValueOnly`、`value_only`、`Bounds`、`EvaluationCounts`、`StopOptions`、`TerminationReason`、`Tolerance`、`EvaluationError`、`Solution`、`Status`、`Error`、`minimize`、`Method`、`Options` |
+| `line_search` | `armijo`、`minimize_scalar`、`minimize_scalar_with_options`、`ScalarMethod`、`ScalarOptions`、`ScalarSolution` |
+| `local` | `lbfgs`、`newton_cg`、`trust_region_cg`、`steihaug`、`strong_wolfe`、`HessianVector`、`SteihaugTermination` |
 | `bounded` | `projected_gradient`、`projected_gradient_norm` |
 | `trust_region` | 稠密牛顿信赖域 `minimize`、`subproblem`，并重导出 Steihaug 族 |
+| `problem` | `Bounds`（构造、投影、单位盒映射、抽样） |
 | `derivative_free` | `pattern_search`、`nelder_mead` |
 | `global` | `differential_evolution`、`particle_swarm` 及观察者变体 |
 | `least_squares` | `LeastSquares`、两个 LM 入口 |
 | `quadratic` | `QuadraticProgram`、`minimize`、`equality_constrained` |
 | `constrained` | `ConstrainedProblem`、`Constraints`、SQP/PHR 入口 |
-| `core` | `EvaluationContext`、`BudgetOptions`、`SearchTermination`、观察者类型 |
+| `core` | `EvaluationContext`、`BudgetOptions`、`EvaluatedPoint`、`Control`、`EvaluationEvent`、`Observer`、`SearchTermination` |
 | `utils` | `validate_slice`、`solve_dense`、`directional_difference`、RNG 重导出 |
 
 ## 20.2 停止与容差
@@ -34,6 +35,8 @@
 `Tolerance`：`absolute` 与 `relative` 有限非负且至少一个为正；判据 `difference <= absolute + relative * scale`。
 
 `BudgetOptions`（值域搜索）：`max_evaluations` 默认 10000，`target_value` 默认 `None`。
+
+`StopOptions`、`Tolerance` 与 `BudgetOptions` 提供公开的 `validate()`：解入口在回调之前调用，拒绝非正预算、非有限目标值、负容差与全零容差，返回 `Error::InvalidInput`。
 
 `ArmijoOptions`：1、0.5、0.2、60（依次为初步长、收缩因子、充分下降系数、试探上限）。
 
@@ -73,6 +76,8 @@
 | `PsoOptions::velocity_limit` | \\((0,1]\\) |
 | `derivative_free::Options::initial_step` | \\((0,1]\\) |
 | `Broyden { phi }` | \\([0,1]\\) |
+
+各求解器选项类型公开 `validate()`：`LbfgsOptions`、`NewtonCgOptions`、`StrongWolfeOptions`、`SteihaugOptions`、`TrustRegionCgOptions`、`derivative_free::Options`。入口在首次回调之前调用该检查，覆盖预算、越界参数与容差。
 
 ## 20.4 报告类型
 
@@ -185,6 +190,27 @@ match minimize(&problem, &Vector::from_element(1, 1.0), Method::Bfgs, &Options::
 ## 20.8 配置迁移
 
 旧版本位于 `Options` 顶层的停止字段已移入 `Options::stopping`；`TrustRegionOptions.solver` 已改为 `TrustRegionOptions.stopping`；QP 接收 `&options.stopping`；约束共享判据位于 `ConstrainedOptions.solver.stopping`。
+
+## 20.9 教材与程序对照
+
+课程资料《最优化方法及其 Matlab 程序设计》（马昌凤，2010）包含 12 章 PDF 讲稿与配套 Matlab 程序；讲稿目录为 `PPT课件CTEX/` 与 `PPT课件PDF/`，程序目录为 `Matlab程序/`。下表把教材章节、程序文件与 nlopt4r 的对应入口并列。
+
+| 教材章节 | Matlab 程序 | nlopt4r 入口与构件 |
+| --- | --- | --- |
+| 1 最优化理论基础 | `fun.m`、`gfun.m`、`Hess.m` | `StopOptions`、`TerminationReason`；第 1 章 |
+| 2 线搜索技术 | `golds.m`、`qmin.m`、`armijo.m` | `line_search::{minimize_scalar_with_options, armijo}`；第 2 章 |
+| 3 最速下降法和牛顿法 | `grad.m`、`dampnm.m`、`revisenm.m` | `Method::{SteepestDescent, DampedNewton, ModifiedNewton}`；第 3–4 章 |
+| 4 共轭梯度法 | `frcg.m` | `Method::FletcherReeves`；第 3 章 |
+| 5 拟牛顿法 | `bfgs.m`、`dfp.m`、`sr1.m`、`broyden.m` | `Method::{Bfgs, Dfp, Sr1, Broyden}`；第 4 章 |
+| 6 信赖域方法 | `trustq.m`、`trustm.m` | `trust_region::{subproblem, minimize}`、`local::{steihaug, trust_region_cg}`；第 5 章 |
+| 7 非线性最小二乘问题 | `lmm.m` | `least_squares::{levenberg_marquardt, levenberg_marquardt_with_options}`；第 7 章 |
+| 8 最优性条件 | 理论推导 | `ConstrainedSolution` 的三类 KKT 诊断量；第 1 章 |
+| 9 罚函数法 | `multphr.m` | `constrained::augmented_lagrangian`；第 11 章 |
+| 10 可行方向法 | 理论推导 | `bounded::{projected_gradient, projected_gradient_norm}`、`quadratic::minimize`；第 8、10 章 |
+| 11 二次规划 | `qpact.m`、`qlag.m`、`callqpact.m` | `quadratic::{QuadraticProgram, minimize, equality_constrained}`；第 10 章 |
+| 12 序列二次规划法 | `sqpm.m`、`qpsubp.m`、`newtlagr.m`、`lagsqp.m` | `constrained::{sqp_with_restoration, minimize}`；第 11 章 |
+
+第 2、3、5、7、10、11 章含按教材推导重绘的示意图，图注给出对应的教材节号与程序文件。
 
 ## 理论背景
 

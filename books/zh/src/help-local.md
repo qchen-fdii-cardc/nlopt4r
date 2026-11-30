@@ -282,7 +282,7 @@ pub fn trust_region_cg<P: HessianVector + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-`SteihaugStep` 字段：`step`、`value`、`iterations`、`hessian_products`、`termination`。内层终止原因：
+`SteihaugStep` 字段：`step`、`value`、`iterations`、`hessian_products`、`termination: SteihaugTermination`。内层终止原因：
 
 | 变体 | 条件 |
 | --- | --- |
@@ -313,6 +313,14 @@ where
 ## 16.9 一元搜索
 
 ```rust,ignore
+pub fn minimize_scalar<F: Fn(f64) -> f64>(
+    f: F,
+    bounds: (f64, f64),
+    tolerance: f64,
+    max_iterations: usize,
+    method: ScalarMethod,
+) -> Result<ScalarSolution, Error>
+
 pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
     f: F,
     bounds: (f64, f64),
@@ -321,6 +329,8 @@ pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
 ) -> Result<ScalarSolution, Error>
 ```
 
+- `minimize_scalar` 为便捷入口：单一绝对区间容差与迭代上限，相对容差固定为 \\(\sqrt{\varepsilon_{\text{mach}}}\\)；
+- `minimize_scalar_with_options` 接受完整的 `ScalarOptions` 与严格目标预算；
 - `ScalarMethod::GoldenSection` 与 `ScalarMethod::Parabolic`（Brent 保护插值）；
 - 区间默认容差：绝对 \\(10^{-8}\\)，相对 \\(\sqrt{\varepsilon_{\text{mach}}}\\)；
 - `ScalarSolution` 字段：`x`、`value`、`bracket`、`iterations`、`status`、`termination_reason`、`evaluations`。
@@ -352,7 +362,7 @@ Ok::<(), nlopt4r::Error>(())
 
 ## 理论背景
 
-- 线搜索条件：见[第 3 章](theory-line-search.md)。
+- 线搜索条件：见[第 2 章](theory-line-search.md)。
 - 拟牛顿与牛顿法：见[第 4 章](theory-newton.md)。
 - 信赖域：见[第 5 章](theory-trust-region.md)。
 - 大规模与矩阵自由：见[第 6 章](theory-large-scale.md)。

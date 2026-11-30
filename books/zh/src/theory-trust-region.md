@@ -30,6 +30,10 @@ $$
 
 当 \\(H_k\\) 不定且 \\(g_k\\) 与最小特征子空间正交时，解位于边界，对应“硬情形”。稠密实现通过对称特征分解与乘子搜索覆盖该情形。
 
+![信赖域子问题的几何](images/trust-region-geometry.svg)
+
+图 5-1 g=(3,2.4)、H=diag(1,4)、Δ=1.5 的子问题：q 的无约束极小点（空心点）位于圆外，解 d* 位于边界，乘子 λ≈1.106；细线为 q 的等值线，虚线为边界切线。教材第 6 章 6.1 节与 6.3 节讨论同一子问题的内部解、边界解与乘子。
+
 ## 5.2 稠密谱求解器
 
 `trust_region::subproblem(g, H, radius)` 直接求解上述子问题：
@@ -94,5 +98,6 @@ $$
 
 ## 参考
 
+- 马昌凤，《最优化方法及其 Matlab 程序设计》，2010，第 6 章。
 - J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., 2006, Chapter 4.
 - T. Steihaug, “The conjugate gradient method and trust regions in large scale optimization,” *SIAM J. Numer. Anal.* 20 (1983), 626–637.
