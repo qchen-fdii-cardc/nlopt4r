@@ -413,7 +413,8 @@ README correspondence table, the book cross-reference and the documented
 behavioral comparisons; the implementations follow published mathematical
 descriptions and state their differences from the reference routines in the
 README. The maintainer accepted this review and authorized the 1.0.0 release
-under MIT OR Apache-2.0.
+under MIT OR Apache-2.0. Version 1.0.0 was published to crates.io on
+2026-11-30.
 
 The manifest now declares Rust 1.88 after a successful locked library check with
 Rust 1.88.0. The locked nalgebra 0.34.2 declares Rust 1.87, while nlopt4r uses
