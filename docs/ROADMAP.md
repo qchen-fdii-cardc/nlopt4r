@@ -410,6 +410,10 @@ authorization.
 
 Version 1.0.0 was published to crates.io on 2026-11-30
 (2026-11-30T07:15:44Z) as a 242,967-byte crate under MIT OR Apache-2.0.
+Version bumps, Git tags, crate uploads and Pages deployments are manual; the
+exact command sequence is [RELEASING.md](RELEASING.md). Pushing a commit or tag
+starts no workflow, because the validation and Pages workflows use only
+`workflow_dispatch`.
 The manifest supplies the package name/version, pure-Rust runtime dependencies,
 repository, documentation, homepage, keywords, categories and both license
 files. The maintainer selected the dual license on 2026-11-30.

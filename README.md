@@ -284,6 +284,7 @@ Repository guides:
 - [Solver selection and mathematical foundations](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/THEORY.md)
 - [Benchmark protocol](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md)
 - [Release and extension plan](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROADMAP.md)
+- [Manual versioning and release checklist](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/RELEASING.md)
 
 ## Book and deployment
 
