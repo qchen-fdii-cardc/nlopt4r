@@ -1,10 +1,13 @@
 # Measured first-release baseline
 
-Algorithm source: `5a245cada6c8a60cf4059a4437004b674c1ee39b`, with a clean
-working tree at experiment launch and completion. Release builds used Rust
-1.99.1 on Linux/x86_64, Intel Core i7-12700H. CPU affinity, frequency,
-background load and compiler flags were not controlled; no portable wall-time
-speedup is claimed.
+These measurements are historical records from the stated source revisions,
+made before the 1.0.0 release. They document the first-release behavior and are
+not a claim about arbitrary later revisions. Algorithm source:
+`5a245cada6c8a60cf4059a4437004b674c1ee39b`, with a clean working tree at
+experiment launch and completion. The pairing experiments below cite their own
+later revisions. Release builds used Rust 1.99.1 on Linux/x86_64, Intel Core
+i7-12700H. CPU affinity, frequency, background load and compiler flags were not
+controlled; no portable wall-time speedup is claimed.
 
 All groups use seeds 0..29 and the default algorithm settings at that revision.
 DE: population 40, F=0.8, CR=0.9. PSO: population 40, inertia=0.7,
@@ -107,31 +110,37 @@ The data do **not** show Rust L-BFGS beating native NLopt in objective-call cost
 
 ## Validation and measured coverage
 
-- Stable and Rust 1.88.0 workspace tests pass: 90 solver integration tests,
-  three solver unit tests, one doctest, ten native comparisons and 14 tooling
-  tests (118 total).
+At the baseline revision, stable and Rust 1.88.0 workspace tests passed: 90
+solver integration tests, three solver unit tests, one doctest, ten native
+comparisons and 14 tooling tests (118 total). Those counts are historical; the
+current 1.0.0 release has 90 solver integration tests, 3 unit tests, 16
+doctests, 10 native comparisons and 28 benchmark-tool tests. The extension
+example has no tests, and default `cargo test` runs the solver package only.
+
 - Formatting, strict all-target Clippy and warning-free workspace docs pass.
 - All 13 Criterion kernel smoke checks pass; offline mode avoids metadata
   network stalls.
 - Allocation regressions enforce vector/limited-memory workspace at dimensions
   512 and 2048; matrix-free and ill-conditioned solver tests also pass.
-- The extracted package passes all 94 pure-Rust tests. An independent application
-  builds against it and verifies buffered local and seeded global APIs.
-- Publication dry-run succeeds and explicitly aborts upload. The pre-report
-  archive contains 55 files, about 98.2 KiB compressed, with native/tooling
-  directories excluded. Repeat packaging after documentation updates.
-- Licensing and MATLAB-source redistribution were release blockers for this pass;
-  no license was guessed and nothing was uploaded. The later 2026-11-30 provenance
-  review and dual-license declaration are recorded in ROADMAP.md.
+- At the baseline revision, the extracted package passed all 94 pure-Rust
+  tests, and an independent application verified buffered local and seeded
+  global APIs. The published 1.0.0 archive contains 125 files and 242,967
+  compressed bytes according to crates.io metadata.
+- Publication dry-run succeeded before release. The pre-report archive at the
+  baseline revision contained 55 files, about 98.2 KiB compressed, with
+  native/tooling directories excluded.
+- Licensing and MATLAB-source redistribution were unresolved at this baseline;
+  nothing was uploaded then. The 2026-11-30 provenance review, dual-license
+  declaration and 1.0.0 publication are recorded in ROADMAP.md.
 
 `cargo llvm-cov -p nlopt4r --json --output-path target/coverage-full.json`
-measured **90.05% lines** (3331/3699), **93.91% functions** (262/279) and
-88.34% regions (5546/6278), excluding doctests and native tooling.
-Seventeen functions and 732 regions remain unexecuted; utility solve paths,
-callback adapters, validation/error handling and Wolfe safeguards are remaining
-coverage areas. Branch coverage was **not instrumented**, so no branch-coverage
-percentage is claimed. These measurements are a baseline, not a proof of
-numerical correctness or a newly invented coverage threshold.
+measured, at the baseline revision, **90.05% lines** (3331/3699), **93.91%
+functions** (262/279) and 88.34% regions (5546/6278), excluding doctests and
+native tooling. Seventeen functions and 732 regions remained unexecuted;
+utility solve paths, callback adapters, validation/error handling and Wolfe
+safeguards are remaining coverage areas. Branch coverage was **not
+instrumented**, so no branch-coverage percentage is claimed. These measurements
+are a baseline, not a proof of numerical correctness or a coverage threshold.
 
 Exact COCO/BBOB/CEC/CUTEst integration, additional certified datasets, full
 L-BFGS-B, preconditioning and further adaptive strategies remain explicitly

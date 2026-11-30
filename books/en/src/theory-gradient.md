@@ -50,18 +50,19 @@ The restart period \\(n+1\\) gives finite termination on quadratic objectives; o
 | --- | --- | --- | --- |
 | Steepest descent | 1 gradient + line search | \\(O(n)\\) | Linear; slow on ill-conditioned problems |
 | Normalized gradient | 1 gradient + line search | \\(O(n)\\) | Linear |
-| Fletcher–Reeves | 1 gradient + line search | \\(O(n)\\) | Near superlinear (finite on quadratics) |
+| Fletcher–Reeves | 1 gradient + line search | \\(O(n)\\) | Linear in general; finite on quadratics |
 
 All three read analytic gradients. `Method::{SteepestDescent, NormalizedGradient, FletcherReeves}` in `minimize` selects them; the gradient-tolerance test appears in chapter 1.
 
 ## 3.4 Callbacks and counts
 
-Each outer iteration requests one combined value/gradient evaluation, and each line-search trial requests one objective value. `EvaluationCounts::objective` records all objective calls, while `gradient` records combined calls. The budget `StopOptions::max_evaluations` covers both categories and charges rejected trials.
+Each outer iteration requests one combined value/gradient evaluation, and each line-search trial requests one objective value. `EvaluationCounts::objective` records all objective calls, while `gradient` records combined calls. The budget `StopOptions::max_evaluations` limits objective calls only and charges rejected trials.
 
 ## Software interface
 
 - `minimize` and the `Method` enum: see [chapter 16](help-local.md).
 - Callback interfaces: see [chapter 15](help-callbacks.md).
+- API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html).
 
 ## References
 

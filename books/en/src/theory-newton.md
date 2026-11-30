@@ -88,7 +88,7 @@ The four updates share these rules:
 - the SR1 update requires \\(|(s-By)^\top y|>10^{-8}\|s-By\|\|y\|\\);
 - each iteration checks descent: if \\(g^\top d\ge -10^{-12}\|g\|\|d\|\\), the direction becomes \\(-g\\) and the inverse Hessian resets to the identity.
 
-A passing curvature and definiteness test applies the update; a failing test keeps the current model and returns to the steepest-descent direction.
+A failing curvature or definiteness test skips the update and keeps the current inverse model. This is independent of the descent safeguard: when the computed direction fails its descent test, the direction becomes \\(-g\\) and the inverse model resets to the identity.
 
 ## 4.4 Cost and problem size
 
@@ -105,6 +105,7 @@ Chapter 6 covers limited-memory and matrix-free alternatives for large problems.
 - The `Method` enum and `minimize`: see [chapter 16](help-local.md).
 - The Hessian callback `Function::with_hessian`: see [chapter 15](help-callbacks.md).
 - Line-search settings `Options::line_search`: see [chapter 2](theory-line-search.md) and [chapter 20](help-reference.md).
+- API pages (docs.rs): [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html), [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html), [`Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Options.html).
 
 ## References
 

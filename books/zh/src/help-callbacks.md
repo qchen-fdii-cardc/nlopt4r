@@ -2,6 +2,8 @@
 
 nlopt4r 的求解器通过统一回调接口读取目标值、梯度、Hessian、残差与约束。本章列出三种接口、适配关系与输出校验规则。
 
+docs.rs API：[`Objective`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Objective.html)、[`Evaluator`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Evaluator.html)、[`Function`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Function.html)、[`ValueOnly`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.ValueOnly.html)、[`value_only`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.value_only.html)、[`EvaluationError`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationError.html)、[`Vector`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/type.Vector.html)、[`Matrix`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/type.Matrix.html)。
+
 ## 15.1 类型别名
 
 ```rust,ignore

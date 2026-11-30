@@ -6,6 +6,8 @@ This chapter covers three interface groups: differential evolution and particle 
 
 All three method families require finite box constraints:
 
+API pages (docs.rs): [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html), [`value_only`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.value_only.html).
+
 ```rust
 use nlopt4r::Bounds;
 
@@ -37,6 +39,8 @@ pub fn differential_evolution<P: Evaluator + ?Sized>(
     options: &DeOptions,
 ) -> Result<GlobalSolution, Error>
 ```
+
+API pages (docs.rs): [`differential_evolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.differential_evolution.html), [`DeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.DeOptions.html).
 
 Algorithm state:
 
@@ -82,6 +86,8 @@ pub fn particle_swarm<P: Evaluator + ?Sized>(
 ) -> Result<GlobalSolution, Error>
 ```
 
+API pages (docs.rs): [`particle_swarm`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.particle_swarm.html), [`PsoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.PsoOptions.html).
+
 Update rules:
 
 <div class="math">
@@ -116,6 +122,8 @@ where \\(p_i\\) is the personal best, \\(g\\) the previous generation's global-b
 
 Both algorithms have `*_with_observer` variants (`differential_evolution_with_observer` and `particle_swarm_with_observer`); the observer runs after each valid evaluation and returns `Control::Continue` or `Control::Stop`:
 
+API pages (docs.rs): [`differential_evolution_with_observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.differential_evolution_with_observer.html), [`particle_swarm_with_observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.particle_swarm_with_observer.html), [`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationEvent.html), [`Control`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.Control.html), [`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html).
+
 ```rust
 use nlopt4r::{Bounds, value_only, core::{Control, EvaluationEvent, SearchTermination},
     global::{DeOptions, differential_evolution_with_observer}};
@@ -139,6 +147,8 @@ An observer error reports the search with the best valid point as its checkpoint
 
 ## 17.5 Reading global results
 
+API page (docs.rs): [`GlobalSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.GlobalSolution.html).
+
 `GlobalSolution` fields:
 
 | Field | Meaning |
@@ -150,7 +160,7 @@ An observer error reports the search with the best valid point as its checkpoint
 | `seed` | Seed of this run |
 | `diversity` | Maximum over coordinates of the population spread divided by the domain width |
 
-`target_reached()` corresponds to the `TargetReached` status alone. The returned point is the best evaluated point; global optimality follows from the specific landscape and budget (the measured tables of chapter 13 give hit rates and ERT per problem class).
+`target_reached()` corresponds to the `TargetReached` status alone. The returned point is the best evaluated point; it is not a certified global optimum. The measured tables of chapter 13 give empirical hit rates and ERT per problem class.
 
 ## 17.6 Bounded derivative-free local search
 
@@ -169,6 +179,8 @@ pub fn nelder_mead<P: Evaluator + ?Sized>(
     options: &Options,
 ) -> Result<Solution, Error>
 ```
+
+API pages (docs.rs): [`pattern_search`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/fn.pattern_search.html), [`nelder_mead`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/fn.nelder_mead.html), [`derivative_free::Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Options.html), [`derivative_free::Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Solution.html).
 
 - `pattern_search`: positive and negative coordinate trials around the current best point, halving the step after a failed poll; zero-width coordinates are skipped, and points left unchanged by projection are skipped;
 - `nelder_mead`: the initial simplex has one vertex per free coordinate, with reflection 1, expansion 2, contraction 1/2 and shrink 1/2; projection can compress the simplex;
@@ -197,6 +209,8 @@ Ok::<(), nlopt4r::Error>(())
 `Solution` fields: `x`, `value`, `iterations`, `evaluations`, `termination_reason`. A step or diameter below the threshold reports `Stagnated`, a state recording that the step/diameter fell below the threshold; the optimality certificate comes from separate criteria.
 
 ## 17.7 Budget and stopping semantics
+
+API pages (docs.rs): [`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html), [`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html).
 
 - `BudgetOptions.max_evaluations` is a strict cap, and the count includes initialization and failed callbacks;
 - with `target_value` present, any valid point reaching \\(f(x)\le\\) target stops the search;

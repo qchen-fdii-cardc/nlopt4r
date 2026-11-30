@@ -1,9 +1,11 @@
 # nlopt4r improvement and release plan
 
-Assessment date: 2026-11-25. The design below is the original plan; the status
-checklist records what has actually been implemented and validated.
-Preserve the pure-Rust default library and its borrowed callback interfaces.
-Do not attempt to duplicate every NLopt algorithm before a first release.
+Assessment date: 2026-11-25; release record updated 2026-11-30. This page
+preserves the original implementation plan and records what was actually
+implemented. Version 1.0.0 was published to crates.io on 2026-11-30 under
+MIT OR Apache-2.0. The pure-Rust default library and its borrowed callback
+interfaces remain the compatibility boundary; the crate does not attempt to
+duplicate every NLopt algorithm.
 
 ## Implementation status
 
@@ -36,11 +38,12 @@ Do not attempt to duplicate every NLopt algorithm before a first release.
   - [x] Explicit SQP restoration and full constrained error checkpoints.
   - [x] Rectangular/rank-deficient/scaled, budget/failure and certified NIST
     Misra1a regressions; legacy solver behavior retained.
-- [x] M5 initial catalog, benchmark protocol, theory, CI and coverage:
+- [x] M5 initial catalog, benchmark protocol, theory, validation workflow and coverage:
   - [x] 35 independently verified objectives and counted derivative adapters.
   - [x] JSONL/CSV, histories, failure-inclusive ERT and external algorithm registry.
   - [x] Manufactured KKT properties and certified NIST Misra1a verification.
-  - [x] Theory/selection guides, stable/MSRV/native/smoke/coverage CI.
+  - [x] Theory/selection guides and a manual-dispatch validation workflow covering
+    stable/MSRV, native-reference, benchmark-smoke and coverage jobs.
   - [x] Measured coverage, standalone package/consumer and publication dry-run.
 
 [Measured results and validation](BENCHMARK_RESULTS.md) record the exact source,
@@ -50,8 +53,8 @@ first-release phase, not every longer-term item in the original design below.
 ### Open extension work (not completed)
 
 - [ ] Exact COCO/BBOB, CEC/CUTEst adapters and broader certified NIST datasets.
-- [ ] Shifted/rotated/noisy catalog instances and scheduled high-dimensional
-  multi-target experiments with statistical confidence intervals.
+- [ ] Broader shift/rotation/noise studies across more instance seeds, plus
+  scheduled high-dimensional multi-target experiments with confidence intervals.
 - [ ] Preconditioning, full L-BFGS-B, adaptive global strategies and polishing.
 - [ ] Further constrained scaling/filter work and reusable QP factorization updates.
 - [ ] P3 algorithms and sparse/AD/GPU/mixed-integer/multiobjective projects.
@@ -61,7 +64,10 @@ These are future extensions, not claims made by the initial catalog or solvers.
 Unchecked milestones are not complete; optional future algorithms and external
 licensed datasets are not implicitly completed by another solver.
 
-## 1. Initial assessment against NLopt
+## 1. Initial assessment against NLopt (historical, 2026-11-25)
+
+The recommended directions below were subsequently implemented; the status
+list above is the authoritative completion record.
 
 Before this implementation pass, the package had dense gradient/quasi-Newton/Newton methods, scalar
 searches, spectral trust regions, least squares, QP, SQP and augmented Lagrangian
@@ -297,7 +303,7 @@ test functions as a modern benchmark suite merely by collecting their names.
 
 ### Three complementary test layers
 
-1. Fast deterministic CI: preserve all existing tests; validate catalog formulas,
+1. Fast deterministic validation: preserve all existing tests; validate catalog formulas,
    derivatives by directional differences, analytic optima and KKT residuals.
    Cover budgets on initialization/trials/partial generations, invalid options,
    callback errors, accepted checkpoints, ties, fixed bounds and degeneration.
@@ -312,8 +318,9 @@ test functions as a modern benchmark suite merely by collecting their names.
 Add coverage tooling (for example cargo-llvm-cov) only when implementing coverage
 measurement. Publish branch/function gaps and prioritize numerical/error paths;
 do not set a percentage target before a measured baseline.
-Keep stochastic CI on fixed small cases/seeds; evaluate statistical robustness
-with 30 seeds offline rather than flaky random "always converges" tests.
+Keep stochastic checks on fixed small cases/seeds; evaluate statistical
+robustness with 30 seeds offline rather than flaky random
+"always converges" tests.
 
 ### Benchmark commands to implement
 
@@ -378,8 +385,9 @@ Theory coverage:
 - DE mutation/crossover/selection and PSO memory/velocity dynamics as above;
   finite-budget search success does not establish a global convergence theorem.
 
-Build examples and doctests in CI. Review references and provenance before
-redistribution; cite papers, do not reproduce their copyrighted text or figures.
+Build examples and doctests in the validation workflow. Review references and
+provenance before redistribution; cite papers, do not reproduce their
+copyrighted text or figures.
 
 ## 7. Delivery sequence and acceptance gates
 
@@ -395,15 +403,16 @@ redistribution; cite papers, do not reproduce their copyrighted text or figures.
 M2 and M3 can be independent after M1; do not make PSO wait for every local
 algorithm. Documentation and targeted tests accompany every implementation
 commit. Commit each coherent change; publish benchmark evidence before claiming
-performance improvements. Push only when repository authentication is resolved.
+performance improvements. Future publication requires explicit maintainer
+authorization.
 
-## 8. Publication preparation (no upload authorized)
+## 8. Publication record
 
-The current manifest retains the package name/version and pure-Rust runtime
-dependency, and now supplies repository, documentation, homepage, keywords,
-categories and the dual MIT OR Apache-2.0 license with LICENSE-MIT and
-LICENSE-APACHE. The maintainer selected this license on 2026-11-30. Do not
-rename the repository remote.
+Version 1.0.0 was published to crates.io on 2026-11-30
+(2026-11-30T07:15:44Z) as a 242,967-byte crate under MIT OR Apache-2.0.
+The manifest supplies the package name/version, pure-Rust runtime dependencies,
+repository, documentation, homepage, keywords, categories and both license
+files. The maintainer selected the dual license on 2026-11-30.
 
 ### Provenance review (2026-11-30)
 
@@ -416,16 +425,17 @@ README. The maintainer accepted this review and authorized the 1.0.0 release
 under MIT OR Apache-2.0. Version 1.0.0 was published to crates.io on
 2026-11-30.
 
-The manifest now declares Rust 1.88 after a successful locked library check with
+The manifest declares Rust 1.88 after a successful locked library check with
 Rust 1.88.0. The locked nalgebra 0.34.2 declares Rust 1.87, while nlopt4r uses
 let-chains (Rust 1.88+). Dependency MSRV alone is not package MSRV.
 Rust 1.88.0 was installed for validation without changing the default toolchain.
-Keep minimum-compiler testing in CI and review dependency updates against it.
+The manual validation workflow tests both stable and Rust 1.88.0; review
+dependency updates against the declared minimum.
 
-Default library consumers and default repository tests now build pure Rust.
+Default library consumers and default repository tests build pure Rust.
 Native NLopt is isolated in `tools/nlopt-reference`; invoke
-`cargo test -p nlopt4r-reference` for the ten comparisons.
-Keep an explicit native-reference CI job.
+`cargo test -p nlopt4r-reference` for the ten comparisons. The manual validation
+workflow includes a native-reference job.
 
 Safe validation commands from the package directory:
 
@@ -442,21 +452,32 @@ cargo publish --dry-run --locked --registry crates-io
 Inspect the archive for source/examples/tests, unintended datasets and secrets;
 check compressed size. Compile/test the extracted package, and compile a small
 external path-dependent application against that extracted source to catch
-repository-only assumptions. Native references must remain in unpublished tooling.
-Do not read credential files, run login again or issue a real publish command.
+repository-only assumptions. Native references remain in unpublished tooling.
+Run a dry-run before any future release; a real publication requires explicit
+maintainer authorization.
 
 A successful dry-run verifies local packaging/builds, not license rights,
 registry name ownership/availability, token permissions or final server
 acceptance. A license warning means not release-ready even if Cargo exits zero.
-No release tag or actual upload should happen until these gates are satisfied.
+These gates were satisfied for 1.0.0 and must be satisfied again for any later
+release.
 
-### Validation performed in this planning pass
+### Current 1.0.0 validation record
+
+- Published crate: 125 files, 242,967 bytes compressed (crates.io metadata).
+- Solver package: 90 integration tests, 3 unit tests and 16 doctests.
+- Native-reference package: 10 tests; benchmark tool: 28 tests. The extension
+  example has no tests. Default `cargo test` runs the solver package only.
+- Formatting, strict all-target Clippy and warning-free API documentation pass
+  locally; the book builds and link checks pass.
+
+### Validation performed before the initial release milestone (historical)
 
 - `cargo publish --dry-run --locked --registry crates-io` succeeded, verified
-  the extracted library and explicitly aborted upload. The initial inventory
+  the extracted library and explicitly aborted upload. That initial inventory
   contained 26 files and no unrelated datasets/build output/credential files.
-- All 62 integration tests and one doctest passed against the extracted source,
-  including all nine native NLopt comparison tests.
+- At that revision, 62 integration tests and one doctest passed against the
+  extracted source, including nine native NLopt comparison tests.
 - Formatting, all-target Clippy with warnings denied, warning-free API
   documentation and local Markdown link checks passed.
 - An independent application built and ran against the extracted package using
@@ -466,10 +487,8 @@ No release tag or actual upload should happen until these gates are satisfied.
   this is compiler compatibility evidence, not a proof that arbitrary future
   dependency versions will preserve the MSRV.
 
-Repeat the dry-run on the final committed source whenever metadata or package
-contents change. The earlier missing-license warning is resolved by the dual
-license declaration. Cargo cannot verify provenance; the 2026-11-30 review is
-recorded in section 8.
+The earlier missing-license warning is resolved by the dual license declaration.
+Cargo cannot verify provenance; the 2026-11-30 review is recorded above.
 
 ## 9. References
 

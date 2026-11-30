@@ -31,6 +31,8 @@ pub struct Constraints {
 }
 ```
 
+docs.rs API：[`Constraints`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.Constraints.html)。
+
 构造函数：
 
 | 构造 | 用途 |
@@ -56,11 +58,15 @@ pub trait ConstrainedProblem: Evaluator {
 }
 ```
 
+docs.rs API：[`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/trait.ConstrainedProblem.html)。
+
 - 目标值/梯度来自 `Evaluator` 或 `Objective` 适配器；
 - `lagrangian_hessian` 返回 \\(L\\) 的 Hessian，两个精确 Hessian 方法要求该值；
 - 约束回调失败经 `try_constraints` 上报为 `Error::Evaluation { operation: "constraints" }`。
 
 ## 19.3 入口与选项
+
+docs.rs API：[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/enum.Method.html)、[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.minimize.html)、[`augmented_lagrangian`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.augmented_lagrangian.html)、[`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedOptions.html)、[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html)。
 
 | 入口 | 算法 | 约束类型 |
 | --- | --- | --- |
@@ -91,16 +97,25 @@ pub fn augmented_lagrangian<P: ConstrainedProblem + ?Sized>(
 ) -> Result<ConstrainedSolution, Error>
 ```
 
-SQP 的 \\(l_1\\) 罚参数取当前乘子最大值加 1，乘子按 \\(\mu^+=\mu-\rho h\\)、\\(\lambda^+=\max(0,\lambda-\rho g)\\) 插值。PHR 内层目标为
+SQP 的 \\(l_1\\) 罚参数取当前值与“最大乘子绝对值加 1”中的较大者；乘子沿接受步长插值：
 
 <div class="math">
 $$
-\Phi(x)=f(x)+\sum_i\frac{1}{2\rho}\Bigl[\max(0,\mu_i-\rho h_i)^2-\mu_i^2\Bigr]
+\mu^+=(1-\alpha)\mu+\alpha\mu^{\text{QP}},\qquad
+\lambda^+=(1-\alpha)\lambda+\alpha\lambda^{\text{QP}}.
+$$
+</div>
+
+PHR 则按 \\(\mu\leftarrow\mu-\rho h\\)、\\(\lambda\leftarrow\max(0,\lambda-\rho g)\\) 更新乘子。其内层目标为
+
+<div class="math">
+$$
+\Phi(x)=f(x)-\mu^\top h(x)+\frac{\rho}{2}\lVert h(x)\rVert^2
 +\sum_j\frac{1}{2\rho}\Bigl[\max(0,\lambda_j-\rho g_j)^2-\lambda_j^2\Bigr],
 $$
 </div>
 
-罚参数在连续外层迭代 \\(k\ge2\\) 且违度量超过上一轮 0.8 倍时加倍。
+罚参数在连续外层迭代 \\(k\ge2\\) 且残差超过上一轮 0.8 倍时加倍。
 
 ## 19.4 带恢复的 SQP
 
@@ -109,6 +124,8 @@ pub fn sqp_with_restoration<P: ConstrainedProblem + ?Sized>(
     p: &P, x0: &Vector, options: &SqpOptions,
 ) -> Result<SqpSolution, SqpError>
 ```
+
+docs.rs API：[`sqp_with_restoration`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.sqp_with_restoration.html)、[`SqpOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpOptions.html)、[`SqpSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpSolution.html)、[`SqpError`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpError.html)、[`RestorationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.RestorationEvent.html)。
 
 线性化 QP 不可行时进入仅约束的恢复阶段：
 
@@ -148,6 +165,8 @@ pub struct SqpSolution {
 | `last_constrained` | 完整外层检查点（含乘子），有效状态出现前为 `None` |
 
 ## 19.5 结果判读
+
+docs.rs API：[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html)。
 
 `ConstrainedSolution` 字段：
 

@@ -1,24 +1,26 @@
 # 20. 选项、报告与错误参考
 
-本章把全部公开选项的默认值与报告字段汇总为查阅表。各入口的用法见第 14–19 章，数学定义见第一部分对应章节。
+本章把全部公开选项的默认值与报告字段汇总为查阅表。各入口的用法见第 14–19 章，数学定义见第一部分对应章节。已发布的 API 参考：<https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
 
 ## 20.1 模块地图
 
 | 模块 | 内容 |
 | --- | --- |
-| 根 | `Vector`、`Matrix`、`Objective`、`Evaluator`、`Function`、`ValueOnly`、`value_only`、`Bounds`、`EvaluationCounts`、`StopOptions`、`TerminationReason`、`Tolerance`、`EvaluationError`、`Solution`、`Status`、`Error`、`minimize`、`Method`、`Options` |
-| `line_search` | `armijo`、`minimize_scalar`、`minimize_scalar_with_options`、`ScalarMethod`、`ScalarOptions`、`ScalarSolution` |
-| `local` | `lbfgs`、`newton_cg`、`trust_region_cg`、`steihaug`、`strong_wolfe`、`HessianVector`、`SteihaugTermination` |
-| `bounded` | `projected_gradient`、`projected_gradient_norm` |
-| `trust_region` | 稠密牛顿信赖域 `minimize`、`subproblem`，并重导出 Steihaug 族 |
-| `problem` | `Bounds`（构造、投影、单位盒映射、抽样） |
-| `derivative_free` | `pattern_search`、`nelder_mead` |
-| `global` | `differential_evolution`、`particle_swarm` 及观察者变体 |
-| `least_squares` | `LeastSquares`、两个 LM 入口 |
-| `quadratic` | `QuadraticProgram`、`minimize`、`equality_constrained` |
-| `constrained` | `ConstrainedProblem`、`Constraints`、SQP/PHR 入口 |
-| `core` | `EvaluationContext`、`BudgetOptions`、`EvaluatedPoint`、`Control`、`EvaluationEvent`、`Observer`、`SearchTermination` |
-| `utils` | `validate_slice`、`solve_dense`、`directional_difference`、RNG 重导出 |
+| [根](https://docs.rs/nlopt4r/1.0.0/nlopt4r/) | `Vector`、`Matrix`、`Objective`、`Evaluator`、`Function`、`ValueOnly`、`value_only`、`Bounds`、`EvaluationCounts`、`StopOptions`、`TerminationReason`、`Tolerance`、`EvaluationError`、`Solution`、`Status`、`Error`、`minimize`、`Method`、`Options` |
+| [`line_search`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/index.html) | `armijo`、`minimize_scalar`、`minimize_scalar_with_options`、`ScalarMethod`、`ScalarOptions`、`ScalarSolution` |
+| [`local`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/index.html) | `lbfgs`、`newton_cg`、`trust_region_cg`、`steihaug`、`strong_wolfe`、`HessianVector`、`SteihaugTermination` |
+| [`bounded`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/index.html) | `projected_gradient`、`projected_gradient_norm` |
+| [`trust_region`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/index.html) | 稠密牛顿信赖域 `minimize`、`subproblem`，并重导出 Steihaug 族 |
+| [`problem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/index.html) | `Bounds`（构造、投影、单位盒映射、抽样） |
+| [`derivative_free`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/index.html) | `pattern_search`、`nelder_mead` |
+| [`global`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/index.html) | `differential_evolution`、`particle_swarm` 及观察者变体 |
+| [`least_squares`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/index.html) | `LeastSquares`、两个 LM 入口 |
+| [`quadratic`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/index.html) | `QuadraticProgram`、`minimize`、`equality_constrained` |
+| [`constrained`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/index.html) | `ConstrainedProblem`、`Constraints`、SQP/PHR 入口 |
+| [`core`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/index.html) | `EvaluationContext`、`BudgetOptions`、`EvaluatedPoint`、`Control`、`EvaluationEvent`、`Observer`、`SearchTermination` |
+| [`utils`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/index.html) | `validate_slice`、`solve_dense`、`directional_difference`、RNG 重导出 |
+
+各模块页列出其函数、结构体、trait 与枚举。
 
 ## 20.2 停止与容差
 
@@ -43,6 +45,8 @@
 `StrongWolfeOptions`：`sufficient_decrease = 1e-4`、`curvature = 0.9`、`initial_step = 1`、`maximum_step = 1e20`、`max_evaluations = 80`。
 
 `ScalarOptions`：`interval_tolerance = {absolute: 1e-8, relative: sqrt(ε)}`。
+
+docs.rs API：[`StopOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.StopOptions.html)、[`Tolerance`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Tolerance.html)、[`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html)、[`ArmijoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ArmijoOptions.html)、[`StrongWolfeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/wolfe/struct.StrongWolfeOptions.html)、[`ScalarOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarOptions.html)。
 
 ## 20.3 各求解器选项
 
@@ -79,6 +83,8 @@
 
 各求解器选项类型公开 `validate()`：`LbfgsOptions`、`NewtonCgOptions`、`StrongWolfeOptions`、`SteihaugOptions`、`TrustRegionCgOptions`、`derivative_free::Options`。入口在首次回调之前调用该检查，覆盖预算、越界参数与容差。
 
+docs.rs API：[`LbfgsOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/lbfgs/struct.LbfgsOptions.html)、[`NewtonCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/newton_cg/struct.NewtonCgOptions.html)、[`SteihaugOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.SteihaugOptions.html)、[`TrustRegionCgOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/steihaug/struct.TrustRegionCgOptions.html)、[`TrustRegionOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trust_region/struct.TrustRegionOptions.html)、[`LmOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/struct.LmOptions.html)、[`derivative_free::Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Options.html)、[`DeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.DeOptions.html)、[`PsoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.PsoOptions.html)、[`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedOptions.html)、[`SqpOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpOptions.html)。
+
 ## 20.4 报告类型
 
 | 类型 | 关键字段 |
@@ -102,6 +108,8 @@
 | QP | KKT 驻点范数 |
 | 标量搜索 | 不评估梯度，错误检查点中为 NaN |
 
+docs.rs API：[`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html)、[`GlobalSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.GlobalSolution.html)、[`derivative_free::Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Solution.html)、[`ScalarSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/struct.ScalarSolution.html)、[`QuadraticSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/struct.QuadraticSolution.html)、[`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html)、[`SqpSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpSolution.html)。
+
 ## 20.5 状态枚举
 
 `Status`：`Converged`、`MaxIterations`、`MaxEvaluations`、`Stagnated`、`Failed`。
@@ -121,6 +129,8 @@
 
 `SearchTermination`（值域方法）：`TargetReached`、`MaxEvaluations`、`MaxIterations`、`Stagnated`、`Cancelled`。
 
+docs.rs API：[`Status`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Status.html)、[`TerminationReason`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.TerminationReason.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html)。
+
 ## 20.6 评估计数
 
 `EvaluationCounts` 七个字段：
@@ -136,6 +146,8 @@
 | `subproblem` | 合成子问题评估，不计入外层目标预算 |
 
 值/梯度联合请求在两个类别各计一次。只有 `objective` 消耗 `max_evaluations`。
+
+docs.rs API：[`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html)。
 
 ## 20.7 错误与恢复
 
@@ -187,13 +199,15 @@ match minimize(&problem, &Vector::from_element(1, 1.0), Method::Bfgs, &Options::
 - 检查点是完整评估过的状态，用作重启初值；预算耗尽时未必是见过的最小目标点；
 - `Evaluation` 的 `operation` 取值：`"objective"`、`"gradient"`、`"Hessian"`、`"residuals"`、`"Jacobian"`、`"constraints"`、`"observer"`。
 
+docs.rs API：[`Error`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Error.html)。
+
 ## 20.8 配置迁移
 
 旧版本位于 `Options` 顶层的停止字段已移入 `Options::stopping`；`TrustRegionOptions.solver` 已改为 `TrustRegionOptions.stopping`；QP 接收 `&options.stopping`；约束共享判据位于 `ConstrainedOptions.solver.stopping`。
 
 ## 20.9 教材与程序对照
 
-课程资料《最优化方法及其 Matlab 程序设计》（马昌凤，2010）包含 12 章 PDF 讲稿与配套 Matlab 程序；讲稿目录为 `PPT课件CTEX/` 与 `PPT课件PDF/`，程序目录为 `Matlab程序/`。下表把教材章节、程序文件与 nlopt4r 的对应入口并列。
+课程资料《最优化方法及其 Matlab 程序设计》（马昌凤，2010）是外部学习参考，未包含在本仓库或 crate 中。下表并列教材章节、作为数学参考的 Matlab 程序名与 nlopt4r 的对应入口。程序名仅为出处标注，不是随仓库分发的源码文件。
 
 | 教材章节 | Matlab 程序 | nlopt4r 入口与构件 |
 | --- | --- | --- |
@@ -210,7 +224,7 @@ match minimize(&problem, &Vector::from_element(1, 1.0), Method::Bfgs, &Options::
 | 11 二次规划 | `qpact.m`、`qlag.m`、`callqpact.m` | `quadratic::{QuadraticProgram, minimize, equality_constrained}`；第 10 章 |
 | 12 序列二次规划法 | `sqpm.m`、`qpsubp.m`、`newtlagr.m`、`lagsqp.m` | `constrained::{sqp_with_restoration, minimize}`；第 11 章 |
 
-第 2、3、5、7、10、11 章含按教材推导重绘的示意图，图注给出对应的教材节号与程序文件。
+第 2、3、5、7、10、11 章含为本书绘制的原创示意图，用于说明所引推导；图注给出对应的教材节号与程序文件。
 
 ## 理论背景
 

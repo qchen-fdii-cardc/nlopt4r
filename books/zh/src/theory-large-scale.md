@@ -93,6 +93,7 @@ fn hessian_vector(&self, x: &[f64], v: &[f64], product: &mut [f64]) -> Result<()
 - `local::{lbfgs, newton_cg, trust_region_cg}` 与选项结构：见[第 16 章](help-local.md)。
 - `HessianVector` 的完整示例：见[第 16 章](help-local.md)。
 - 计数与错误恢复：见[第 20 章](help-reference.md)。
+- docs.rs API：[`local`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/index.html)。
 
 ## 参考
 

@@ -116,6 +116,7 @@ The published reference parameters are \\(b_1=238.94212918\\) and \\(b_2=0.00055
 - The `LeastSquares` trait, both LM entry points and `LmOptions`: see [chapter 18](help-ls-qp.md).
 - Tuple adapters for residuals and Jacobians: see [chapter 15](help-callbacks.md).
 - NIST test command: see [chapter 22](help-validation.md).
+- API reference (docs.rs): [`least_squares`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/index.html).
 
 ## References
 

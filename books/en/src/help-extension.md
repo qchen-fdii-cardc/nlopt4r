@@ -21,6 +21,8 @@ impl<'a, P: Evaluator + ?Sized> EvaluationContext<'a, P> {
 }
 ```
 
+API pages (docs.rs): [`EvaluationContext`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationContext.html), [`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html), [`EvaluationCounts`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.EvaluationCounts.html), [`EvaluatedPoint`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluatedPoint.html), [`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html).
+
 Call semantics:
 
 1. inputs with an invalid shape or a wrong gradient-buffer length are rejected up front and stay uncounted;
@@ -71,6 +73,8 @@ pub type Observer<'a> =
     dyn for<'b> FnMut(&EvaluationEvent<'b>) -> Result<Control, EvaluationError> + 'a;
 ```
 
+API pages (docs.rs): [`Control`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.Control.html), [`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationEvent.html), [`Observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/type.Observer.html).
+
 `failure(source)`, with a best point present, wraps the error as `Error::SearchFailure { source, last_point, evaluations }` and keeps the checkpoint.
 
 ```rust
@@ -112,6 +116,8 @@ impl Bounds {
 }
 ```
 
+API page (docs.rs): [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html).
+
 Conventions:
 
 - construction requires finite lower and upper bounds, \\(l_i\le u_i\\) per coordinate and a positive dimension;
@@ -128,6 +134,8 @@ Conventions:
 | `directional_difference(context, x, direction, step)` | Central difference \\((f(x+sd)-f(x-sd))/(2s)\\), with both calls counted in the context budget |
 
 RNG re-exports: `utils::ChaCha8Rng`, `utils::Rng`, `utils::SeedableRng`. The global algorithms create reproducible streams with `ChaCha8Rng::seed_from_u64(seed)`.
+
+API pages (docs.rs): [`validate_slice`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.validate_slice.html), [`solve_dense`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.solve_dense.html), [`directional_difference`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/fn.directional_difference.html), [`ChaCha8Rng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/struct.ChaCha8Rng.html), [`Rng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/trait.Rng.html), [`SeedableRng`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/utils/trait.SeedableRng.html).
 
 ## 21.5 A custom bounded pattern search
 

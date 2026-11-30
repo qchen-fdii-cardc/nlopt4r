@@ -50,18 +50,19 @@ $$
 | --- | --- | --- | --- |
 | 最速下降 | 1 次梯度 + 线搜索 | \\(O(n)\\) | 线性；条件数大时缓慢 |
 | 归一化梯度 | 1 次梯度 + 线搜索 | \\(O(n)\\) | 线性 |
-| Fletcher–Reeves | 1 次梯度 + 线搜索 | \\(O(n)\\) | 超线性近似（二次目标有限步） |
+| Fletcher–Reeves | 1 次梯度 + 线搜索 | \\(O(n)\\) | 一般为线性；二次目标有限步终止 |
 
 三类方法读取解析梯度。`minimize` 的 `Method::{SteepestDescent, NormalizedGradient, FletcherReeves}` 对应以上三种算法；梯度容差判据见第 1 章。
 
 ## 3.4 回调与计数
 
-每次外层迭代请求一次组合值/梯度评估，线搜索的每个试探点请求一次目标值。`EvaluationCounts::objective` 记录全部目标调用，`gradient` 记录组合调用次数。预算 `StopOptions::max_evaluations` 覆盖两类调用，且计入拒绝的试探点。
+每次外层迭代请求一次组合值/梯度评估，线搜索的每个试探点请求一次目标值。`EvaluationCounts::objective` 记录全部目标调用，`gradient` 记录组合调用次数。预算 `StopOptions::max_evaluations` 只限制目标调用，且计入拒绝的试探点。
 
 ## 软件接口
 
 - `minimize` 与 `Method` 枚举：见[第 16 章](help-local.md)。
 - 回调接口：见[第 15 章](help-callbacks.md)。
+- docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html)。
 
 ## 参考
 

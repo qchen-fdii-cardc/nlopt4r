@@ -4,7 +4,7 @@
 
 ## 13.1 运行协议
 
-- 测试套件：`smoke`（sphere、Rosenbrock、Booth、Rastrigin、linear fit、coupled QP）、`smooth`（解析可微的无约束条目）、`global`（多峰/非光滑组）。
+- 测试套件：`smoke`（sphere、Rosenbrock、Booth、Rastrigin、linear fit、coupled QP）、`smooth`（解析、非全局的无约束条目）、`global`（多峰/非光滑组）。
 - 维度：1–128，受各公式最小维度约束；固定维度问题保持声明维度。
 - 预算：`budget_per_dimension × 实际维度` 的目标调用次数。
 - 起点：由运行局部的 SplitMix64 流生成；种群算法接收显式种子。
@@ -66,7 +66,7 @@ $$
 
 ## 13.5 实测基线
 
-以下数据来自 `docs/BENCHMARK_RESULTS.md` 记录的条件：种子 0–29，Rust 1.99.1，Linux/x86_64，Intel Core i7-12700H；默认算法参数。单元格格式为“命中数/30；ERT（目标调用数）”。
+以下数据是 `docs/BENCHMARK_RESULTS.md` 所记录源码版本的历史测量：种子 0–29，Rust 1.99.1，Linux/x86_64，Intel Core i7-12700H；默认算法参数。单元格格式为“命中数/30；ERT（目标调用数）”。它们不是可移植墙钟时间或当前版本的结论。
 
 smoke 套件，维度 2，预算 4000：
 
@@ -110,20 +110,21 @@ global 套件，请求维度 4（固定维度问题保持维度 2）：
 
 ## 13.6 覆盖率与验证
 
-发布基线记录：
+已记录基准版本的历史结果：
 
 - 工作区测试 118 条通过：90 条求解器集成测试、3 条单元测试、1 条 doctest、10 条原生对照与 14 条工具测试；
 - 行覆盖率 90.05%（3331/3699），函数覆盖率 93.91%（262/279），区域覆盖率 88.34%；
 - 13 个 Criterion 内核冒烟检查通过；
 - 分配回归在维度 512 与 2048 上检查工作区规模。
 
-覆盖率数字来自 `cargo llvm-cov`，分支覆盖率单独插桩。
+当前 1.0.0 计数为：求解器集成测试 90 条、单元测试 3 条、doctest 16 条、原生对照 10 条、基准工具测试 28 条；扩展示例没有测试。覆盖率数字来自 `cargo llvm-cov`。分支覆盖未插桩，因此不声称分支覆盖百分比。
 
 ## 软件接口
 
 - 基准命令、选项与汇总：见[第 22 章](help-validation.md)。
 - 变换与噪声的字段定义：见仓库 `docs/BENCHMARKS.md`。
 - 完整记录文件：`tools/bench/results/*.jsonl.gz`。
+- 被基准的入口的已发布 API 参考：<https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
 
 ## 参考
 

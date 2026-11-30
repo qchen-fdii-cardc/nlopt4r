@@ -6,6 +6,8 @@
 
 三类方法都要求有限箱体约束：
 
+docs.rs API：[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html)、[`value_only`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.value_only.html)。
+
 ```rust
 use nlopt4r::Bounds;
 
@@ -37,6 +39,8 @@ pub fn differential_evolution<P: Evaluator + ?Sized>(
     options: &DeOptions,
 ) -> Result<GlobalSolution, Error>
 ```
+
+docs.rs API：[`differential_evolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.differential_evolution.html)、[`DeOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.DeOptions.html)。
 
 算法状态：
 
@@ -82,6 +86,8 @@ pub fn particle_swarm<P: Evaluator + ?Sized>(
 ) -> Result<GlobalSolution, Error>
 ```
 
+docs.rs API：[`particle_swarm`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.particle_swarm.html)、[`PsoOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.PsoOptions.html)。
+
 更新规则：
 
 <div class="math">
@@ -116,6 +122,8 @@ $$
 
 两个算法各有 `*_with_observer` 变体（`differential_evolution_with_observer` 与 `particle_swarm_with_observer`），观察者在每次有效评估后调用，返回 `Control::Continue` 或 `Control::Stop`：
 
+docs.rs API：[`differential_evolution_with_observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.differential_evolution_with_observer.html)、[`particle_swarm_with_observer`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/fn.particle_swarm_with_observer.html)、[`EvaluationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.EvaluationEvent.html)、[`Control`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.Control.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html)。
+
 ```rust
 use nlopt4r::{Bounds, value_only, core::{Control, EvaluationEvent, SearchTermination},
     global::{DeOptions, differential_evolution_with_observer}};
@@ -139,6 +147,8 @@ Ok::<(), nlopt4r::Error>(())
 
 ## 17.5 全局结果判读
 
+docs.rs API：[`GlobalSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/global/struct.GlobalSolution.html)。
+
 `GlobalSolution` 字段：
 
 | 字段 | 含义 |
@@ -150,7 +160,7 @@ Ok::<(), nlopt4r::Error>(())
 | `seed` | 本次运行种子 |
 | `diversity` | 各坐标种群跨度除以定义域宽度后的最大值 |
 
-`target_reached()` 仅对应 `TargetReached` 状态。返回点是评估过的最优点，全局最优性由具体景观与预算决定（第 13 章的实测表给出各类问题的命中率与 ERT）。
+`target_reached()` 仅对应 `TargetReached` 状态。返回点是评估过的最优点，但不是经过认证的全局最优解。第 13 章的实测表给出各类问题的经验命中率与 ERT。
 
 ## 17.6 有界无导数局部搜索
 
@@ -169,6 +179,8 @@ pub fn nelder_mead<P: Evaluator + ?Sized>(
     options: &Options,
 ) -> Result<Solution, Error>
 ```
+
+docs.rs API：[`pattern_search`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/fn.pattern_search.html)、[`nelder_mead`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/fn.nelder_mead.html)、[`derivative_free::Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Options.html)、[`derivative_free::Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/derivative_free/struct.Solution.html)。
 
 - `pattern_search`：在当前最优点周围逐坐标试正负步，失败则步长减半；零宽坐标跳过，投影后不变的点不评估；
 - `nelder_mead`：初始单纯形每自由坐标一个顶点，系数为反射 1、扩张 2、收缩 1/2、缩小 1/2；投影可能压缩单纯形；
@@ -197,6 +209,8 @@ Ok::<(), nlopt4r::Error>(())
 `Solution` 字段：`x`、`value`、`iterations`、`evaluations`、`termination_reason`。步长/直径降到阈值以下时报 `Stagnated`，该状态记录步长/直径低于阈值；最优性证书由独立判据给出。
 
 ## 17.7 预算与停止语义
+
+docs.rs API：[`BudgetOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/struct.BudgetOptions.html)、[`SearchTermination`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/core/enum.SearchTermination.html)。
 
 - `BudgetOptions.max_evaluations` 为严格上限，计数包含初始化与失败回调；
 - `target_value` 出现时，任意有效点达到 \\(f(x)\le\\) 目标即停；

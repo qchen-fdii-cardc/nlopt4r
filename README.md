@@ -1,110 +1,37 @@
 # nlopt4r
 
-A reusable, pure-Rust library implementing the optimization families.
-This is a solver library, **not** a binding to the unrelated upstream NLopt C library.
+nlopt4r is a pure-Rust nonlinear optimization library covering smooth local
+solvers, trust-region and matrix-free methods, bounded derivative-free search,
+differential evolution and particle swarm, nonlinear least squares, convex
+quadratic programming and nonlinear constraints. It is a solver library, **not**
+a binding to the upstream NLopt C library.
 
-See the [improvement roadmap](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROADMAP.md) for the proposed architecture,
-PSO/DE algorithms, benchmark suites, theory documentation and publication checklist.
-Implementation is tracked there with validated completion gates. Version 1.0.0
-is the current crate version, dual-licensed under MIT OR Apache-2.0. A
-source-provenance review found no MATLAB source files, generated data, textbook
-text or scanned figures in the repository; implementations follow published
-mathematical descriptions and document their behavioral differences from the
-MATLAB programs.
+Version 1.0.0 was published to [crates.io](https://crates.io/crates/nlopt4r) on
+2026-11-30. The crate requires Rust 1.88 (edition 2024) and is dual-licensed
+under MIT OR Apache-2.0. Runtime dependencies are the pure-Rust crates
+`nalgebra` 0.34, `rand` 0.9 and `rand_chacha` 0.9.
 
-The [foundation guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/FOUNDATIONS.md) covers validated bounds, shared
-evaluation budgets, observers and the external algorithm extension example.
-Seeded [DE and PSO](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/GLOBAL.md) provide bounded, derivative-free population
-search; run `cargo run --example global_search`.
-The [scalable local guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/SCALABLE_LOCAL.md) describes strong-Wolfe
-L-BFGS, Newton-CG and matrix-free trust regions. Bounded pattern search and
-Nelder-Mead are available in `derivative_free` (also `local::derivative_free`).
-The [robustness guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROBUSTNESS.md) covers adaptive QR least squares,
-projected gradients and explicit SQP restoration. [NIST verification](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/NIST.md)
-checks QR LM against certified fitting data.
-The [theory and solver-selection guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/THEORY.md) explains assumptions,
-complexity and references. The [benchmark guide](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md) documents
-the verified problem catalog, repeatable runs and failure-inclusive summaries.
-See the [measured baseline](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARK_RESULTS.md) for 30-seed results,
-native comparisons, coverage and known limitations.
-Benchmark runners support independent seeded shift/rotation switches with
-recorded coefficients; see the [instance protocol](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md#optional-recorded-shifts-and-rotations)
-for paired orientation/center-bias comparisons.
-The main harness also supports optional seeded Gaussian, uniform and Laplace
-[evaluation noise](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md#optional-reproducible-evaluation-noise),
-with configurable standard deviation and separate noise-free target/recommendation metrics.
+- API documentation: <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>
+- Theory and software-help book (Chinese at the root, English under `/en/`):
+  <https://www.windtunnel.cn/nlopt4r/>
+- Repository and issue tracker:
+  <https://github.com/qchen-fdii-cardc/nlopt4r>
 
-## Generated API documentation
+## Installation
 
-```sh
-cargo doc -p nlopt4r --no-deps --open
+```toml
+[dependencies]
+nlopt4r = "1.0.0"
 ```
 
-Start on the crate landing page for solver selection, callback styles, stopping
-and recovery. Individual modules document mathematical conventions, valid input
-shapes, option defaults/ranges, diagnostics and limitations, with executable
-examples for local/global, bounded, least-squares, QP, constrained and custom
-evaluation workflows.
-
-Contributor checks:
-
-```sh
-RUSTDOCFLAGS="-D warnings -D missing_docs" cargo doc -p nlopt4r --no-deps
-cargo test -p nlopt4r --doc
-```
-
-These checks reject undocumented public items and broken API links, and compile
-and run the examples. Numerical behavior tests remain separate.
-
-## Theory and software help book
-
-A bilingual (中文 / English) book combines theory lectures and software help for
-every solver family. The Chinese book serves the site root and the English book
-is served under `/en/`; a menu-bar button switches to the same chapter in the
-other language:
-
-<https://www.windtunnel.cn/nlopt4r/>
-
-The account's user-site custom domain (`www.windtunnel.cn`) applies to its
-project sites, so the book is served under
-`https://www.windtunnel.cn/nlopt4r/`; the `github.io` project URL redirects
-there.
-
-The book sources live in [`books/zh/src/`](https://github.com/qchen-fdii-cardc/nlopt4r/tree/master/books/zh/src) and
-[`books/en/src/`](https://github.com/qchen-fdii-cardc/nlopt4r/tree/master/books/en/src), with one mdBook per language:
-
-```sh
-cargo install mdbook --version 0.5.4 --locked
-mdbook build books/zh && mdbook build books/en
-python3 -m http.server 8000 -d book   # open http://localhost:8000/
-```
-
-For a single language, `mdbook serve books/zh` (or `books/en`) is enough; the
-language-switch button resolves when the combined site is served.
-
-Deployment is manual: open **Actions → Deploy nlopt4r book to GitHub Pages →
-Run workflow**. The workflow builds both books and publishes `book/` through
-GitHub Pages (Source: GitHub Actions; HTTPS enforced). To rehearse the build job
-locally before dispatching it, install [wrkflw](https://github.com/bahdotsh/wrkflw)
-(`cargo install wrkflw`) and run:
-
-```sh
-WRKFLW_SKIP_ACTIONS=actions/upload-pages-artifact \
-  wrkflw run --runtime emulation --job build .github/workflows/pages.yml
-```
-
-wrkflw reports a partial pass: checkout, the pinned mdBook install and both book
-builds run; the artifact upload step is skipped because its tar file lies outside
-wrkflw's emulated workspace. GitHub runs that step natively.
-
-## Use from another Rust application or library
-
-Add a path dependency (adjust the path to your checkout):
+For a local checkout, replace the version with a path dependency:
 
 ```toml
 [dependencies]
 nlopt4r = { path = "../optimization/nlopt" }
 ```
+
+## Quick start
 
 ```rust
 use nlopt4r::{minimize, Method, Options, Vector};
@@ -119,80 +46,87 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         &objective, &Vector::zeros(2), Method::Bfgs, &Options::default(),
     )?;
     if !result.converged() {
-        return Err("optimization exhausted its iteration budget".into());
+        return Err("optimization did not converge".into());
     }
     println!("x = {}, f = {}", result.x, result.value);
     Ok(())
 }
 ```
 
-Run the included application example:
-
-```sh
-cargo run --example rosenbrock
-```
-
 `Vector` and `Matrix` are dynamically sized nalgebra `f64` types. There are no
-hard-coded objective functions, dimensions, globals, file I/O, or native runtime
-libraries. Runtime dependencies are pure-Rust `nalgebra` and seeded RNG crates.
-Capturing/borrowing closures work. Implement `Objective`
-for application types, or pass `(value, gradient)` closures. Use
+hard-coded objectives, dimensions, global mutable settings, file I/O or native
+runtime libraries. Capturing and borrowing closures work. Implement `Objective`
+for application types, pass `(value, gradient)` closure tuples, or use
 `(value, gradient, hessian)` for Newton methods. Solvers accept borrowed trait
 objects as well as concrete problem types.
 
-### Stopping controls and reports
+## Solver coverage
 
-`StopOptions` holds shared stopping criteria. `Options` combines them with Armijo
-settings for unconstrained and least-squares solvers. Trust regions use
-`TrustRegionOptions::stopping` directly, and QP accepts `&StopOptions`; neither
-requires unused Armijo settings.
+| Problem class | Entry points | Derivatives |
+| --- | --- | --- |
+| Dense smooth unconstrained | `minimize` with `Method::{SteepestDescent, NormalizedGradient, FletcherReeves, Bfgs, Dfp, Sr1, Broyden, DampedNewton, ModifiedNewton}` | Gradient; Newton variants also Hessian |
+| Scalar and line search | `line_search::{armijo, minimize_scalar, minimize_scalar_with_options}`, `local::strong_wolfe` | Values; strong Wolfe also gradients |
+| Dense trust region | `trust_region::{minimize, subproblem}` | Gradient and Hessian |
+| Large-scale smooth unconstrained | `local::lbfgs`, `local::newton_cg`, `local::trust_region_cg`, `local::steihaug` | Gradient; Newton-CG/Steihaug also Hessian-vector products |
+| Finite box | `bounded::projected_gradient`, `derivative_free::{pattern_search, nelder_mead}` | Gradient, or values only |
+| Finite box, multimodal | `global::{differential_evolution, particle_swarm}` | Values only |
+| Nonlinear least squares | `least_squares::{levenberg_marquardt, levenberg_marquardt_with_options}` | Residuals and Jacobian |
+| Convex QP | `quadratic::{minimize, equality_constrained}` | Model data |
+| Nonlinear constraints | `constrained::{minimize, sqp_with_restoration, augmented_lagrangian}` | Gradient and constraint Jacobians; exact equality methods also a Lagrangian Hessian |
 
-```rust
-use nlopt4r::{Options, StopOptions, Tolerance};
+Implemented algorithms include Armijo backtracking, strong-Wolfe search,
+Fletcher–Reeves conjugate gradients, guarded BFGS/DFP/SR1/Broyden updates,
+modified and damped Newton, dense spectral trust regions, strong-Wolfe L-BFGS,
+truncated Newton-CG, Steihaug truncated CG, projected gradient, coordinate
+pattern search, Nelder–Mead, synchronous DE/rand/1/bin, inertia-weight
+global-best PSO, legacy normal-equation Levenberg–Marquardt, adaptive
+column-scaled QR Levenberg–Marquardt, an active-set QP solver with phase I,
+SQP with Powell-damped BFGS and an L1 merit search, SQP with feasibility
+restoration, Newton–Lagrange and stabilized Lagrange-SQP equality methods, and
+the PHR augmented Lagrangian.
 
-let options = Options {
-    stopping: StopOptions {
-        max_iterations: 2000,
-        max_evaluations: Some(10_000),
-        gradient_tolerance: 1e-7,
-        step_tolerance: Some(Tolerance { absolute: 1e-12, relative: 1e-10 }),
-        value_tolerance: None,
-    },
-    ..Options::default()
-};
-```
+The methods are dense and local unless stated otherwise. DE and PSO require
+finite boxes and do not handle nonlinear constraints. The QP solver requires a
+symmetric positive-semidefinite Hessian, supports redundant consistent
+constraints and rejects inconsistent or numerically unsolvable systems; it is
+not a general linear-programming or unbounded-QP solver. SQP without restoration
+requires feasible linearized constraint subproblems. No solver certifies a
+global nonlinear optimum, supplies automatic differentiation, or issues
+production-grade infeasibility/unboundedness certificates.
 
-Optional step/value tolerances test `difference <= absolute + relative * scale`.
-The scale is the maximum of the consecutive point norms or absolute objective
-values. These criteria report **stagnation**, not convergence. They are disabled
-by default, preserving the original numerical stopping behavior. Rejected
-trust-region steps and QP working-set changes do not count as accepted progress.
-Scalar search has `ScalarOptions::interval_tolerance`; use
-`minimize_scalar_with_options` for budgets and configurable absolute/relative
-tolerances. The original `minimize_scalar` convenience function remains available.
+## Stopping, budgets and reports
 
-Optimization reports include `termination_reason` and `evaluations` as well as the existing
-point, objective, stationarity norm and iteration count. Evaluation counts track
-attempted objective, gradient, Hessian, constraint, residual and Jacobian calls,
-including failed callbacks. A combined value/gradient call counts once in each
-category. Unconstrained/trust-region value-only trials do not request gradients. For least squares, each
-residual evaluation counts as an objective evaluation; Jacobians also count as
-gradient evaluations. Constraint calls include their Jacobians.
-QP counts describe evaluated model states rather than external callback calls.
+`StopOptions` holds the shared local-solver controls: `max_iterations`
+(default 5000), `max_evaluations` (optional strict objective-call cap),
+`gradient_tolerance` (default `1e-6`), and optional step/value stagnation
+tolerances. Stagnation criteria are disabled by default and report
+`Stagnated`, not convergence.
 
-`max_evaluations` limits objective evaluations, including rejected trials and
-PHR inner evaluations. It is never exceeded. QP shares this limit across phase I
-and optimization; synthetic SQP/trust-model evaluations are reported separately
-as `evaluations.subproblem` and do not consume the outer objective budget.
-Convergence takes precedence if the last permitted fully evaluated point
-satisfies optimality criteria.
+`max_evaluations` counts attempted objective evaluations, including rejected
+trials and failed callbacks, and is never exceeded. Combined value/gradient
+calls count once in each category. Least-squares residual calls count as
+objective calls; Jacobian calls also count as gradient calls. QP uses
+`&StopOptions`; trust regions use `TrustRegionOptions::stopping`; scalar search
+uses `ScalarOptions`; value-domain global search uses `BudgetOptions`.
 
-### Buffered and fallible callbacks
+Reports include `termination_reason` and per-class `evaluations` together with
+the point, value, stationarity norm and iteration count. Iteration or budget
+exhaustion returns a non-converged status. Always inspect `converged()` or
+`status` before treating a result as an optimum.
 
-The original `Objective` trait and tuple closures still work through an automatic
+All solvers return `Result`. Invalid options, dimension mismatches, missing
+derivatives, non-finite callback results and failed searches are explicit
+errors. When a valid checkpoint exists, `Error::last_solution()` (local) or
+`Error::last_point()` (value-domain) exposes it with `Status::Failed`; use it
+as a restart guess, not as a claimed optimum. Callback panics are not caught.
+Analytic derivative correctness is the caller's responsibility.
+
+## Callback interfaces
+
+The original `Objective` trait and tuple closures work through an automatic
 adapter. For expensive application callbacks, use `Function` or implement
-`Evaluator` directly. Input/output slices avoid callback-side gradient allocation;
-the solver itself still uses dense vectors and matrices.
+`Evaluator` directly; input/output slices avoid callback-side gradient
+allocation, while the solver itself still uses dense vectors and matrices.
 
 ```rust
 use nlopt4r::{EvaluationError, Function, Method, Options, minimize, Vector};
@@ -209,29 +143,77 @@ let problem = Function::new(|x: &[f64], gradient: Option<&mut [f64]>| {
 let result = minimize(&problem, &Vector::zeros(2), Method::Bfgs, &Options::default())?;
 ```
 
-Fill every requested gradient entry; incomplete/non-finite output is an error.
-Use `Function::with_hessian` for a fallible analytic Hessian. Callback errors can
-use `"message".into()` or `EvaluationError::new(application_error)`; the latter
-retains its display message. `Evaluator::evaluate` permits shared value/gradient
-computation, while value-only trials pass `None`. For existing least-squares or
-constrained types, override `try_residuals`, `try_jacobian`, `try_constraints` or
+Fill every requested gradient entry; incomplete or non-finite output is an
+error. `Function::with_hessian` supplies a fallible analytic Hessian. Callback
+errors can use `"message".into()` or `EvaluationError::new(application_error)`.
+`Evaluator::evaluate` permits shared value/gradient computation, while
+value-only trials pass `None`. Existing least-squares and constrained types can
+override `try_residuals`, `try_jacobian`, `try_constraints` or
 `try_lagrangian_hessian` to surface application failures without panics.
 
-**Configuration migration:** move old `Options.max_iterations` and
-`Options.gradient_tolerance` into `Options.stopping`. Move
-`TrustRegionOptions.solver` stopping fields into `TrustRegionOptions.stopping`.
-Pass `&options.stopping` instead of `&options` to QP. For nonlinear constraints,
-shared criteria live in `ConstrainedOptions.solver.stopping`; PHR-specific penalty
-and inner-iteration settings are validated only by PHR. These are intentional
-configuration changes; objective tuples and solver method names are unchanged.
+## Solver-specific interfaces
 
-## Algorithms and MATLAB correspondence
+### Nonlinear least squares
+
+Pass `(residuals, jacobian)` closures or implement
+`least_squares::LeastSquares`, then call
+`least_squares::levenberg_marquardt(&problem, &x0, &options)` for the legacy
+normal-equation method, or `levenberg_marquardt_with_options` with `LmOptions`
+for the adaptive column-scaled QR method. The Jacobian has shape
+"residuals × variables"; square, overdetermined and underdetermined systems are
+supported. The reported objective is half the squared residual norm.
+Convergence tests a stationarity norm, so an inconsistent system can converge
+with a nonzero residual. `tests/nist.rs` checks the adaptive method against the
+certified NIST StRD Misra1a data without downloading files.
+
+### Bounds and global search
+
+`Bounds::new` validates finite ordered bounds; equal endpoints fix coordinates.
+DE and PSO are seeded, derivative-free, budgeted and synchronous, with
+`*_with_observer` cancellation variants. They do not include local polishing or
+nonlinear constraints. `target_reached()` means that the supplied target value
+was reached; it is not a global-optimality certificate.
+
+### Quadratic programming
+
+Construct `quadratic::QuadraticProgram` with objective `0.5*x'H*x + c'x`,
+equalities `Ae*x = be`, and inequalities `Ai*x >= bi`. Call
+`quadratic::minimize(&qp, &x0, &stopping)` or
+`quadratic::equality_constrained(&h, &c, &a, &b)`. Phase I handles infeasible
+initial points. Linear systems use checked LU, then an SVD least-norm fallback;
+inconsistent or numerically unsolvable systems return `SingularSystem`.
+
+### Nonlinear constraints
+
+Implement `constrained::ConstrainedProblem` and return `Constraints` from its
+`constraints` method. Equalities are `h(x) = 0`; inequalities are
+`g(x) >= 0`; Jacobians have one row per constraint. `Constraints::empty`,
+`equalities_only`, `inequalities_only`, `linear` and `from_nonpositive` build
+validated constraint sets. Multipliers use
+`L = f - mu'h - lambda'g` with `lambda >= 0`. Convergence requires
+stationarity, feasibility and complementarity together.
+
+`constrained::minimize` selects SQP, Newton–Lagrange or stabilized
+Lagrange-SQP. `sqp_with_restoration` adds an explicit feasibility restoration
+phase with recorded `RestorationEvent`s. `augmented_lagrangian` implements PHR
+with positive penalty updates `mu <- mu - rho*h`,
+`lambda <- max(0, lambda - rho*g)` and a BFGS inner solve. The exact
+equality methods reject inequalities. These are local methods; they do not
+certify second-order or global optimality.
+
+## Relationship to the MATLAB course programs
+
+The implementations were developed from published mathematical descriptions.
+The following table records the MATLAB programs used as mathematical references
+and the closest nlopt4r entries. It does not indicate source-code translation,
+and no MATLAB source, generated data, textbook text or scanned figure is
+redistributed in this repository or crate.
 
 | Rust API | MATLAB reference |
 | --- | --- |
 | `minimize`, `Method::SteepestDescent` / `NormalizedGradient` | `grad.m` / `gradd.m` |
 | `Method::DampedNewton` / `ModifiedNewton` | `dampnm.m` / `revisenm.m` |
-| `Method::FletcherReeves` | `frcg.m`, including periodic restarts |
+| `Method::FletcherReeves` | `frcg.m`, with periodic restarts |
 | `Method::Bfgs`, `Dfp`, `Sr1`, `Broyden { phi }` | quasi-Newton programs |
 | `line_search::armijo` | `armijo.m` |
 | `line_search::minimize_scalar`, `GoldenSection` / `Parabolic` | `golds.m` / `qmin.m` |
@@ -242,182 +224,83 @@ configuration changes; objective tuples and solver method names are unchanged.
 | `constrained::Method::NewtonLagrange` / `LagrangeSqp` | `newtlagr.m` / `lagsqp.m` |
 | `constrained::augmented_lagrangian` | `multphr.m`, `mpsi.m`, `dmpsi.m` |
 
-These are mathematical implementations rather than bug-for-bug translations:
+Behavioral departures are deliberate: failed Armijo searches return an error
+instead of taking the reference fallback's unchecked full step; quasi-Newton
+methods use guarded curvature updates and a descent safeguard; parabolic search
+uses safeguarded bounded interpolation; trust-region subproblems use symmetric
+eigendecomposition including indefinite hard cases; QP and SQP share an
+active-set subproblem solver with phase-I support; PHR differentiates its
+projected inequality penalty consistently; exact equality methods use
+caller-supplied Lagrangian Hessians rather than example-specific expressions.
 
-- Shared Armijo search explicitly fails when no trial is acceptable. It never
-  takes the MATLAB fallback's unchecked full step.
-- Quasi-Newton methods start with the identity inverse Hessian, avoid unsafe
-  curvature divisions, and safeguard descent directions. Modified Newton
-  increases its shift until the Hessian is positive definite. Broyden's parameter
-  is in `[0, 1]`: zero gives DFP, one gives inverse BFGS.
-- Parabolic search uses bounded, safeguarded Brent interpolation instead of the
-  MATLAB routine's potentially unbounded bracket expansion. Both scalar methods
-  assume a continuous unimodal objective on the supplied closed interval.
-  Stopping uses `absolute_tolerance + sqrt(machine_epsilon) * abs(x)`.
-- Trust-region subproblems use symmetric eigendecomposition and a multiplier
-  search, including indefinite-Hessian hard cases, instead of the reference's
-  smoothing Newton system.
-- QP and SQP subproblems share an active-set solver rather than duplicating the
-  MATLAB smoothing solver. QP phase I allows infeasible initial guesses.
-- PHR differentiates the **projected** inequality penalty consistently and updates
-  multipliers using the penalty used by the inner minimization.
-- Exact equality methods use caller-supplied Lagrangian Hessians, not the
-  example-specific (and partly incorrect) MATLAB Hessian expressions.
+## Validation and benchmarks
 
-## Other solver interfaces
-
-### Nonlinear least squares
-
-Pass `(residuals, jacobian)` closures or implement `least_squares::LeastSquares`,
-then call `least_squares::levenberg_marquardt(&problem, &x0, &options)`.
-The Jacobian is `number_of_residuals x number_of_variables`; square,
-overdetermined and underdetermined systems are supported. The reported objective
-is **half the squared residual norm**. Convergence tests `||J'r||`, so an
-inconsistent system may converge with a nonzero residual.
-
-### Linear constraints and QP
-
-Construct a `quadratic::QuadraticProgram` with objective
-`0.5*x'H*x + c'x`, equalities `Ae*x = be`, and inequalities `Ai*x >= bi`.
-Use `QuadraticProgram::unconstrained(hessian, linear)` as a starting constructor.
-Call `quadratic::minimize(&qp, &x0, &stopping)` with `StopOptions`, or
-`quadratic::equality_constrained(&h, &c, &a, &b)`.
-
-The Hessian must be symmetric positive semidefinite. Consistent singular KKT
-systems use an SVD least-norm solution; inconsistent or numerically unsolvable
-systems return `SingularSystem`. In particular, general linear programs and
-unbounded flat-direction subproblems are not supported. Prefer positive definite,
-well-scaled QPs. Redundant consistent constraints are supported. Phase I and the
-main active-set solve each have `max_iterations` as their budget; the returned
-iteration count covers the main solve.
-
-### Nonlinear constraints
-
-Implement `constrained::ConstrainedProblem` (which extends `Evaluator`, with an
-automatic adapter for existing `Objective` implementations) and return
-`Constraints` from its `constraints` method:
-
-- `equalities`: `h(x) = 0`, `inequalities`: `g(x) >= 0`.
-- Jacobians have **one row per constraint**, unlike the transposed derivative
-  arrays in some MATLAB scripts.
-- No constraints of one kind: use an empty vector and a `0 x n` matrix.
-  `Constraints::empty(n)` creates both empty sets.
-- `Constraints::equalities_only(values, jacobian)` and `inequalities_only` create
-  validated single-kind constraint sets without manually assembling empty arrays.
-  `Constraints::linear(x, Ae, be, Ai, bi)` evaluates validated linear constraints.
-  `Constraints::from_nonpositive` explicitly converts `c(x)<=0` and its Jacobian
-  to the canonical `g(x)>=0` representation; output multipliers keep the canonical
-  sign convention.
-- Constraint counts must stay constant during the solve.
-- Multipliers use `L = f - mu'h - lambda'g`, with `lambda >= 0`.
-- For exact equality methods, also implement `lagrangian_hessian(x, mu, lambda)`
-  returning the Hessian of this Lagrangian. These methods reject inequalities.
-
-Call `constrained::minimize(&problem, &x0, method, &options)` for SQP,
-Newton-Lagrange or stabilized Lagrangian SQP, or
-`constrained::augmented_lagrangian(&problem, &x0, &options)` for PHR.
-Multipliers start at zero. Reports include stationarity, feasibility,
-complementarity (`||min(g, lambda)||`) and, for PHR, inner iteration counts.
-Convergence requires all three conditions, not just a small step.
-
-Legacy SQP requires feasible linearized constraint subproblems. Use
-`constrained::sqp_with_restoration` for explicit local feasibility restoration,
-or PHR for penalty-based handling of infeasible nonlinear starts.
-Newton-Lagrange methods find KKT points;
-they do not certify second-order optimality.
-
-## Errors and termination
-
-All solvers return `Result`. Invalid options, inconsistent dimensions, missing
-derivatives, non-finite callback results and failed searches are explicit errors.
-Callbacks must be defined and finite at every evaluated trial point; non-finite
-trials are errors, not silently rejected domain violations. Callback panics are
-not intercepted. Analytic derivative correctness is the caller's responsibility.
-
-Outer iteration exhaustion returns the last evaluated point with
-`Status::MaxIterations`, never success. A zero outer budget evaluates the initial
-point and reports convergence only if the stopping criteria already hold.
-Nested solver exhaustion returns `Error::IterationLimit` with context.
-An optimum reached on the last allowed iteration still reports convergence.
-Always inspect `converged()` or `status` before using a result as an optimum.
-
-`Status::MaxEvaluations` and `Status::Stagnated` are also non-converged results.
-Reports identify whether a gradient, KKT, interval, budget or stagnation criterion
-stopped the solve. Dimension errors include expected and actual shapes; line
-search errors include trial counts and the last step; nested iteration errors
-name the failing solver and its iteration count.
-`Error::SubproblemStopped` distinguishes a phase-I stagnation stop from actual
-iteration exhaustion.
-
-When an error occurs after a valid checkpoint, `Error::last_solution()` exposes
-that point and its diagnostics with `Status::Failed`. `Error::root_cause()` and
-the standard error source chain expose the underlying failure. Checkpoints are
-fully evaluated states, not arbitrary trial points; PHR also retains valid inner
-states. If an evaluation budget is exhausted during a trial or before its
-gradient is evaluated, the returned point is the last valid checkpoint, not
-necessarily the smallest objective seen. Invalid input/initial evaluations may
-have no checkpoint. Use the recovered point as a restart guess, not as a claimed
-optimum.
-
-Scalar error checkpoints also expose the last valid scalar point through
-`last_solution()` as a length-one vector; their `gradient_norm` is NaN because
-scalar search does not evaluate a gradient.
-
-Legacy dense methods are intended for small/moderate, reasonably scaled problems;
-matrix-free and limited-memory alternatives support larger dimensions.
-Dedicated bounded/global methods handle finite boxes. No method promises
-certified global nonlinear minima, automatic differentiation or production-grade
-infeasibility/unboundedness certificates.
-
-## Validation
+Current local checks:
 
 ```sh
 cargo test
 cargo test --release
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
+RUSTDOCFLAGS="-D warnings -D missing_docs" cargo doc -p nlopt4r --no-deps
+cargo test -p nlopt4r --doc
 ```
 
-Integration tests cover the MATLAB Rosenbrock objective, scalar `s^2-sin(s)`,
-nonlinear residual equations, active-set QP, constrained ellipse, cylinder,
-five-variable exact-Hessian equality problem and four-variable constrained
-quadratic. Additional tests verify analytic optima, KKT conditions, derivative
-shapes, non-finite values, singular systems, indefinite trust regions, zero
-curvature, inactive inequalities, arbitrary dimensions and iteration limits.
-The tests do not require a MATLAB installation.
-
-### Comparison with crates.io NLopt
-
-The additional integration-test group in [tests/nlopt/](https://github.com/qchen-fdii-cardc/nlopt4r/tree/master/tests/nlopt) compares
-`nlopt4r` against the crates.io [`nlopt`](https://crates.io/crates/nlopt) wrapper:
+As of 1.0.0, the solver package has 90 integration tests, 3 unit tests and 16
+doctests. The unpublished native-reference package has 10 tests and the
+benchmark tool has 28 tests; `cargo test` runs the solver package only, so use
+`cargo test --workspace` to include the tools. The native-reference tests
+require CMake and a C compiler to build the bundled NLopt C library:
 
 ```sh
 cargo test -p nlopt4r-reference
 cargo test --release -p nlopt4r-reference
 ```
 
-The wrapper is a dependency of the **unpublished reference tooling crate**,
-not of the solver package. Default `cargo test` and downstream builds are
-pure Rust. Only the explicit reference command (or `cargo test --workspace`)
-requires **CMake and a C compiler** to build bundled native NLopt; a separate
-system NLopt installation is not needed. The test group retains its existing
-location and coverage.
+The [`nlopt`](https://crates.io/crates/nlopt) wrapper is a dependency of the
+unpublished reference tooling, not of the solver package. Default tests and
+downstream builds are pure Rust. Comparison tests cover unconstrained methods,
+scalar searches, trust regions including indefinite cases, rectangular least
+squares, QP, exact equality methods, SQP and PHR; they verify correctness
+conditions with explicit tolerances, not performance parity.
 
-The group covers all unconstrained methods, scalar searches, Newton trust regions
-(including indefinite and hard-case subproblems), square and rectangular least
-squares, equality and active-set QP, exact equality methods, nonlinear SQP and
-PHR. Shared problems use identical objective functions and derivatives. The
-adapter negates inequalities and their gradients to translate `nlopt4r`'s
-`g(x) >= 0` convention into NLopt's `c(x) <= 0`.
+The benchmark harness (`nlopt4r-bench`) contains a catalog of 35 independently
+verified objectives, supports smoke/smooth/global suites, recorded shift and
+rotation instances, reproducible observation noise, JSONL/CSV output,
+failure-inclusive expected running time (ERT), and an external algorithm
+adapter. The 30-seed measurements and their exact source revisions are in
+[`docs/BENCHMARK_RESULTS.md`](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARK_RESULTS.md).
+Those tables are historical observations from the recorded revisions, not
+portable wall-time claims. The measured coverage baseline was produced with
+`cargo llvm-cov`; branch coverage was not instrumented.
 
-Comparisons check convergence, solution coordinates, objective values, and
-applicable feasibility/stationarity/complementarity conditions with explicit
-tolerances. NLopt failures and evaluation/time-budget exhaustion fail the tests.
-Known analytic solutions provide additional checks; indefinite trust subproblems
-use starts of both signs and compare objective values rather than demanding a
-unique step. NLopt's L-BFGS, truncated Newton and SLSQP methods serve as numerical
-references, not identical algorithm implementations. Stopping rules and iteration
-counts differ, so these are correctness comparisons, not performance benchmarks.
+Repository guides:
+
+- [Foundations and external algorithms](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/FOUNDATIONS.md)
+- [DE and PSO](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/GLOBAL.md)
+- [Scalable local methods](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/SCALABLE_LOCAL.md)
+- [Robust local solvers](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROBUSTNESS.md)
+- [NIST certified least squares](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/NIST.md)
+- [Solver selection and mathematical foundations](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/THEORY.md)
+- [Benchmark protocol](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/BENCHMARKS.md)
+- [Release and extension plan](https://github.com/qchen-fdii-cardc/nlopt4r/blob/master/docs/ROADMAP.md)
+
+## Book and deployment
+
+The bilingual mdBook combines theory chapters and software-help chapters. The
+Chinese book is served at the site root and the English book under `/en/`; the
+menu bar switches between matching chapters.
+
+```sh
+cargo install mdbook --version 0.5.4 --locked
+mdbook build books/zh && mdbook build books/en
+python3 -m http.server 8000 -d book   # open http://localhost:8000/
+```
+
+Deployment is manual only: open **Actions → Deploy nlopt4r book to GitHub Pages
+→ Run workflow**. The workflow builds both books and publishes `book/` through
+GitHub Pages (Source: GitHub Actions; HTTPS enforced). The validation workflow
+is also restricted to manual `workflow_dispatch` runs.
 
 ## License
 

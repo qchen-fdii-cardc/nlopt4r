@@ -25,6 +25,8 @@ pub trait LeastSquares {
 }
 ```
 
+docs.rs API：[`LeastSquares`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/trait.LeastSquares.html)。
+
 闭包元组 `(residuals, jacobian)` 自动实现该特征。残差个数 \\(m\\) 在求解过程中保持不变且为正，全部输出有限。
 
 ## 18.2 两个 LM 入口
@@ -45,6 +47,8 @@ pub fn levenberg_marquardt_with_options<P: LeastSquares + ?Sized>(
     problem: &P, x0: &Vector, options: &LmOptions,
 ) -> Result<Solution, Error>
 ```
+
+docs.rs API：[`levenberg_marquardt`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/fn.levenberg_marquardt.html)、[`levenberg_marquardt_with_options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/fn.levenberg_marquardt_with_options.html)、[`LmOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/struct.LmOptions.html)。
 
 `LmOptions` 默认值：
 
@@ -98,6 +102,8 @@ pub struct QuadraticProgram {
 }
 ```
 
+docs.rs API：[`QuadraticProgram`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/struct.QuadraticProgram.html)。
+
 目标与约束：
 
 <div class="math">
@@ -123,6 +129,8 @@ pub fn equality_constrained(
 ) -> Result<QuadraticSolution, Error>
 ```
 
+docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/fn.minimize.html)、[`equality_constrained`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/fn.equality_constrained.html)。
+
 - `minimize`：活动集迭代；初始点可行时直接进入主循环，不可行时先运行第一阶段
 <div class="math">
 $$
@@ -132,6 +140,8 @@ $$
   起点 \\(t=\text{违度量}(x_0)+1\\)；
 - 两个阶段各自获得 `max_iterations` 许可，共享严格的 `max_evaluations`；
 - `equality_constrained` 直接求解 KKT 系统，包含相容的秩亏情形；LU 失败时切换到 SVD 最小范数解。
+
+docs.rs API：[`QuadraticSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/quadratic/struct.QuadraticSolution.html)。
 
 `QuadraticSolution` 字段：
 

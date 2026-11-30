@@ -1,6 +1,6 @@
 # 22. Validation, Benchmarks and Site Build
 
-This chapter collects the repository check commands, benchmark runs and the build/release flow of this book.
+This chapter collects the repository check commands, benchmark runs and the build/release flow of this book. The published crate is <https://crates.io/crates/nlopt4r>, with API documentation at <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>.
 
 ## 22.1 Routine checks
 
@@ -13,13 +13,14 @@ RUSTDOCFLAGS="-D warnings -D missing_docs" cargo doc -p nlopt4r --no-deps
 cargo test -p nlopt4r --doc
 ```
 
-- `cargo test` runs the solver integration tests, unit tests and tool tests;
+- `cargo test` runs the solver package's integration tests, unit tests and doctests;
+- `cargo test --workspace` additionally runs the benchmark, native-reference and extension packages; the native-reference tests need CMake and a C compiler;
 - `--release` rechecks numerical tests in an optimized build;
 - `clippy` covers all targets with warnings treated as errors;
 - the rustdoc check rejects missing documentation and broken links;
 - doctests compile and run the public examples.
 
-Baseline record (`docs/BENCHMARK_RESULTS.md`): 118 workspace tests pass, made up of 90 solver integration tests, 3 unit tests, 1 doctest, 10 native comparisons and 14 tool tests.
+Current 1.0.0 counts: 90 solver integration tests, 3 solver unit tests, 16 solver doctests, 10 native comparisons and 28 benchmark-tool tests. The extension example has no tests. The historical 118-test baseline for an earlier revision is recorded in `docs/BENCHMARK_RESULTS.md`.
 
 ## 22.2 Native comparison and NIST
 
@@ -44,7 +45,7 @@ cargo test -p nlopt4r --test nist
 cargo llvm-cov -p nlopt4r --json --output-path target/coverage-full.json
 ```
 
-Baseline results: line coverage 90.05% (3331/3699), function coverage 93.91% (262/279), region coverage 88.34% (5546/6278), excluding doctests and the native tools. Branch coverage stays uninstrumented, and its percentage lies outside the recorded scope.
+Historical baseline at the recorded benchmark revision: line coverage 90.05% (3331/3699), function coverage 93.91% (262/279), region coverage 88.34% (5546/6278), excluding doctests and the native tools. Branch coverage was not instrumented, so no branch-coverage percentage is claimed.
 
 ## 22.4 Benchmark driver
 
@@ -166,7 +167,7 @@ Pre-publish checklist:
 | `docs/BENCHMARKS.md` | Benchmark protocol, options, error semantics |
 | `docs/BENCHMARK_RESULTS.md` | Measured baseline, pairing experiments, coverage and validation counts |
 | `docs/NIST.md` | Certified least-squares validation |
-| `docs/THEORY.md` | Method assumptions, complexity and references |
+| `docs/THEORY.md` | Method selection, assumptions, costs and references |
 | `docs/SCALABLE_LOCAL.md` | L-BFGS, Newton-CG, Steihaug |
 | `docs/FOUNDATIONS.md` | Budgets, observers and external algorithm examples |
 | `docs/ROBUSTNESS.md` | Adaptive QR LM, projected gradient, SQP restoration |

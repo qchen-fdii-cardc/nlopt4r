@@ -2,7 +2,18 @@
 
 本书记录 **nlopt4r** 的数学方法、接口用法与实测结果。nlopt4r 是一个纯 Rust 的非线性优化库，crate 版本 `1.0.0`，最低 Rust 版本 1.88，使用 edition 2024。全部求解器以 `f64` 动态向量为输入，运行期依赖为 `nalgebra`、`rand` 与 `rand_chacha` 三个 Rust crate。
 
-本书对应仓库源码快照 commit `6c4ce5a`（2026-11-30），全部代码摘录以该快照的公共 API 为准。
+本书对应已发布的 1.0.0 公共 API。代码摘录、默认值与命令示例均按 1.0.0 源码核对。
+
+## 发布与 API 文档
+
+crate 已发布到 [crates.io](https://crates.io/crates/nlopt4r)：
+
+```toml
+[dependencies]
+nlopt4r = "1.0.0"
+```
+
+生成的 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。帮助章中的接口名链接到 docs.rs 上对应的条目页。
 
 ## 全书结构
 
@@ -59,7 +70,7 @@ python3 -m http.server 8000 -d book   # 打开 http://localhost:8000/
 
 ## 运行示例
 
-仓库自带两个可运行示例，本书记录的数值输出来自同一代码路径：
+仓库自带两个可运行示例，请在仓库检出目录中运行；依赖 crates.io 包的下游应用不提供 `cargo run --example`。第 13 章的实测基准表来自独立的 `nlopt4r-bench` 基准工具，而不是这两个示例：
 
 ```sh
 cargo run --example rosenbrock
@@ -68,4 +79,4 @@ cargo run --example global_search
 
 `rosenbrock` 使用 BFGS 最小化二维 Rosenbrock 函数；`global_search` 在三维球函数上比较 DE 与 PSO。两个示例都检查已知解或目标值，并以非零退出码报告未达到的情况。
 
-API 文档由 `cargo doc -p nlopt4r --no-deps --open` 生成，包含逐模块的数学约定与可运行示例。
+已发布的 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>；在本地可用 `cargo doc -p nlopt4r --no-deps --open` 生成同样的文档。

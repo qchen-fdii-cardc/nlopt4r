@@ -1,6 +1,6 @@
 # Robust local solvers
 
-The new interfaces are opt-in: legacy `least_squares::levenberg_marquardt`
+The typed interfaces are opt-in: legacy `least_squares::levenberg_marquardt`
 and `constrained::minimize` keep their existing algorithms and reports.
 These are dense, local methods with analytic first derivatives; none claims
 global optimality or supplies numerical derivatives.

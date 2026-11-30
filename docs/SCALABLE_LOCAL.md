@@ -1,7 +1,8 @@
 # Scalable local optimization
 
 `nlopt4r::local` preserves `minimize`, `Method`, and `Options` as compatibility
-reexports. Its new entry points are unconstrained, smooth local optimizers:
+reexports. Its additional entry points are unconstrained, smooth local
+optimizers:
 
 | Entry point | Derivatives | Auxiliary storage |
 | --- | --- | --- |

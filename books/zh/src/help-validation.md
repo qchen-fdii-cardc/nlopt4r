@@ -1,6 +1,6 @@
 # 22. 验证、基准与站点构建
 
-本章汇总仓库的检查命令、基准运行方式与本书的构建/发布流程。
+本章汇总仓库的检查命令、基准运行方式与本书的构建/发布流程。已发布的 crate 位于 <https://crates.io/crates/nlopt4r>，API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
 
 ## 22.1 日常检查
 
@@ -13,13 +13,14 @@ RUSTDOCFLAGS="-D warnings -D missing_docs" cargo doc -p nlopt4r --no-deps
 cargo test -p nlopt4r --doc
 ```
 
-- `cargo test` 运行求解器集成测试、单元测试与工具测试；
+- `cargo test` 运行求解器包的集成测试、单元测试与 doctest；
+- `cargo test --workspace` 还会运行基准、原生对照与扩展示例包；原生对照测试需要 CMake 与 C 编译器；
 - `--release` 用优化构建复核数值测试；
 - `clippy` 覆盖全部目标，警告视为错误；
 - rustdoc 检查拒绝缺失文档与失效链接；
 - doctest 编译并运行公开示例。
 
-基线记录（`docs/BENCHMARK_RESULTS.md`）：工作区 118 条测试通过，其中求解器集成测试 90 条、单元测试 3 条、doctest 1 条、原生对照 10 条、工具测试 14 条。
+当前 1.0.0 计数：求解器集成测试 90 条、求解器单元测试 3 条、求解器 doctest 16 条、原生对照 10 条、基准工具测试 28 条。扩展示例没有测试。早期版本的 118 条历史基线记录在 `docs/BENCHMARK_RESULTS.md`。
 
 ## 22.2 原生对照与 NIST
 
@@ -44,7 +45,7 @@ cargo test -p nlopt4r --test nist
 cargo llvm-cov -p nlopt4r --json --output-path target/coverage-full.json
 ```
 
-基线结果：行覆盖 90.05%（3331/3699）、函数覆盖 93.91%（262/279）、区域覆盖 88.34%（5546/6278），不含 doctest 与原生工具。分支覆盖未插桩，相关百分比不在记录范围内。
+已记录的基准版本历史结果：行覆盖 90.05%（3331/3699）、函数覆盖 93.91%（262/279）、区域覆盖 88.34%（5546/6278），不含 doctest 与原生工具。分支覆盖未插桩，因此不声称分支覆盖百分比。
 
 ## 22.4 基准工具
 

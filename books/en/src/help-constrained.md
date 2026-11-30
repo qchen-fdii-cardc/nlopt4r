@@ -31,6 +31,8 @@ pub struct Constraints {
 }
 ```
 
+API page (docs.rs): [`Constraints`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.Constraints.html).
+
 Constructors:
 
 | Constructor | Use |
@@ -56,11 +58,15 @@ pub trait ConstrainedProblem: Evaluator {
 }
 ```
 
+API page (docs.rs): [`ConstrainedProblem`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/trait.ConstrainedProblem.html).
+
 - objective values and gradients come from `Evaluator` or the `Objective` adapter;
 - `lagrangian_hessian` returns the Hessian of \\(L\\), and both exact-Hessian methods require it;
 - a failing constraint callback reports as `Error::Evaluation { operation: "constraints" }` through `try_constraints`.
 
 ## 19.3 Entries and options
+
+API pages (docs.rs): [`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/enum.Method.html), [`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.minimize.html), [`augmented_lagrangian`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.augmented_lagrangian.html), [`ConstrainedOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedOptions.html), [`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html).
 
 | Entry | Algorithm | Constraint types |
 | --- | --- | --- |
@@ -91,16 +97,25 @@ pub fn augmented_lagrangian<P: ConstrainedProblem + ?Sized>(
 ) -> Result<ConstrainedSolution, Error>
 ```
 
-The SQP \\(l_1\\) penalty parameter takes the current largest multiplier plus one, and multipliers interpolate by \\(\mu^+=\mu-\rho h\\), \\(\lambda^+=\max(0,\lambda-\rho g)\\). The PHR inner objective is
+The SQP \\(l_1\\) penalty parameter is the larger of its current value and the largest multiplier magnitude plus one. SQP multipliers interpolate along the accepted step:
 
 <div class="math">
 $$
-\Phi(x)=f(x)+\sum_i\frac{1}{2\rho}\Bigl[\max(0,\mu_i-\rho h_i)^2-\mu_i^2\Bigr]
+\mu^+=(1-\alpha)\mu+\alpha\mu^{\text{QP}},\qquad
+\lambda^+=(1-\alpha)\lambda+\alpha\lambda^{\text{QP}}.
+$$
+</div>
+
+PHR instead updates multipliers by \\(\mu\leftarrow\mu-\rho h\\) and \\(\lambda\leftarrow\max(0,\lambda-\rho g)\\). Its inner objective is
+
+<div class="math">
+$$
+\Phi(x)=f(x)-\mu^\top h(x)+\frac{\rho}{2}\lVert h(x)\rVert^2
 +\sum_j\frac{1}{2\rho}\Bigl[\max(0,\lambda_j-\rho g_j)^2-\lambda_j^2\Bigr],
 $$
 </div>
 
-and the penalty parameter doubles when consecutive outer iterations reach \\(k\ge2\\) with the violation above 0.8 times the previous value.
+and the penalty parameter doubles when consecutive outer iterations reach \\(k\ge2\\) with the residual above 0.8 times the previous value.
 
 ## 19.4 SQP with restoration
 
@@ -109,6 +124,8 @@ pub fn sqp_with_restoration<P: ConstrainedProblem + ?Sized>(
     p: &P, x0: &Vector, options: &SqpOptions,
 ) -> Result<SqpSolution, SqpError>
 ```
+
+API pages (docs.rs): [`sqp_with_restoration`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/fn.sqp_with_restoration.html), [`SqpOptions`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpOptions.html), [`SqpSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpSolution.html), [`SqpError`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.SqpError.html), [`RestorationEvent`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.RestorationEvent.html).
 
 An infeasible linearized QP starts a constraint-only restoration phase:
 
@@ -148,6 +165,8 @@ Failures return `SqpError`:
 | `last_constrained` | Complete outer checkpoint (with multipliers), `None` before a valid state appears |
 
 ## 19.5 Reading results
+
+API page (docs.rs): [`ConstrainedSolution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/struct.ConstrainedSolution.html).
 
 `ConstrainedSolution` fields:
 

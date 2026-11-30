@@ -88,7 +88,7 @@ $$
 - SR1 更新要求 \\(|(s-By)^\top y|>10^{-8}\|s-By\|\|y\|\\)；
 - 每次迭代检查方向下降性：若 \\(g^\top d\ge -10^{-12}\|g\|\|d\|\\)，方向替换为 \\(-g\\)，逆 Hessian 重置为单位阵。
 
-这些规则在曲率信息与正定性条件成立时执行更新；条件偏离时保留当前模型并回到最速下降方向。
+曲率或正定性条件不成立时跳过该次更新并保留当前逆模型。方向下降性保护是独立的一步：若计算出的方向未通过下降检验，则方向替换为 \\(-g\\)，逆模型重置为单位阵。
 
 ## 4.4 计算量与适用规模
 
@@ -105,6 +105,7 @@ $$
 - `Method` 枚举与 `minimize`：见[第 16 章](help-local.md)。
 - Hessian 回调 `Function::with_hessian`：见[第 15 章](help-callbacks.md)。
 - 线搜索参数 `Options::line_search`：见[第 2 章](theory-line-search.md)与[第 20 章](help-reference.md)。
+- docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/fn.minimize.html)、[`Method`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/enum.Method.html)、[`Options`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Options.html)。
 
 ## 参考
 

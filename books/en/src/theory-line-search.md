@@ -111,6 +111,7 @@ The mathematical assumption is continuity and unimodality on the interval. The i
 
 - `line_search::{armijo, minimize_scalar, minimize_scalar_with_options}`: see [chapter 16](help-local.md).
 - `Step`, `StrongWolfeStep` and recovery from failures: see [chapter 20](help-reference.md).
+- API reference (docs.rs): [`line_search`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/line_search/index.html).
 
 ## References
 

@@ -67,9 +67,12 @@ the incumbent. This is an extension example, not a global optimum guarantee.
 ## Test separation
 
 ```sh
-cargo test                         # pure-Rust solver tests
+cargo test                         # pure-Rust solver package tests
+cargo test --workspace             # adds benchmark and native-reference tool tests
 cargo test -p nlopt4r-reference    # requires CMake/C, not a published dependency
 ```
 
 The reference target still uses [tests/nlopt](../tests/nlopt/comparison.rs).
-See [ROADMAP](ROADMAP.md) for later local/global methods and release gates.
+Implemented local, global, bounded, least-squares, QP and constrained families
+are documented in [THEORY](THEORY.md) and the book; [ROADMAP](ROADMAP.md)
+records the 1.0.0 release status and remaining extension work.

@@ -2,7 +2,18 @@
 
 This book documents the mathematics, interface usage and measured results of **nlopt4r**, a pure-Rust nonlinear optimization library. The crate version is `1.0.0`, the minimum Rust version is 1.88, and the edition is 2024. Every solver takes dynamically sized `f64` vectors; the runtime dependencies are the Rust crates `nalgebra`, `rand` and `rand_chacha`.
 
-The book tracks source snapshot commit `6c4ce5a` (2026-11-30). All code excerpts match the public API at that snapshot.
+The book describes the published 1.0.0 API. Code excerpts, defaults and command examples were checked against the 1.0.0 source.
+
+## Publication and API documentation
+
+The crate is published on [crates.io](https://crates.io/crates/nlopt4r):
+
+```toml
+[dependencies]
+nlopt4r = "1.0.0"
+```
+
+The generated API documentation is at <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>. The help chapters link to the corresponding item pages on docs.rs.
 
 ## Book structure
 
@@ -59,7 +70,7 @@ Deployment uses a manual GitHub Actions run: **Actions → Deploy nlopt4r book t
 
 ## Running the examples
 
-The repository ships two runnable examples, and the numbers in this book come from the same code path:
+The repository ships two runnable examples; run them from a repository checkout, because a downstream application that depends on the crates.io package does not provide `cargo run --example`. The measured benchmark tables in chapter 13 come from the separate `nlopt4r-bench` harness, not from these examples:
 
 ```sh
 cargo run --example rosenbrock
@@ -68,4 +79,4 @@ cargo run --example global_search
 
 `rosenbrock` minimizes the two-dimensional Rosenbrock function with BFGS; `global_search` compares DE and PSO on a three-dimensional sphere. Both examples check known solutions or target values and report a nonzero exit code when a check fails.
 
-`cargo doc -p nlopt4r --no-deps --open` generates the API documentation with per-module mathematical conventions and runnable examples.
+The published API reference is at <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>; `cargo doc -p nlopt4r --no-deps --open` generates the same documentation locally.

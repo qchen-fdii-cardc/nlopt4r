@@ -17,14 +17,23 @@ cargo --version
 
 ## 14.2 Dependency declaration
 
-Add nlopt4r to the application's `Cargo.toml` as a path dependency (adjust the path to the local checkout):
+Add nlopt4r to the application's `Cargo.toml` from crates.io:
+
+```toml
+[dependencies]
+nlopt4r = "1.0.0"
+```
+
+The crate page is <https://crates.io/crates/nlopt4r>, and the generated API reference for 1.0.0 is <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>.
+
+For a local checkout, use a path dependency instead (adjust the path):
 
 ```toml
 [dependencies]
 nlopt4r = { path = "../optimization/nlopt" }
 ```
 
-The nlopt4r package version is `1.0.0` with `rust-version = "1.88"`. The repository workspace contains three members: the solver, the benchmark tool and the native comparison tool; applications depend on the solver package alone.
+The nlopt4r package version is `1.0.0` with `rust-version = "1.88"`. The repository workspace contains four members: the solver, the benchmark tool, the native comparison tool and the extension example; applications depend on the solver package alone.
 
 ## 14.3 First program
 
@@ -66,6 +75,8 @@ Key points:
 
 ## 14.4 Running the repository examples
 
+Run these commands from a repository checkout; a downstream application that depends on the crates.io package does not include the examples.
+
 ```sh
 cargo run --example rosenbrock     # BFGS on the two-dimensional Rosenbrock function
 cargo run --example global_search  # DE/PSO comparison on a three-dimensional sphere
@@ -88,7 +99,9 @@ Key `Solution` fields:
 
 Standard reading flow: read `status`; with `Converged`, use `x` and `value`; with another status, read `termination_reason` and adjust budget or tolerances.
 
-## 14.6 Generating API documentation
+## 14.6 API documentation: docs.rs and local
+
+The published 1.0.0 API reference is at <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>. To generate the same documentation from a checkout:
 
 ```sh
 cargo doc -p nlopt4r --no-deps --open

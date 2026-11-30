@@ -93,6 +93,7 @@ All three entry points return `Solution` and use `StopOptions`:
 - `local::{lbfgs, newton_cg, trust_region_cg}` and their option types: see [chapter 16](help-local.md).
 - A complete `HessianVector` example: see [chapter 16](help-local.md).
 - Counts and error recovery: see [chapter 20](help-reference.md).
+- API reference (docs.rs): [`local`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/local/index.html).
 
 ## References
 

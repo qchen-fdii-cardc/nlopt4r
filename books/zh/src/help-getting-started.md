@@ -17,14 +17,23 @@ cargo --version
 
 ## 14.2 依赖声明
 
-把 nlopt4r 作为路径依赖加入应用的 `Cargo.toml`（路径按本地检出目录调整）：
+从 crates.io 把 nlopt4r 加入应用的 `Cargo.toml`：
+
+```toml
+[dependencies]
+nlopt4r = "1.0.0"
+```
+
+crate 页面为 <https://crates.io/crates/nlopt4r>，1.0.0 的 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。
+
+本地检出可改用路径依赖（路径按实际目录调整）：
 
 ```toml
 [dependencies]
 nlopt4r = { path = "../optimization/nlopt" }
 ```
 
-nlopt4r 的包版本为 `1.0.0`，`rust-version = "1.88"`。仓库工作区包含求解器、基准工具与原生对照工具三个成员；应用依赖只使用求解器包。
+nlopt4r 的包版本为 `1.0.0`，`rust-version = "1.88"`。仓库工作区包含求解器、基准工具、原生对照工具与扩展示例四个成员；应用依赖只使用求解器包。
 
 ## 14.3 第一个程序
 
@@ -66,6 +75,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## 14.4 运行仓库示例
 
+请在仓库检出目录中运行这些命令；依赖 crates.io 包的下游应用不包含这些示例。
+
 ```sh
 cargo run --example rosenbrock     # BFGS 最小化二维 Rosenbrock 函数
 cargo run --example global_search  # 三维球函数上的 DE/PSO 比较
@@ -88,7 +99,9 @@ cargo run --example global_search  # 三维球函数上的 DE/PSO 比较
 
 标准判读流程：读取 `status`；状态为 `Converged` 时使用 `x` 与 `value`；其他状态读取 `termination_reason` 并调整预算或容差。
 
-## 14.6 生成 API 文档
+## 14.6 API 文档：docs.rs 与本地生成
+
+已发布的 1.0.0 API 文档位于 <https://docs.rs/nlopt4r/1.0.0/nlopt4r/>。要在本地生成同样的文档：
 
 ```sh
 cargo doc -p nlopt4r --no-deps --open

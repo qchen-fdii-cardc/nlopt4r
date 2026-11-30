@@ -85,6 +85,7 @@ Both derivative-free methods return `derivative_free::Solution`:
 - `bounded::projected_gradient` and `Bounds`: see [chapter 16](help-local.md) and [chapter 21](help-extension.md).
 - `derivative_free::{pattern_search, nelder_mead, Options}`: see [chapter 17](help-global.md).
 - The `SearchTermination` enum: see [chapter 20](help-reference.md).
+- API pages (docs.rs): [`projected_gradient`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/bounded/fn.projected_gradient.html), [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html).
 
 ## References
 

@@ -154,6 +154,7 @@ $$
 - `Constraints` 构造器与 `ConstrainedProblem` 特征：见[第 19 章](help-constrained.md)。
 - `SqpOptions`、`SqpSolution`、`SqpError` 与 `RestorationEvent`：见[第 19 章](help-constrained.md)。
 - 线搜索与预算：见[第 2 章](theory-line-search.md)与[第 12 章](theory-stopping.md)。
+- docs.rs API：[`constrained`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/constrained/index.html)。
 
 ## 参考
 

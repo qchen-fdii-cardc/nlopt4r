@@ -123,13 +123,14 @@ $$
 | 自适应 QR 最小二乘 | \\(\|D^{-1}J^\top r\|_2\\)，\\(D\\) 为 Jacobian 列范数构成的对角阵 |
 | 标量搜索的错误检查点 | NaN（标量搜索读取目标值） |
 
-一阶判据在给定容差内确认驻点。全局最优性由独立证据记录：目标值达到、穷举搜索或外部证书。第 9 章与第 13 章分别给出全局搜索的报告字段与基准评估协议。
+一阶判据在给定容差内确认驻点，但不认证全局最优性。全局性结论需要独立证据，例如在有限候选集上的完整穷举、数学下界或外部证书；达到目标值只是搜索结局，不是这类证书。第 9 章与第 13 章分别给出全局搜索的报告字段与基准评估协议。
 
 ## 软件接口
 
 - 报告结构 `Solution`、`Status`、`TerminationReason`：见[第 20 章](help-reference.md)。
 - 箱约束与投影：见[第 16 章](help-local.md)与[第 21 章](help-extension.md)。
 - 约束诊断与乘子：见[第 19 章](help-constrained.md)。
+- docs.rs API：[`Objective`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Objective.html)、[`Evaluator`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Evaluator.html)、[`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html)、[`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html)。
 
 ## 参考
 

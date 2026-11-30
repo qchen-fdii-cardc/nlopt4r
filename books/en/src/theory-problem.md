@@ -123,13 +123,14 @@ The dense Newton methods (`DampedNewton`, `ModifiedNewton`) and the dense trust 
 | Adaptive QR least squares | \\(\|D^{-1}J^\top r\|_2\\), with \\(D\\) the diagonal of Jacobian column norms |
 | Scalar-search error checkpoint | NaN (scalar search reads objective values) |
 
-The first-order test confirms a stationary point within the supplied tolerance. Global optimality comes from independent evidence: a reached target value, an exhaustive search or an external certificate. Chapter 9 documents the global-search report fields and chapter 13 the benchmark protocol.
+The first-order test confirms a stationary point within the supplied tolerance; it does not certify global optimality. A global claim requires independent evidence, such as a complete exhaustive search over a finite candidate set, a mathematical lower bound, or an external certificate. Reaching a target value is a search outcome, not such a certificate. Chapter 9 documents the global-search report fields and chapter 13 the benchmark protocol.
 
 ## Software interface
 
 - Report structures `Solution`, `Status`, `TerminationReason`: see [chapter 20](help-reference.md).
 - Box constraints and projection: see [chapter 16](help-local.md) and [chapter 21](help-extension.md).
 - Constraint diagnostics and multipliers: see [chapter 19](help-constrained.md).
+- API pages (docs.rs): [`Objective`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Objective.html), [`Evaluator`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/trait.Evaluator.html), [`Bounds`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/problem/struct.Bounds.html), [`Solution`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/struct.Solution.html).
 
 ## References
 

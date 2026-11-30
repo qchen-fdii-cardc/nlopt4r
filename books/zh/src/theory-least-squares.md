@@ -116,6 +116,7 @@ $$
 - `LeastSquares` 特征、两种 LM 入口与 `LmOptions`：见[第 18 章](help-ls-qp.md)。
 - 残差与 Jacobian 的元组适配器：见[第 15 章](help-callbacks.md)。
 - NIST 测试命令：见[第 22 章](help-validation.md)。
+- docs.rs API：[`least_squares`](https://docs.rs/nlopt4r/1.0.0/nlopt4r/least_squares/index.html)。
 
 ## 参考
 
