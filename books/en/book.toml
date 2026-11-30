@@ -15,4 +15,5 @@ edit-url-template = "https://github.com/qchen-fdii-cardc/nlopt4r/edit/master/boo
 default-theme = "rust"
 preferred-dark-theme = "navy"
 mathjax-support = true
+no-section-label = true
 additional-js = ["lang-switch.js"]

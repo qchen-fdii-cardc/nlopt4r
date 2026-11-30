@@ -10,15 +10,17 @@ This chapter collects the stopping controls, counters and error classes shared b
 | --- | --- | --- |
 | `max_iterations` | 5000 | Outer iteration cap; 0 still evaluates the initial point and checks convergence |
 | `max_evaluations` | `None` | Strict objective-call cap; `None` leaves iterations as the sole limit |
-| `gradient_tolerance` | \(10^{-6}\) | Stationarity (gradient/KKT/interval) tolerance |
+| `gradient_tolerance` | \\(10^{-6}\\) | Stationarity (gradient/KKT/interval) tolerance |
 | `value_tolerance` | `None` | Optional objective-stagnation tolerance |
 | `step_tolerance` | `None` | Optional accepted-step stagnation tolerance |
 
 Mixed tolerances meet the condition
 
-\[
+<div class="math">
+$$
 \text{difference}\le \tau_{\text{abs}}+\tau_{\text{rel}}\,\text{scale},
-\]
+$$
+</div>
 
 where scale is the larger norm of adjacent iterates or the larger absolute objective value. Both stagnation tolerances start disabled; once enabled they report `ObjectiveStagnation` or `StepStagnation`.
 

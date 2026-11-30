@@ -4,7 +4,7 @@ This chapter describes three smooth unconstrained methods for large problems: li
 
 ## 6.1 Limited-memory BFGS
 
-For steps \(s_i=x_{i+1}-x_i\) and gradient differences \(y_i=g_{i+1}-g_i\), L-BFGS stores the most recent \(m\) correction pairs and computes the inverse-Hessian product with two loops:
+For steps \\(s_i=x_{i+1}-x_i\\) and gradient differences \\(y_i=g_{i+1}-g_i\\), L-BFGS stores the most recent \\(m\\) correction pairs and computes the inverse-Hessian product with two loops:
 
 ```text
 q = g
@@ -16,38 +16,44 @@ d = -r,            rho[i] = 1 / (s[i]'y[i])
 
 with the initial scaling
 
-\[
+<div class="math">
+$$
 \gamma=\frac{s^\top y}{y^\top y}.
-\]
+$$
+</div>
 
 A correction pair is admitted when
 
-\[
+<div class="math">
+$$
 s^\top y>\tau_c\,\|s\|\,\|y\|,
-\]
+$$
+</div>
 
-default \(\tau_c=10^{-10}\); the reciprocal and initial scaling must be finite and positive. An admitted pair is stored, and the oldest pair is dropped once the history exceeds \(m\). A failing pair is skipped while the existing history remains.
+default \\(\tau_c=10^{-10}\\); the reciprocal and initial scaling must be finite and positive. An admitted pair is stored, and the oldest pair is dropped once the history exceeds \\(m\\). A failing pair is skipped while the existing history remains.
 
-Direction check: a computed direction \(d\) is used when \(g^\top d<0\) with finite entries; otherwise the history clears and \(d=-g\).
+Direction check: a computed direction \\(d\\) is used when \\(g^\top d<0\\) with finite entries; otherwise the history clears and \\(d=-g\\).
 
-Storage is \(O(mn)\) and each step costs \(O(mn)\). The default is \(m=10\).
+Storage is \\(O(mn)\\) and each step costs \\(O(mn)\\). The default is \\(m=10\\).
 
 ## 6.2 Truncated Newton-CG
 
 `local::newton_cg` approximately solves the Newton equation in each outer iteration:
 
-\[
+<div class="math">
+$$
 H_k p_k=-g_k.
-\]
+$$
+</div>
 
 The inner conjugate-gradient loop:
 
-- targets a residual \(\|r_j\|\le\tau_{\text{cg}}\|g_k\|\), default \(\tau_{\text{cg}}=0.1\);
-- caps inner iterations at \(\min(\text{max\_cg\_iterations}, n)\), default 100;
-- on nonpositive curvature \(d^\top H d\le 0\), returns the accumulated direction \(p\); a first-iteration occurrence returns \(-g_k\);
+- targets a residual \\(\|r_j\|\le\tau_{\text{cg}}\|g_k\|\\), default \\(\tau_{\text{cg}}=0.1\\);
+- caps inner iterations at \\(\min(\text{max\_cg\_iterations}, n)\\), default 100;
+- on nonpositive curvature \\(d^\top H d\le 0\\), returns the accumulated direction \\(p\\); a first-iteration occurrence returns \\(-g_k\\);
 - after inner convergence, checks the outer direction for descent and runs a strong-Wolfe line search.
 
-Storage is \(O(n)\), and `EvaluationCounts::hessian` records Hessian products. The outer search uses `StrongWolfeOptions`.
+Storage is \\(O(n)\\), and `EvaluationCounts::hessian` records Hessian products. The outer search uses `StrongWolfeOptions`.
 
 ## 6.3 Matrix-free trust region
 
@@ -68,7 +74,7 @@ fn hessian_vector(&self, x: &[f64], v: &[f64], product: &mut [f64]) -> Result<()
 
 Conventions:
 
-- at a fixed \(x\), the product is linear in \(v\) and the operator is symmetric;
+- at a fixed \\(x\\), the product is linear in \\(v\\) and the operator is symmetric;
 - the callback writes every buffer entry; the buffer starts as NaN, and the solver detects and reports missing entries;
 - each product, including a failed callback, counts in `EvaluationCounts::hessian`;
 - product calls are independent of the objective budget.
@@ -78,7 +84,7 @@ Conventions:
 All three entry points return `Solution` and use `StopOptions`:
 
 - `max_evaluations` covers objective calls, including the start evaluation, rejected trials and failed callbacks;
-- `gradient_tolerance` tests \(\|g\|\);
+- `gradient_tolerance` tests \\(\|g\|\\);
 - optional `value_tolerance` and `step_tolerance` report stagnation;
 - `evaluations.subproblem` records inner CG solves.
 

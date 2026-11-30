@@ -30,11 +30,13 @@ nlopt4r 的包版本为 `0.1.0`，`rust-version = "1.88"`。仓库工作区包�
 
 以下程序用 BFGS 最小化二次函数
 
-\[
+<div class="math">
+$$
 f(x,y)=\tfrac12\bigl((x-3)^2+(y+2)^2\bigr),
-\]
+$$
+</div>
 
-最优点为 \((3,-2)\)，最优值 0：
+最优点为 \\((3,-2)\\)，最优值 0：
 
 ```rust
 use nlopt4r::{minimize, Method, Options, Vector};
@@ -59,7 +61,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 要点：
 
 - 目标函数与解析梯度以闭包元组 `(value, gradient)` 传入，`Vector` 为 `nalgebra::DVector<f64>` 的别名；
-- `Options::default()` 给出 5000 次迭代上限、梯度容差 \(10^{-6}\) 与 Armijo 参数；
+- `Options::default()` 给出 5000 次迭代上限、梯度容差 \\(10^{-6}\\) 与 Armijo 参数；
 - `result.converged()` 检验收敛状态，使用返回点前读取该字段。
 
 ## 14.4 运行仓库示例
@@ -69,7 +71,7 @@ cargo run --example rosenbrock     # BFGS 最小化二维 Rosenbrock 函数
 cargo run --example global_search  # 三维球函数上的 DE/PSO 比较
 ```
 
-`rosenbrock` 从 \((-1.2,1)\) 出发，检查目标值 \(\le10^{-12}\) 与坐标误差；`global_search` 在 \([-4,4]^3\) 上以 15000 次调用预算比较 DE 与 PSO，两者种子均为 7，目标 \(10^{-8}\)。两个示例在检查失败时返回错误并以非零退出码结束。
+`rosenbrock` 从 \\((-1.2,1)\\) 出发，检查目标值 \\(\le10^{-12}\\) 与坐标误差；`global_search` 在 \\([-4,4]^3\\) 上以 15000 次调用预算比较 DE 与 PSO，两者种子均为 7，目标 \\(10^{-8}\\)。两个示例在检查失败时返回错误并以非零退出码结束。
 
 ## 14.5 结果判读
 

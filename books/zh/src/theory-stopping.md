@@ -10,15 +10,17 @@
 | --- | --- | --- |
 | `max_iterations` | 5000 | 外层迭代上限；取 0 时仍评估初始点并检查收敛 |
 | `max_evaluations` | `None` | 目标调用严格上限；`None` 表示仅受迭代限制 |
-| `gradient_tolerance` | \(10^{-6}\) | 驻点（梯度/KKT/区间）容差 |
+| `gradient_tolerance` | \\(10^{-6}\\) | 驻点（梯度/KKT/区间）容差 |
 | `value_tolerance` | `None` | 可选目标值停滞容差 |
 | `step_tolerance` | `None` | 可选接受步长停滞容差 |
 
 混合容差的满足条件为
 
-\[
+<div class="math">
+$$
 \text{difference}\le \tau_{\text{abs}}+\tau_{\text{rel}}\,\text{scale},
-\]
+$$
+</div>
 
 其中 scale 取相邻迭代点范数的较大值或目标值绝对值的较大值。两类停滞容差默认关闭，开启后报告 `ObjectiveStagnation` 或 `StepStagnation`。
 

@@ -30,11 +30,13 @@ The nlopt4r package version is `0.1.0` with `rust-version = "1.88"`. The reposit
 
 The following program minimizes the quadratic
 
-\[
+<div class="math">
+$$
 f(x,y)=\tfrac12\bigl((x-3)^2+(y+2)^2\bigr),
-\]
+$$
+</div>
 
-whose optimum is \((3,-2)\) with value 0:
+whose optimum is \\((3,-2)\\) with value 0:
 
 ```rust
 use nlopt4r::{minimize, Method, Options, Vector};
@@ -59,7 +61,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Key points:
 
 - the objective and analytic gradient enter as a closure tuple `(value, gradient)`; `Vector` is an alias of `nalgebra::DVector<f64>`;
-- `Options::default()` supplies a 5000-iteration cap, gradient tolerance \(10^{-6}\) and Armijo parameters;
+- `Options::default()` supplies a 5000-iteration cap, gradient tolerance \\(10^{-6}\\) and Armijo parameters;
 - `result.converged()` checks the convergence status; read this field before using the returned point.
 
 ## 14.4 Running the repository examples
@@ -69,7 +71,7 @@ cargo run --example rosenbrock     # BFGS on the two-dimensional Rosenbrock func
 cargo run --example global_search  # DE/PSO comparison on a three-dimensional sphere
 ```
 
-`rosenbrock` starts from \((-1.2,1)\) and checks an objective \(\le10^{-12}\) together with the coordinate error; `global_search` compares DE and PSO on \([-4,4]^3\) with a budget of 15000 calls, seed 7 for both and target \(10^{-8}\). Both examples return an error with a nonzero exit code when a check fails.
+`rosenbrock` starts from \\((-1.2,1)\\) and checks an objective \\(\le10^{-12}\\) together with the coordinate error; `global_search` compares DE and PSO on \\([-4,4]^3\\) with a budget of 15000 calls, seed 7 for both and target \\(10^{-8}\\). Both examples return an error with a nonzero exit code when a check fails.
 
 ## 14.5 Reading results
 

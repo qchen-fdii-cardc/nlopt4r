@@ -92,7 +92,7 @@ cargo run --release --locked -p nlopt4r-bench -- --summarize target/noisy.jsonl
 
 指标定义：
 
-- 目标值 \(= f_{\text{ref}}+10^{-6}(1+|f_{\text{ref}}|)\)；
+- 目标值 \\(= f_{\text{ref}}+10^{-6}(1+|f_{\text{ref}}|)\\)；
 - ERT = 成功运行首达评估数与失败运行实际消耗评估数之和 ÷ 成功数；
 - 零成功对应无穷 ERT；
 - 噪声实验区分“访问命中”与“返回推荐命中”。

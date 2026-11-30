@@ -17,15 +17,15 @@ pub fn minimize<P: Evaluator + ?Sized>(
 
 | 变体 | 方向/模型 | 内存 |
 | --- | --- | --- |
-| `SteepestDescent` | \(d=-g\) | \(O(n)\) |
-| `NormalizedGradient` | \(d=-g/\lVert g\rVert\) | \(O(n)\) |
-| `FletcherReeves` | 共轭梯度，\(n+1\) 步重启 | \(O(n)\) |
-| `DampedNewton` | 稠密牛顿方程 + Armijo | \(O(n^2)\) |
-| `ModifiedNewton` | 正定平移 Hessian | \(O(n^2)\) |
-| `Bfgs` | 稠密逆 BFGS | \(O(n^2)\) |
-| `Dfp` | 稠密逆 DFP | \(O(n^2)\) |
-| `Sr1` | 对称秩一逆更新 | \(O(n^2)\) |
-| `Broyden { phi }` | Broyden 凸族，0 为 DFP，1 为 BFGS | \(O(n^2)\) |
+| `SteepestDescent` | \\(d=-g\\) | \\(O(n)\\) |
+| `NormalizedGradient` | \\(d=-g/\lVert g\rVert\\) | \\(O(n)\\) |
+| `FletcherReeves` | 共轭梯度，\\(n+1\\) 步重启 | \\(O(n)\\) |
+| `DampedNewton` | 稠密牛顿方程 + Armijo | \\(O(n^2)\\) |
+| `ModifiedNewton` | 正定平移 Hessian | \\(O(n^2)\\) |
+| `Bfgs` | 稠密逆 BFGS | \\(O(n^2)\\) |
+| `Dfp` | 稠密逆 DFP | \\(O(n^2)\\) |
+| `Sr1` | 对称秩一逆更新 | \\(O(n^2)\\) |
+| `Broyden { phi }` | Broyden 凸族，0 为 DFP，1 为 BFGS | \\(O(n^2)\\) |
 
 `Options` 组合两类设置：
 
@@ -66,7 +66,7 @@ pub fn armijo<P: Evaluator + ?Sized>(
 
 - 只在起点请求一次值/梯度，后续试探点只请求值；
 - `Step` 字段：`alpha`（接受步长）、`value`（试探点值）、`evaluations`（试探次数，起点调用另计）；
-- 方向需要满足 \(g^\top d<0\)；回溯耗尽返回 `Error::LineSearchFailed { evaluations, last_step }`。
+- 方向需要满足 \\(g^\top d<0\\)；回溯耗尽返回 `Error::LineSearchFailed { evaluations, last_step }`。
 
 `ArmijoOptions` 默认值：
 
@@ -91,8 +91,8 @@ pub fn projected_gradient<P: Evaluator + ?Sized>(
 性质：
 
 - 初始点先投影到箱体，全部回调点可行；
-- 方向 \(d=P(x-\alpha g)-x\)，沿可行折线回溯；
-- `Solution::gradient_norm` 为梯度映射范数 \(\lVert x-P(x-g)\rVert\)，活动边界点取零；
+- 方向 \\(d=P(x-\alpha g)-x\\)，沿可行折线回溯；
+- `Solution::gradient_norm` 为梯度映射范数 \\(\lVert x-P(x-g)\rVert\\)，活动边界点取零；
 - 使用 `Options::stopping` 的梯度容差与 `Options::line_search` 的 Armijo 参数。
 
 独立计算映射范数：
@@ -131,9 +131,9 @@ pub fn lbfgs<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-- 存储 `history_size` 组修正对，内存 \(O(m n)\)；
+- 存储 `history_size` 组修正对，内存 \\(O(m n)\\)；
 - 外层步长使用强 Wolfe 条件，接受点的值/梯度直接复用；
-- 曲率不满足 \(s^\top y>10^{-10}\lVert s\rVert\lVert y\rVert\) 的修正对被跳过；
+- 曲率不满足 \\(s^\top y>10^{-10}\lVert s\rVert\lVert y\rVert\\) 的修正对被跳过；
 - 方向异常时重置历史并退回最速下降。
 
 `LbfgsOptions` 默认值：
@@ -185,7 +185,7 @@ pub fn newton_cg<P: HessianVector + ?Sized>(
 ```
 
 - 内层截断 CG 的迭代上限为 `min(max_cg_iterations, n)`；
-- 内层终止条件 \(\lVert r\rVert\le\texttt{cg\_tolerance}\cdot\lVert g\rVert\)；
+- 内层终止条件 \\(\lVert r\rVert\le\texttt{cg\_tolerance}\cdot\lVert g\rVert\\)；
 - 出现非正曲率方向时结束内层，外层沿得到的方向做强 Wolfe 搜索；
 - 每次 Hessian 向量乘积计入 `evaluations.hessian`。
 
@@ -237,8 +237,8 @@ pub fn minimize<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-- 每步用特征分解全局求解二次子问题 \(\min g^\top d+\tfrac12 d^\top B d\)，\(\lVert d\rVert\le\Delta\)；
-- 比值 \(\rho=\text{实际下降}/\text{模型下降}\) 超过 `acceptance_threshold` 时接受；
+- 每步用特征分解全局求解二次子问题 \\(\min g^\top d+\tfrac12 d^\top B d\\)，\\(\lVert d\rVert\le\Delta\\)；
+- 比值 \\(\rho=\text{实际下降}/\text{模型下降}\\) 超过 `acceptance_threshold` 时接受；
 - 子问题解落在半径边界且比值达到 0.75 时半径加倍，比值低时半径减半。
 
 `TrustRegionOptions` 默认值：
@@ -261,7 +261,7 @@ assert!((step.step.norm() - 1.0).abs() < 1e-8);
 Ok::<(), nlopt4r::Error>(())
 ```
 
-`TrustRegionStep` 字段：`step`（位移）、`value`（模型变化 \(g^\top d+\tfrac12d^\top Bd\)）、`multiplier`（乘子 \(\lambda\ge0\)，满足 \((B+\lambda I)d=-g\)）。
+`TrustRegionStep` 字段：`step`（位移）、`value`（模型变化 \\(g^\top d+\tfrac12d^\top Bd\\)）、`multiplier`（乘子 \\(\lambda\ge0\\)，满足 \\((B+\lambda I)d=-g\\)）。
 
 ## 16.7 Steihaug 矩阵自由信赖域
 
@@ -322,7 +322,7 @@ pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
 ```
 
 - `ScalarMethod::GoldenSection` 与 `ScalarMethod::Parabolic`（Brent 保护插值）；
-- 区间默认容差：绝对 \(10^{-8}\)，相对 \(\sqrt{\varepsilon_{\text{mach}}}\)；
+- 区间默认容差：绝对 \\(10^{-8}\\)，相对 \\(\sqrt{\varepsilon_{\text{mach}}}\\)；
 - `ScalarSolution` 字段：`x`、`value`、`bracket`、`iterations`、`status`、`termination_reason`、`evaluations`。
 
 ```rust

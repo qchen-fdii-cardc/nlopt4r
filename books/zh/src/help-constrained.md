@@ -6,15 +6,19 @@
 
 问题形式：
 
-\[
+<div class="math">
+$$
 \min_x f(x)\quad\text{s.t.}\quad h(x)=0,\quad g(x)\ge0,
-\]
+$$
+</div>
 
 拉格朗日函数
 
-\[
+<div class="math">
+$$
 L(x,\mu,\lambda)=f(x)-\mu^\top h(x)-\lambda^\top g(x),\qquad \lambda\ge0.
-\]
+$$
+</div>
 
 `Constraints` 携带一个点的约束值与行式雅可比：
 
@@ -31,11 +35,11 @@ pub struct Constraints {
 
 | 构造 | 用途 |
 | --- | --- |
-| `Constraints::empty(n)` | 无约束，保留 \(0\times n\) 雅可比 |
+| `Constraints::empty(n)` | 无约束，保留 \\(0\times n\\) 雅可比 |
 | `Constraints::equalities_only(values, jacobian)` | 仅等式 |
-| `Constraints::inequalities_only(values, jacobian)` | 仅 \(g(x)\ge0\) |
-| `Constraints::linear(x, ae, be, ai, bi)` | 线性约束 \(A_ex=b_e\)、\(A_ix\ge b_i\) |
-| `Constraints::from_nonpositive(...)` | 把 \(c(x)\le0\) 翻译为 \(g=-c\ge0\) |
+| `Constraints::inequalities_only(values, jacobian)` | 仅 \\(g(x)\ge0\\) |
+| `Constraints::linear(x, ae, be, ai, bi)` | 线性约束 \\(A_ex=b_e\\)、\\(A_ix\ge b_i\\) |
+| `Constraints::from_nonpositive(...)` | 把 \\(c(x)\le0\\) 翻译为 \\(g=-c\ge0\\) |
 
 约束个数在一次求解中保持不变。
 
@@ -53,14 +57,14 @@ pub trait ConstrainedProblem: Evaluator {
 ```
 
 - 目标值/梯度来自 `Evaluator` 或 `Objective` 适配器；
-- `lagrangian_hessian` 返回 \(L\) 的 Hessian，两个精确 Hessian 方法要求该值；
+- `lagrangian_hessian` 返回 \\(L\\) 的 Hessian，两个精确 Hessian 方法要求该值；
 - 约束回调失败经 `try_constraints` 上报为 `Error::Evaluation { operation: "constraints" }`。
 
 ## 19.3 入口与选项
 
 | 入口 | 算法 | 约束类型 |
 | --- | --- | --- |
-| `minimize(..., Method::Sqp, ...)` | Powell 阻尼 BFGS + \(l_1\) 精确罚函数 | 等式与不等式 |
+| `minimize(..., Method::Sqp, ...)` | Powell 阻尼 BFGS + \\(l_1\\) 精确罚函数 | 等式与不等式 |
 | `minimize(..., Method::NewtonLagrange, ...)` | KKT 方程牛顿法 | 仅等式 |
 | `minimize(..., Method::LagrangeSqp, ...)` | 稳定化 Lagrange Hessian 的 SQP | 仅等式 |
 | `sqp_with_restoration` | SQP + 可行性恢复阶段 | 等式与不等式 |
@@ -87,14 +91,16 @@ pub fn augmented_lagrangian<P: ConstrainedProblem + ?Sized>(
 ) -> Result<ConstrainedSolution, Error>
 ```
 
-SQP 的 \(l_1\) 罚参数取当前乘子最大值加 1，乘子按 \(\mu^+=\mu-\rho h\)、\(\lambda^+=\max(0,\lambda-\rho g)\) 插值。PHR 内层目标为
+SQP 的 \\(l_1\\) 罚参数取当前乘子最大值加 1，乘子按 \\(\mu^+=\mu-\rho h\\)、\\(\lambda^+=\max(0,\lambda-\rho g)\\) 插值。PHR 内层目标为
 
-\[
+<div class="math">
+$$
 \Phi(x)=f(x)+\sum_i\frac{1}{2\rho}\Bigl[\max(0,\mu_i-\rho h_i)^2-\mu_i^2\Bigr]
 +\sum_j\frac{1}{2\rho}\Bigl[\max(0,\lambda_j-\rho g_j)^2-\lambda_j^2\Bigr],
-\]
+$$
+</div>
 
-罚参数在连续外层迭代 \(k\ge2\) 且违度量超过上一轮 0.8 倍时加倍。
+罚参数在连续外层迭代 \\(k\ge2\\) 且违度量超过上一轮 0.8 倍时加倍。
 
 ## 19.4 带恢复的 SQP
 
@@ -106,7 +112,7 @@ pub fn sqp_with_restoration<P: ConstrainedProblem + ?Sized>(
 
 线性化 QP 不可行时进入仅约束的恢复阶段：
 
-- 恢复目标 \(\theta(x)=\tfrac12(\lVert h\rVert^2+\lVert\min(g,0)\rVert^2)\)；
+- 恢复目标 \\(\theta(x)=\tfrac12(\lVert h\rVert^2+\lVert\min(g,0)\rVert^2)\\)；
 - 恢复方向来自阻尼最小二乘 QR；
 - 接受条件：违度量至少下降 `restoration_reduction` 比例；
 - 每次尝试记录一个 `RestorationEvent`。
@@ -148,25 +154,27 @@ pub struct SqpSolution {
 | 字段 | 含义 |
 | --- | --- |
 | `solution` | 目标、拉格朗日驻点范数、迭代与状态 |
-| `equality_multipliers` | \(\mu\) |
-| `inequality_multipliers` | \(\lambda\ge0\)，非活动约束取零 |
+| `equality_multipliers` | \\(\mu\\) |
+| `inequality_multipliers` | \\(\lambda\ge0\\)，非活动约束取零 |
 | `constraint_violation` | 等式残差与不等式负部残差的最大值 |
-| `complementarity` | \(\lVert\min(g,\lambda)\rVert\)（逐分量） |
+| `complementarity` | \\(\lVert\min(g,\lambda)\rVert\\)（逐分量） |
 | `inner_iterations` | PHR 内层总迭代，其他入口为零 |
 
 收敛条件同时满足：
 
-\[
+<div class="math">
+$$
 \lVert\nabla_xL\rVert\le\tau,\qquad
 \texttt{constraint\_violation}\le\min(\tau,\ \texttt{feasibility\_tolerance}),\qquad
 \texttt{complementarity}\le\min(\tau,\ \texttt{feasibility\_tolerance}),
-\]
+$$
+</div>
 
-其中 \(\tau\) 为 `solver.stopping.gradient_tolerance`。
+其中 \\(\tau\\) 为 `solver.stopping.gradient_tolerance`。
 
 ## 19.6 示例
 
-等式约束二次目标，解析解 \((0,1)\)：
+等式约束二次目标，解析解 \\((0,1)\\)：
 
 ```rust
 use nlopt4r::{Matrix, Objective, Vector};
@@ -199,7 +207,7 @@ assert!(result.constrained.constraint_violation < 1e-6);
 Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-不等式问题：把约束写成 \(g(x)\ge0\)，或使用 `Constraints::from_nonpositive` 翻译 \(c(x)\le0\)。
+不等式问题：把约束写成 \\(g(x)\ge0\\)，或使用 `Constraints::from_nonpositive` 翻译 \\(c(x)\le0\\)。
 
 ## 19.7 计数与预算
 

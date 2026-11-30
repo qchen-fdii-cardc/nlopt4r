@@ -92,7 +92,7 @@ cargo run --release --locked -p nlopt4r-bench -- --summarize target/noisy.jsonl
 
 Metric definitions:
 
-- target value \(= f_{\text{ref}}+10^{-6}(1+|f_{\text{ref}}|)\);
+- target value \\(= f_{\text{ref}}+10^{-6}(1+|f_{\text{ref}}|)\\);
 - ERT = sum of first-hit evaluations over successful runs and consumed evaluations over failed runs ÷ success count;
 - zero successes correspond to an infinite ERT;
 - noise experiments separate “visit hits” from “returned recommendation hits”.

@@ -2,75 +2,91 @@
 
 最小二乘问题最小化残差平方和的一半：
 
-\[
+<div class="math">
+$$
 f(x)=\tfrac12\|r(x)\|_2^2,\qquad r:\mathbb R^n\to\mathbb R^m.
-\]
+$$
+</div>
 
-Jacobian \(J(x)\in\mathbb R^{m\times n}\) 的每一行对应一个残差。nlopt4r 提供两种 Levenberg–Marquardt 实现：旧版正规方程方法（`levenberg_marquardt`）与自适应 QR 方法（`levenberg_marquardt_with_options`）。
+Jacobian \\(J(x)\in\mathbb R^{m\times n}\\) 的每一行对应一个残差。nlopt4r 提供两种 Levenberg–Marquardt 实现：旧版正规方程方法（`levenberg_marquardt`）与自适应 QR 方法（`levenberg_marquardt_with_options`）。
 
 ## 7.1 Gauss–Newton 与 LM 阻尼
 
 Gauss–Newton 步解正规方程
 
-\[
+<div class="math">
+$$
 J^\top J\,d=-J^\top r.
-\]
+$$
+</div>
 
 Levenberg–Marquardt 加入阻尼项：
 
-\[
+<div class="math">
+$$
 \bigl(J^\top J+\mu I\bigr)d=-J^\top r.
-\]
+$$
+</div>
 
 旧版实现取
 
-\[
+<div class="math">
+$$
 \mu=\max(\|r\|_2,10^{-12}),
-\]
+$$
+</div>
 
 用稠密分解求解线性系统，随后执行 Armijo 回溯。该方法用于中等规模、条件数适中的残差系统。
 
 ## 7.2 自适应列缩放 QR 方法
 
-自适应方法在缩放坐标下求解增广矩形系统。记 \(D\) 为 Jacobian 各列范数构成的对角阵（范数为零的列取 1），\(z=Dd\)，则每步解
+自适应方法在缩放坐标下求解增广矩形系统。记 \\(D\\) 为 Jacobian 各列范数构成的对角阵（范数为零的列取 1），\\(z=Dd\\)，则每步解
 
-\[
+<div class="math">
+$$
 \min_z\left\|
 \begin{bmatrix}JD^{-1}\\ \sqrt{\mu}\,I\end{bmatrix}z-
 \begin{bmatrix}-r\\ 0\end{bmatrix}
 \right\|_2,
 \qquad d=D^{-1}z.
-\]
+$$
+</div>
 
 性质：
 
-- Householder QR 与三角回代直接求解增广矩阵（\((m+n)\times n\)）；
+- Householder QR 与三角回代直接求解增广矩阵（\\((m+n)\times n\\)）；
 - 正阻尼使增广系统列满秩，欠定与秩亏的残差系统同样得到步长；
-- 每步计算 \(D\) 使用全部非零列范数，零列以 1 代替。
+- 每步计算 \\(D\\) 使用全部非零列范数，零列以 1 代替。
 
-阻尼更新采用 Nielsen 三次规则。记实际下降与预测下降之比为 \(\rho\)，接受步时
+阻尼更新采用 Nielsen 三次规则。记实际下降与预测下降之比为 \\(\rho\\)，接受步时
 
-\[
+<div class="math">
+$$
 \mu\leftarrow \mu\cdot\max\!\left(\tfrac13,\ 1-(2\rho-1)^3\right),
-\]
+$$
+</div>
 
-并以 `minimum_damping` 为下界。拒绝步时阻尼按 \(2,4,8,\dots\) 增长，每个接受点最多尝试 `max_damping_trials` 次（默认 40）。接受条件为 \(\rho>\tau_a\) 且试探目标值低于当前值，默认 \(\tau_a=10^{-4}\)。
+并以 `minimum_damping` 为下界。拒绝步时阻尼按 \\(2,4,8,\dots\\) 增长，每个接受点最多尝试 `max_damping_trials` 次（默认 40）。接受条件为 \\(\rho>\tau_a\\) 且试探目标值低于当前值，默认 \\(\tau_a=10^{-4}\\)。
 
 ## 7.3 收敛判据
 
 自适应方法的驻点量为列缩放形式
 
-\[
+<div class="math">
+$$
 \|D^{-1}J^\top r\|_2,
-\]
+$$
+</div>
 
 存入 `Solution::gradient_norm`；判据为
 
-\[
+<div class="math">
+$$
 \|D^{-1}J^\top r\|_2\le\tau_g.
-\]
+$$
+</div>
 
-该量对变量单位的独立缩放保持不变。残差系统的收敛点满足 \(J^\top r=0\)，残差范数取正值时目标值为对应常数，拟合停留在最小残差水平。
+该量对变量单位的独立缩放保持不变。残差系统的收敛点满足 \\(J^\top r=0\\)，残差范数取正值时目标值为对应常数，拟合停留在最小残差水平。
 
 ## 7.4 计数与恢复
 
@@ -83,11 +99,13 @@ Levenberg–Marquardt 加入阻尼项：
 
 `tests/nist.rs` 使用 NIST StRD Misra1a 的 14 个观测值，模型为
 
-\[
+<div class="math">
+$$
 y=b_1\bigl(1-e^{-b_2 x}\bigr).
-\]
+$$
+</div>
 
-公开参考参数 \(b_1=238.94212918\)，\(b_2=0.00055015643181\)，认证残差平方和 \(0.12455138894\)。求解器目标为残差平方和的一半。测试使用两个公开起点 \((500,0.0001)\) 与 \((250,0.0005)\)，全部数据随仓库提供。
+公开参考参数 \\(b_1=238.94212918\\)，\\(b_2=0.00055015643181\\)，认证残差平方和 \\(0.12455138894\\)。求解器目标为残差平方和的一半。测试使用两个公开起点 \\((500,0.0001)\\) 与 \\((250,0.0005)\\)，全部数据随仓库提供。
 
 ## 软件接口
 

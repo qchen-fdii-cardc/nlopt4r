@@ -6,11 +6,13 @@ The two solvers in this chapter take model data directly: a residual vector and 
 
 Least squares solves
 
-\[
+<div class="math">
+$$
 \min_x f(x)=\tfrac12\lVert r(x)\rVert^2,\qquad r:\mathbb{R}^n\to\mathbb{R}^m,
-\]
+$$
+</div>
 
-with Jacobian \(J(x)=\partial r/\partial x\) of size \(m\times n\).
+with Jacobian \\(J(x)=\partial r/\partial x\\) of size \\(m\times n\\).
 
 Interface:
 
@@ -23,14 +25,14 @@ pub trait LeastSquares {
 }
 ```
 
-A `(residuals, jacobian)` closure tuple implements the trait automatically. The residual count \(m\) stays fixed and positive during a solve, and all outputs are finite.
+A `(residuals, jacobian)` closure tuple implements the trait automatically. The residual count \\(m\\) stays fixed and positive during a solve, and all outputs are finite.
 
 ## 18.2 The two LM entries
 
 | Entry | Step computation | Damping | Use |
 | --- | --- | --- | --- |
-| `levenberg_marquardt` | Normal equations \((J^\top J+\mu I)d=-J^\top r\), \(\mu=\max(\lVert r\rVert,10^{-12})\), Armijo backtracking | Fixed rule | Well-conditioned problems with small residuals |
-| `levenberg_marquardt_with_options` | Column-scaled augmented QR, adaptive \(\mu\) | Nielsen update | Ill-conditioned, rank-deficient and rectangular problems |
+| `levenberg_marquardt` | Normal equations \\((J^\top J+\mu I)d=-J^\top r\\), \\(\mu=\max(\lVert r\rVert,10^{-12})\\), Armijo backtracking | Fixed rule | Well-conditioned problems with small residuals |
+| `levenberg_marquardt_with_options` | Column-scaled augmented QR, adaptive \\(\mu\\) | Nielsen update | Ill-conditioned, rank-deficient and rectangular problems |
 
 Signatures:
 
@@ -51,18 +53,20 @@ pub fn levenberg_marquardt_with_options<P: LeastSquares + ?Sized>(
 | `stopping` | `StopOptions::default()` | Gradient tolerance applies to the column-scaled stationarity quantity |
 | `initial_damping` | 1e-3 | At or above the damping lower bound |
 | `minimum_damping` | 1e-15 | Damping lower bound |
-| `acceptance_ratio` | 1e-4 | Actual/predicted decrease ratio threshold, in \([0,1)\) |
+| `acceptance_ratio` | 1e-4 | Actual/predicted decrease ratio threshold, in \\([0,1)\\) |
 | `max_damping_trials` | 40 | Damping trials per accepted iterate |
 
 Convergence quantity of the adaptive variant:
 
-\[
+<div class="math">
+$$
 \lVert D^{-1}J^\top r\rVert,\qquad D=\operatorname{diag}(\lVert J_{:,j}\rVert),
-\]
+$$
+</div>
 
 with a unit value for zero column norms. This quantity fills `Solution::gradient_norm`.
 
-Example (linear residuals with exact solution \(x=1\)):
+Example (linear residuals with exact solution \\(x=1\\)):
 
 ```rust
 use nlopt4r::{Matrix, Vector, least_squares::{LmOptions, levenberg_marquardt_with_options}};
@@ -96,14 +100,16 @@ pub struct QuadraticProgram {
 
 Objective and constraints:
 
-\[
+<div class="math">
+$$
 \min_x \tfrac12 x^\top H x + c^\top x
 \quad\text{s.t.}\quad A_e x=b_e,\quad A_i x\ge b_i.
-\]
+$$
+</div>
 
-- the inequality direction is \(A_i x\ge b_i\);
-- with zero constraint rows the matrices have shape \(0\times n\); `QuadraticProgram::unconstrained` builds empty constraints from `linear.len()`;
-- convexity check threshold: \(\lambda_{\min}(H)\ge-10^{-10}(1+\lVert H\rVert)\).
+- the inequality direction is \\(A_i x\ge b_i\\);
+- with zero constraint rows the matrices have shape \\(0\times n\\); `QuadraticProgram::unconstrained` builds empty constraints from `linear.len()`;
+- convexity check threshold: \\(\lambda_{\min}(H)\ge-10^{-10}(1+\lVert H\rVert)\\).
 
 Solve entries:
 
@@ -118,10 +124,12 @@ pub fn equality_constrained(
 ```
 
 - `minimize`: active-set iteration; a feasible initial point enters the main loop directly, and an infeasible one first runs phase I,
-  \[
+<div class="math">
+$$
   \min t\quad\text{s.t.}\quad A_e x=b_e,\ A_i x+t\mathbf 1\ge b_i,\ t\ge0,
-  \]
-  from \(t=\text{violation}(x_0)+1\);
+$$
+</div>
+  from \\(t=\text{violation}(x_0)+1\\);
 - each phase receives the `max_iterations` allowance and both share the strict `max_evaluations`;
 - `equality_constrained` solves the KKT system directly, including consistent rank-deficient cases; an LU failure switches to the SVD minimum-norm solution.
 
@@ -130,7 +138,7 @@ pub fn equality_constrained(
 | Field | Meaning |
 | --- | --- |
 | `solution` | Iteration/objective/stationarity report; check `solution.converged()` first |
-| `equality_multipliers` | Equality multipliers \(\mu\) satisfying \(Hx+c-A_e^\top\mu-A_i^\top\lambda=0\) |
+| `equality_multipliers` | Equality multipliers \\(\mu\\) satisfying \\(Hx+c-A_e^\top\mu-A_i^\top\lambda=0\\) |
 | `inequality_multipliers` | Active inequality multipliers, nonnegative; zero outside the active set |
 | `constraint_violation` | Maximum of equality residuals and the negative part of inequality residuals |
 
@@ -155,7 +163,7 @@ Ok::<(), nlopt4r::Error>(())
 
 The gradient tolerance of `StopOptions` serves both the stationarity norm and the constraint violation:
 
-- an initial point already meeting \(\lVert\nabla f\rVert\le\tau\) and `constraint_violation` \(\le\tau\) converges with `KktTolerance`;
+- an initial point already meeting \\(\lVert\nabla f\rVert\le\tau\\) and `constraint_violation` \\(\le\tau\\) converges with `KktTolerance`;
 - each main-loop step solves the active-set equality subproblem, checks multiplier signs and releases the constraint of the most negative multiplier;
 - budget exhaustion returns a non-converged checkpoint of the same dimension as the original problem;
 - an unsolvable phase I or KKT subproblem returns an explicit error (`Infeasible`, `SingularSystem` and related variants).

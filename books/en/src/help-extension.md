@@ -105,7 +105,7 @@ impl Bounds {
 
 Conventions:
 
-- construction requires finite lower and upper bounds, \(l_i\le u_i\) per coordinate and a positive dimension;
+- construction requires finite lower and upper bounds, \\(l_i\le u_i\\) per coordinate and a positive dimension;
 - `width(i) = u_i - l_i`, with zero-width coordinates treated as fixed variables;
 - `from_unit`/`to_unit` map between the unit box and the physical box, sending zero-width coordinates to the fixed value;
 - `project` clips out-of-range coordinates to the interval endpoints.
@@ -116,7 +116,7 @@ Conventions:
 | --- | --- |
 | `validate_slice(x, n, context)` | Checks slice length and finiteness |
 | `solve_dense(a, b)` | Validates and solves a square linear system |
-| `directional_difference(context, x, direction, step)` | Central difference \((f(x+sd)-f(x-sd))/(2s)\), with both calls counted in the context budget |
+| `directional_difference(context, x, direction, step)` | Central difference \\((f(x+sd)-f(x-sd))/(2s)\\), with both calls counted in the context budget |
 
 RNG re-exports: `utils::ChaCha8Rng`, `utils::Rng`, `utils::SeedableRng`. The global algorithms create reproducible streams with `ChaCha8Rng::seed_from_u64(seed)`.
 

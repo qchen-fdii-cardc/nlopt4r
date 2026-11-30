@@ -6,25 +6,30 @@ Quadratic programming solves a convex quadratic objective under linear constrain
 
 The model form is
 
-\[
+<div class="math">
+$$
 \min_x\ \tfrac12 x^\top Hx+c^\top x
 \quad\text{s.t.}\quad
 A_e x=b_e,\quad A_i x\ge b_i,
-\]
+$$
+</div>
 
-with \(H\) symmetric positive semidefinite, checked against the threshold
+with \\(H\\) symmetric positive semidefinite, checked against the threshold
 
-\[
+<div class="math">
+$$
 \lambda_{\min}(H)\ge-10^{-10}\,(1+\|H\|).
-\]
+$$
+</div>
 
-The solve entry validates finiteness and shapes of all arrays; an absent constraint matrix has shape \(0\times n\).
+The solve entry validates finiteness and shapes of all arrays; an absent constraint matrix has shape \\(0\times n\\).
 
 ## 10.2 KKT system and active set
 
-Given the active set \(\mathcal A\) (equality rows and active inequality rows), the KKT system is
+Given the active set \\(\mathcal A\\) (equality rows and active inequality rows), the KKT system is
 
-\[
+<div class="math">
+$$
 \begin{bmatrix}
 H & -A_{\mathcal A}^\top\\
 A_{\mathcal A} & 0
@@ -36,28 +41,31 @@ d\\ \nu
 \begin{bmatrix}
 -c-Hx\\ b_{\mathcal A}-A_{\mathcal A}x
 \end{bmatrix}.
-\]
+$$
+</div>
 
 The active-set iteration:
 
-1. solve the KKT system for the step \(d\) and multipliers \(\nu\);
-2. check inequality rows along \(d\): a blocking row (\(A_i(x+\alpha d)=b_i\) reached first) joins the active set;
-3. with no blocking row, update \(x\); check inequality multiplier signs and drop rows with negative multipliers;
+1. solve the KKT system for the step \\(d\\) and multipliers \\(\nu\\);
+2. check inequality rows along \\(d\\): a blocking row (\\(A_i(x+\alpha d)=b_i\\) reached first) joins the active set;
+3. with no blocking row, update \\(x\\); check inequality multiplier signs and drop rows with negative multipliers;
 4. terminate when the working set is stable and all conditions hold, judged by the KKT tolerance.
 
 Equality multipliers and inequality multipliers are reported separately; inequality rows outside the active set carry zero multiplier.
 
 ## 10.3 Phase I
 
-When the initial point is infeasible, phase I solves the auxiliary problem with a scalar \(t\):
+When the initial point is infeasible, phase I solves the auxiliary problem with a scalar \\(t\\):
 
-\[
+<div class="math">
+$$
 \min\ t
 \quad\text{s.t.}\quad
 A_e x=b_e,\quad A_i x+t\ge b_i,\quad t\ge0,
-\]
+$$
+</div>
 
-starting from \(t=\text{violation}(x_0)+1\). After the auxiliary problem converges, \(t\le\tau_g\) marks the original problem as feasible, and the first \(n\) components of the phase-I solution start the main solve. Exhausted auxiliary iterations or \(t\) above tolerance return `Infeasible` or the corresponding error.
+starting from \\(t=\text{violation}(x_0)+1\\). After the auxiliary problem converges, \\(t\le\tau_g\\) marks the original problem as feasible, and the first \\(n\\) components of the phase-I solution start the main solve. Exhausted auxiliary iterations or \\(t\\) above tolerance return `Infeasible` or the corresponding error.
 
 Each phase uses `StopOptions::max_iterations` and the phases share the strict objective budget `max_evaluations`. Reported iteration counts cover the main solve.
 
@@ -65,9 +73,9 @@ Each phase uses `StopOptions::max_iterations` and the phases share the strict ob
 
 Linear systems are solved in this order:
 
-1. square systems try full-pivot LU; a residual within \(10^{-10}(1+\|b\|)\) accepts that solution;
-2. remaining cases use the SVD minimum-norm solution with truncation threshold \(10^{-12}\max(\|A\|,1)\);
-3. a solution residual above \(10^{-7}(1+\|b\|)\) returns `SingularSystem`.
+1. square systems try full-pivot LU; a residual within \\(10^{-10}(1+\|b\|)\\) accepts that solution;
+2. remaining cases use the SVD minimum-norm solution with truncation threshold \\(10^{-12}\max(\|A\|,1)\\);
+3. a solution residual above \\(10^{-7}(1+\|b\|)\\) returns `SingularSystem`.
 
 This order covers redundant consistent constraints, rank-deficient KKT matrices and inconsistent systems; unbounded flat directions and general linear programs surface explicitly as `SingularSystem` or `Infeasible`.
 
@@ -76,7 +84,7 @@ This order covers redundant consistent constraints, rank-deficient KKT matrices 
 `quadratic::equality_constrained(h, c, a, b)` assembles one KKT system for an equality-constrained model and solves it:
 
 - returns `QuadraticSolution` with an iteration count of 1;
-- reported multipliers satisfy \(Hx+c-A^\top\mu=0\);
+- reported multipliers satisfy \\(Hx+c-A^\top\mu=0\\);
 - inconsistent constraints or a numerically unsolvable system return an error.
 
 This entry performs a single KKT solve and records 1 objective evaluation.

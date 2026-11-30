@@ -40,8 +40,8 @@ pub fn differential_evolution<P: Evaluator + ?Sized>(
 
 算法状态：
 
-- 种群 \(N\) 个候选，同步更新：全部捐赠向量取上一代个体；
-- 变异 \(v_i=x_{r_0}+F(x_{r_1}-x_{r_2})\)，三个捐赠索引互异且排除目标索引；
+- 种群 \\(N\\) 个候选，同步更新：全部捐赠向量取上一代个体；
+- 变异 \\(v_i=x_{r_0}+F(x_{r_1}-x_{r_2})\\)，三个捐赠索引互异且排除目标索引；
 - 二项交叉至少保留一个捐赠坐标；
 - 选择规则为“不劣即接受”（平局接受候选）；
 - 越界坐标按中点修复：向目标点与该坐标边界的中点回拉。
@@ -54,8 +54,8 @@ pub fn differential_evolution<P: Evaluator + ?Sized>(
 | `seed` | 0 | ChaCha8 种子 |
 | `population_size` | 40 | 至少 4 |
 | `max_generations` | 1000 | 零代仍执行初始化 |
-| `weight` | 0.8 | \(F\in(0,2]\) |
-| `crossover` | 0.9 | \(CR\in[0,1]\) |
+| `weight` | 0.8 | \\(F\in(0,2]\\) |
+| `crossover` | 0.9 | \\(CR\in[0,1]\\) |
 | `initial_population` | `None` | 可给出精确规模、有限且可行的初始种群 |
 
 ```rust
@@ -84,14 +84,16 @@ pub fn particle_swarm<P: Evaluator + ?Sized>(
 
 更新规则：
 
-\[
+<div class="math">
+$$
 v_i \leftarrow \omega v_i + c_1 r_1 \odot (p_i-x_i) + c_2 r_2 \odot (g-x_i),
 \qquad x_i \leftarrow P(x_i+v_i),
-\]
+$$
+</div>
 
-其中 \(p_i\) 为个体最优，\(g\) 为上一代群体最优快照，\(r_1,r_2\) 为逐坐标独立均匀抽样。
+其中 \\(p_i\\) 为个体最优，\\(g\\) 为上一代群体最优快照，\\(r_1,r_2\\) 为逐坐标独立均匀抽样。
 
-- 速度逐坐标截断到 \(\pm c_v\,(u_j-l_j)\)；
+- 速度逐坐标截断到 \\(\pm c_v\,(u_j-l_j)\\)；
 - 位置投影到箱体；发生投影的坐标速度置零；
 - 个体最优仅在严格改进时更新；
 - 初速度为零。
@@ -104,10 +106,10 @@ v_i \leftarrow \omega v_i + c_1 r_1 \odot (p_i-x_i) + c_2 r_2 \odot (g-x_i),
 | `seed` | 0 | ChaCha8 种子 |
 | `population_size` | 40 | 至少 2 |
 | `max_generations` | 1000 | 初始化另计 |
-| `inertia` | 0.7 | \(\omega\in[0,1)\) |
-| `cognitive` | 1.5 | \(c_1\ge0\) |
-| `social` | 1.5 | \(c_2\ge0\) |
-| `velocity_limit` | 0.2 | \(c_v\in(0,1]\) |
+| `inertia` | 0.7 | \\(\omega\in[0,1)\\) |
+| `cognitive` | 1.5 | \\(c_1\ge0\\) |
+| `social` | 1.5 | \\(c_2\ge0\\) |
+| `velocity_limit` | 0.2 | \\(c_v\in(0,1]\\) |
 | `initial_population` | `None` | 精确规模的可行初始位置 |
 
 ## 17.4 观察者与取消
@@ -178,7 +180,7 @@ pub fn nelder_mead<P: Evaluator + ?Sized>(
 | --- | --- |
 | `budget` | 10000 次目标调用 |
 | `max_iterations` | 2000 |
-| `initial_step` | 0.1（坐标宽度的比例，取值 \((0,1]\)） |
+| `initial_step` | 0.1（坐标宽度的比例，取值 \\((0,1]\\)） |
 | `step_tolerance` | 1e-8（归一化步长/单纯形直径） |
 
 ```rust
@@ -197,7 +199,7 @@ Ok::<(), nlopt4r::Error>(())
 ## 17.7 预算与停止语义
 
 - `BudgetOptions.max_evaluations` 为严格上限，计数包含初始化与失败回调；
-- `target_value` 出现时，任意有效点达到 \(f(x)\le\) 目标即停；
+- `target_value` 出现时，任意有效点达到 \\(f(x)\le\\) 目标即停；
 - `max_generations = 0` 仍执行初始种群评估；
 - 观察者取消发生在下一次目标调用之前；
 - 全部停止都以 `SearchTermination` 报告；梯度收敛状态保留给梯度判据。

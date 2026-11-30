@@ -61,18 +61,18 @@
 
 | 量 | 允许范围 |
 | --- | --- |
-| `StrongWolfeOptions` | \(0<c_1<c_2<1\)，`initial_step ≤ maximum_step` |
-| `NewtonCgOptions::cg_tolerance` | \((0,1)\) |
-| `SteihaugOptions::relative_tolerance` | \((0,1)\) |
-| `TrustRegionOptions::acceptance_threshold` | \([0,0.75)\) |
-| `TrustRegionCgOptions::acceptance_threshold` | \([0,0.25)\) |
-| `LmOptions::acceptance_ratio` | \([0,1)\) |
-| `DeOptions::weight` | \((0,2]\) |
-| `DeOptions::crossover` | \([0,1]\) |
-| `PsoOptions::inertia` | \([0,1)\) |
-| `PsoOptions::velocity_limit` | \((0,1]\) |
-| `derivative_free::Options::initial_step` | \((0,1]\) |
-| `Broyden { phi }` | \([0,1]\) |
+| `StrongWolfeOptions` | \\(0<c_1<c_2<1\\)，`initial_step ≤ maximum_step` |
+| `NewtonCgOptions::cg_tolerance` | \\((0,1)\\) |
+| `SteihaugOptions::relative_tolerance` | \\((0,1)\\) |
+| `TrustRegionOptions::acceptance_threshold` | \\([0,0.75)\\) |
+| `TrustRegionCgOptions::acceptance_threshold` | \\([0,0.25)\\) |
+| `LmOptions::acceptance_ratio` | \\([0,1)\\) |
+| `DeOptions::weight` | \\((0,2]\\) |
+| `DeOptions::crossover` | \\([0,1]\\) |
+| `PsoOptions::inertia` | \\([0,1)\\) |
+| `PsoOptions::velocity_limit` | \\((0,1]\\) |
+| `derivative_free::Options::initial_step` | \\((0,1]\\) |
+| `Broyden { phi }` | \\([0,1]\\) |
 
 ## 20.4 报告类型
 
@@ -90,10 +90,10 @@
 
 | 求解器族 | `gradient_norm` |
 | --- | --- |
-| 无约束与信赖域 | \(\lVert\nabla f\rVert\) |
-| 有界投影梯度 | 梯度映射 \(\lVert x-P(x-g)\rVert\) |
-| 自适应 QR LM | \(\lVert D^{-1}J^\top r\rVert\) |
-| 约束方法 | 拉格朗日驻点范数 \(\lVert\nabla_xL\rVert\) |
+| 无约束与信赖域 | \\(\lVert\nabla f\rVert\\) |
+| 有界投影梯度 | 梯度映射 \\(\lVert x-P(x-g)\rVert\\) |
+| 自适应 QR LM | \\(\lVert D^{-1}J^\top r\rVert\\) |
+| 约束方法 | 拉格朗日驻点范数 \\(\lVert\nabla_xL\rVert\\) |
 | QP | KKT 驻点范数 |
 | 标量搜索 | 不评估梯度，错误检查点中为 NaN |
 

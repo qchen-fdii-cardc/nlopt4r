@@ -40,8 +40,8 @@ pub fn differential_evolution<P: Evaluator + ?Sized>(
 
 Algorithm state:
 
-- a population of \(N\) candidates updates synchronously: every donor vector reads the preceding generation;
-- mutation \(v_i=x_{r_0}+F(x_{r_1}-x_{r_2})\), with three distinct donor indices excluding the target index;
+- a population of \\(N\\) candidates updates synchronously: every donor vector reads the preceding generation;
+- mutation \\(v_i=x_{r_0}+F(x_{r_1}-x_{r_2})\\), with three distinct donor indices excluding the target index;
 - binomial crossover keeps at least one donor coordinate;
 - selection accepts candidates that are at least as good (ties accept the trial);
 - out-of-bound coordinates repair toward the midpoint between the target point and the coordinate boundary.
@@ -54,8 +54,8 @@ Algorithm state:
 | `seed` | 0 | ChaCha8 seed |
 | `population_size` | 40 | At least 4 |
 | `max_generations` | 1000 | Generation zero still runs initialization |
-| `weight` | 0.8 | \(F\in(0,2]\) |
-| `crossover` | 0.9 | \(CR\in[0,1]\) |
+| `weight` | 0.8 | \\(F\in(0,2]\\) |
+| `crossover` | 0.9 | \\(CR\in[0,1]\\) |
 | `initial_population` | `None` | Optional initial population of exact size, finite and feasible |
 
 ```rust
@@ -84,14 +84,16 @@ pub fn particle_swarm<P: Evaluator + ?Sized>(
 
 Update rules:
 
-\[
+<div class="math">
+$$
 v_i \leftarrow \omega v_i + c_1 r_1 \odot (p_i-x_i) + c_2 r_2 \odot (g-x_i),
 \qquad x_i \leftarrow P(x_i+v_i),
-\]
+$$
+</div>
 
-where \(p_i\) is the personal best, \(g\) the previous generation's global-best snapshot, and \(r_1,r_2\) independent uniform draws per coordinate.
+where \\(p_i\\) is the personal best, \\(g\\) the previous generation's global-best snapshot, and \\(r_1,r_2\\) independent uniform draws per coordinate.
 
-- velocity components clip to \(\pm c_v\,(u_j-l_j)\);
+- velocity components clip to \\(\pm c_v\,(u_j-l_j)\\);
 - positions project into the box; a projected coordinate resets its velocity to zero;
 - personal bests update on strict improvement;
 - initial velocities are zero.
@@ -104,10 +106,10 @@ where \(p_i\) is the personal best, \(g\) the previous generation's global-best 
 | `seed` | 0 | ChaCha8 seed |
 | `population_size` | 40 | At least 2 |
 | `max_generations` | 1000 | Initialization counted separately |
-| `inertia` | 0.7 | \(\omega\in[0,1)\) |
-| `cognitive` | 1.5 | \(c_1\ge0\) |
-| `social` | 1.5 | \(c_2\ge0\) |
-| `velocity_limit` | 0.2 | \(c_v\in(0,1]\) |
+| `inertia` | 0.7 | \\(\omega\in[0,1)\\) |
+| `cognitive` | 1.5 | \\(c_1\ge0\\) |
+| `social` | 1.5 | \\(c_2\ge0\\) |
+| `velocity_limit` | 0.2 | \\(c_v\in(0,1]\\) |
 | `initial_population` | `None` | Feasible initial positions of exact size |
 
 ## 17.4 Observers and cancellation
@@ -178,7 +180,7 @@ pub fn nelder_mead<P: Evaluator + ?Sized>(
 | --- | --- |
 | `budget` | 10000 objective calls |
 | `max_iterations` | 2000 |
-| `initial_step` | 0.1 (fraction of the coordinate width, in \((0,1]\)) |
+| `initial_step` | 0.1 (fraction of the coordinate width, in \\((0,1]\\)) |
 | `step_tolerance` | 1e-8 (normalized step/simplex diameter) |
 
 ```rust
@@ -197,7 +199,7 @@ Ok::<(), nlopt4r::Error>(())
 ## 17.7 Budget and stopping semantics
 
 - `BudgetOptions.max_evaluations` is a strict cap, and the count includes initialization and failed callbacks;
-- with `target_value` present, any valid point reaching \(f(x)\le\) target stops the search;
+- with `target_value` present, any valid point reaching \\(f(x)\le\\) target stops the search;
 - `max_generations = 0` still runs the initial population evaluation;
 - observer cancellation takes effect before the next objective call;
 - every stop reports as a `SearchTermination`; gradient convergence status stays with gradient criteria.

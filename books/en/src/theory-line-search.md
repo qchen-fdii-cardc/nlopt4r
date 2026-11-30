@@ -4,23 +4,27 @@ Line search chooses a step length for a one-dimensional subproblem. nlopt4r prov
 
 ## 2.1 Descent directions and the Armijo condition
 
-For a smooth objective \(f\), a direction \(d\) is a descent direction when
+For a smooth objective \\(f\\), a direction \\(d\\) is a descent direction when
 
-\[
-g^\top d<0.
-\]
+<div class="math">
+$$
+g^\top d\lt 0.
+$$
+</div>
 
-Armijo backtracking starts at \(\alpha_0=1\) and tries \(\alpha_k=\alpha_0\kappa^k\), accepting a step that satisfies
+Armijo backtracking starts at \\(\alpha_0=1\\) and tries \\(\alpha_k=\alpha_0\kappa^k\\), accepting a step that satisfies
 
-\[
+<div class="math">
+$$
 \phi(\alpha)\le \phi(0)+c_1\,\alpha\,\phi'(0),\qquad \phi(\alpha)=f(x+\alpha d).
-\]
+$$
+</div>
 
-The defaults are \(c_1=0.2\), contraction \(\kappa=0.5\) and 60 trials.
+The defaults are \\(c_1=0.2\\), contraction \\(\kappa=0.5\\) and 60 trials.
 
 Backtracking returns explicit errors in these cases:
 
-- the direction satisfies \(g^\top d\ge 0\): `Error::InvalidInput`;
+- the direction satisfies \\(g^\top d\ge 0\\): `Error::InvalidInput`;
 - the trial allowance runs out: `Error::LineSearchFailed { evaluations, last_step }`, with `evaluations` the number of trials and `last_step` the final step length;
 - a trial produces a non-finite value or the callback returns an error: that error propagates unchanged.
 
@@ -30,11 +34,13 @@ An accepted step returns `Step { alpha, value, evaluations }`, where `value` is 
 
 The strong-Wolfe search requires sufficient decrease and a curvature condition:
 
-\[
+<div class="math">
+$$
 \phi(\alpha)\le \phi(0)+c_1\alpha\phi'(0),\qquad |\phi'(\alpha)|\le c_2\,|\phi'(0)|,
-\]
+$$
+</div>
 
-with \(0<c_1<c_2<1\); the defaults are \(c_1=10^{-4}\) and \(c_2=0.9\).
+with \\(0<c_1<c_2<1\\); the defaults are \\(c_1=10^{-4}\\) and \\(c_2=0.9\\).
 
 The implementation has two stages:
 
@@ -47,18 +53,20 @@ The strong-Wolfe search supplies the outer step for L-BFGS and Newton-CG; the cu
 
 ## 2.3 Scalar search
 
-Scalar search minimizes a continuous unimodal function on a finite closed interval \([a,b]\) with two methods:
+Scalar search minimizes a continuous unimodal function on a finite closed interval \\([a,b]\\) with two methods:
 
-- golden section (`ScalarMethod::GoldenSection`), contracting the interval by \(\rho=(3-\sqrt5)/2\approx0.382\);
+- golden section (`ScalarMethod::GoldenSection`), contracting the interval by \\(\rho=(3-\sqrt5)/2\approx0.382\\);
 - parabolic/Brent interpolation (`ScalarMethod::Parabolic`), with safeguarded interpolation combined with golden-section protection.
 
 The stopping test uses the mixed interval tolerance
 
-\[
+<div class="math">
+$$
 b-a\le \tau_{\text{abs}}+\tau_{\text{rel}}\max(|x|,1),
-\]
+$$
+</div>
 
-with defaults \(\tau_{\text{abs}}=10^{-8}\) and \(\tau_{\text{rel}}=\sqrt{\varepsilon_{\text{machine}}}\). `ScalarOptions::interval_tolerance` stores both parameters, and `StopOptions` provides iteration and objective-evaluation allowances.
+with defaults \\(\tau_{\text{abs}}=10^{-8}\\) and \\(\tau_{\text{rel}}=\sqrt{\varepsilon_{\text{machine}}}\\). `ScalarOptions::interval_tolerance` stores both parameters, and `StopOptions` provides iteration and objective-evaluation allowances.
 
 `minimize_scalar` is the convenience entry with an absolute tolerance, an iteration cap and a method; `minimize_scalar_with_options` takes full `ScalarOptions` and supports a strict objective budget.
 
@@ -82,14 +90,14 @@ The mathematical assumption is continuity and unimodality on the interval. The i
 | Option type | Field | Default | Valid range |
 | --- | --- | --- | --- |
 | `ArmijoOptions` | `initial_step` | 1 | Positive finite |
-| `ArmijoOptions` | `contraction` | 0.5 | \((0,1)\) |
-| `ArmijoOptions` | `sufficient_decrease` | 0.2 | \((0,1)\) |
+| `ArmijoOptions` | `contraction` | 0.5 | \\((0,1)\\) |
+| `ArmijoOptions` | `sufficient_decrease` | 0.2 | \\((0,1)\\) |
 | `ArmijoOptions` | `max_iterations` | 60 | Positive integer |
-| `StrongWolfeOptions` | `sufficient_decrease` | \(10^{-4}\) | \(0<c_1<c_2\) |
-| `StrongWolfeOptions` | `curvature` | 0.9 | \(c_1<c_2<1\) |
-| `StrongWolfeOptions` | `initial_step` / `maximum_step` | 1 / \(10^{20}\) | Positive finite, initial at most maximum |
+| `StrongWolfeOptions` | `sufficient_decrease` | \\(10^{-4}\\) | \\(0<c_1<c_2\\) |
+| `StrongWolfeOptions` | `curvature` | 0.9 | \\(c_1<c_2<1\\) |
+| `StrongWolfeOptions` | `initial_step` / `maximum_step` | 1 / \\(10^{20}\\) | Positive finite, initial at most maximum |
 | `StrongWolfeOptions` | `max_evaluations` | 80 | Positive integer |
-| `ScalarOptions` | `interval_tolerance` | \(10^{-8}+\sqrt{\varepsilon}\,\vert x\vert\) | Nonnegative, at least one term positive |
+| `ScalarOptions` | `interval_tolerance` | \\(10^{-8}+\sqrt{\varepsilon}\,\vert x\vert\\) | Nonnegative, at least one term positive |
 
 ## Software interface
 

@@ -4,23 +4,27 @@
 
 ## 2.1 下降方向与 Armijo 条件
 
-对光滑目标 \(f\)，方向 \(d\) 为下降方向的条件为
+对光滑目标 \\(f\\)，方向 \\(d\\) 为下降方向的条件为
 
-\[
-g^\top d<0.
-\]
+<div class="math">
+$$
+g^\top d\lt 0.
+$$
+</div>
 
-Armijo 回溯从初值 \(\alpha_0=1\) 开始，依次尝试 \(\alpha_k=\alpha_0\kappa^k\)，接受满足
+Armijo 回溯从初值 \\(\alpha_0=1\\) 开始，依次尝试 \\(\alpha_k=\alpha_0\kappa^k\\)，接受满足
 
-\[
+<div class="math">
+$$
 \phi(\alpha)\le \phi(0)+c_1\,\alpha\,\phi'(0),\qquad \phi(\alpha)=f(x+\alpha d)
-\]
+$$
+</div>
 
-的步长。默认参数为 \(c_1=0.2\)，收缩因子 \(\kappa=0.5\)，试探上限 60 次。
+的步长。默认参数为 \\(c_1=0.2\\)，收缩因子 \\(\kappa=0.5\\)，试探上限 60 次。
 
 回溯在下列情形返回显式错误：
 
-- 方向满足 \(g^\top d\ge 0\)：`Error::InvalidInput`；
+- 方向满足 \\(g^\top d\ge 0\\)：`Error::InvalidInput`；
 - 试探次数用尽：`Error::LineSearchFailed { evaluations, last_step }`，其中 `evaluations` 为实际试探次数，`last_step` 为最后一次步长；
 - 试探点出现非有限值或回调错误：对应错误原样上抛。
 
@@ -30,11 +34,13 @@ Armijo 回溯从初值 \(\alpha_0=1\) 开始，依次尝试 \(\alpha_k=\alpha_0\
 
 强 Wolfe 搜索同时要求充分下降与曲率条件：
 
-\[
+<div class="math">
+$$
 \phi(\alpha)\le \phi(0)+c_1\alpha\phi'(0),\qquad |\phi'(\alpha)|\le c_2\,|\phi'(0)|,
-\]
+$$
+</div>
 
-参数满足 \(0<c_1<c_2<1\)，默认 \(c_1=10^{-4}\)、\(c_2=0.9\)。
+参数满足 \\(0<c_1<c_2<1\\)，默认 \\(c_1=10^{-4}\\)、\\(c_2=0.9\\)。
 
 实现分两段：
 
@@ -47,18 +53,20 @@ Armijo 回溯从初值 \(\alpha_0=1\) 开始，依次尝试 \(\alpha_k=\alpha_0\
 
 ## 2.3 标量搜索
 
-标量搜索在有限闭区间 \([a,b]\) 上最小化连续单峰函数，两种方法：
+标量搜索在有限闭区间 \\([a,b]\\) 上最小化连续单峰函数，两种方法：
 
-- 黄金分割（`ScalarMethod::GoldenSection`）：按比例 \(\rho=(3-\sqrt5)/2\approx0.382\) 收缩区间；
+- 黄金分割（`ScalarMethod::GoldenSection`）：按比例 \\(\rho=(3-\sqrt5)/2\approx0.382\\) 收缩区间；
 - 抛物线/布伦特插值（`ScalarMethod::Parabolic`）：带保护的抛物线插值，区间保护与黄金分割配合。
 
 停止判据为区间宽度满足混合容差
 
-\[
+<div class="math">
+$$
 b-a\le \tau_{\text{abs}}+\tau_{\text{rel}}\max(|x|,1),
-\]
+$$
+</div>
 
-默认 \(\tau_{\text{abs}}=10^{-8}\)，\(\tau_{\text{rel}}=\sqrt{\varepsilon_{\text{machine}}}\)。`ScalarOptions::interval_tolerance` 保存这两个参数，`StopOptions` 提供迭代与目标评估预算。
+默认 \\(\tau_{\text{abs}}=10^{-8}\\)，\\(\tau_{\text{rel}}=\sqrt{\varepsilon_{\text{machine}}}\\)。`ScalarOptions::interval_tolerance` 保存这两个参数，`StopOptions` 提供迭代与目标评估预算。
 
 `minimize_scalar` 为便捷入口，参数为容差（绝对值）、迭代上限与方法；`minimize_scalar_with_options` 接受完整的 `ScalarOptions`，支持严格目标预算。
 
@@ -82,14 +90,14 @@ b-a\le \tau_{\text{abs}}+\tau_{\text{rel}}\max(|x|,1),
 | 参数结构 | 字段 | 默认值 | 有效范围 |
 | --- | --- | --- | --- |
 | `ArmijoOptions` | `initial_step` | 1 | 正有限 |
-| `ArmijoOptions` | `contraction` | 0.5 | \((0,1)\) |
-| `ArmijoOptions` | `sufficient_decrease` | 0.2 | \((0,1)\) |
+| `ArmijoOptions` | `contraction` | 0.5 | \\((0,1)\\) |
+| `ArmijoOptions` | `sufficient_decrease` | 0.2 | \\((0,1)\\) |
 | `ArmijoOptions` | `max_iterations` | 60 | 正整数 |
-| `StrongWolfeOptions` | `sufficient_decrease` | \(10^{-4}\) | \(0<c_1<c_2\) |
-| `StrongWolfeOptions` | `curvature` | 0.9 | \(c_1<c_2<1\) |
-| `StrongWolfeOptions` | `initial_step` / `maximum_step` | 1 / \(10^{20}\) | 正有限且初值不超过上限 |
+| `StrongWolfeOptions` | `sufficient_decrease` | \\(10^{-4}\\) | \\(0<c_1<c_2\\) |
+| `StrongWolfeOptions` | `curvature` | 0.9 | \\(c_1<c_2<1\\) |
+| `StrongWolfeOptions` | `initial_step` / `maximum_step` | 1 / \\(10^{20}\\) | 正有限且初值不超过上限 |
 | `StrongWolfeOptions` | `max_evaluations` | 80 | 正整数 |
-| `ScalarOptions` | `interval_tolerance` | \(10^{-8}+\sqrt{\varepsilon}\,\vert x\vert\) | 非负且不同时为零 |
+| `ScalarOptions` | `interval_tolerance` | \\(10^{-8}+\sqrt{\varepsilon}\,\vert x\vert\\) | 非负且不同时为零 |
 
 ## 软件接口
 

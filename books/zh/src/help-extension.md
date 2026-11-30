@@ -105,7 +105,7 @@ impl Bounds {
 
 约定：
 
-- 构造时要求下界与上界有限、逐坐标满足 \(l_i\le u_i\)、维度为正；
+- 构造时要求下界与上界有限、逐坐标满足 \\(l_i\le u_i\\)、维度为正；
 - `width(i) = u_i - l_i`，零宽坐标视为固定变量；
 - `from_unit`/`to_unit` 在单位盒与物理盒之间映射，零宽坐标映射到固定值；
 - `project` 把越界坐标截断到区间端点。
@@ -116,7 +116,7 @@ impl Bounds {
 | --- | --- |
 | `validate_slice(x, n, context)` | 检查切片长度与有限性 |
 | `solve_dense(a, b)` | 校验后求解方阵线性系统 |
-| `directional_difference(context, x, direction, step)` | 中心差分 \((f(x+sd)-f(x-sd))/(2s)\)，两次调用都计入上下文预算 |
+| `directional_difference(context, x, direction, step)` | 中心差分 \\((f(x+sd)-f(x-sd))/(2s)\\)，两次调用都计入上下文预算 |
 
 RNG 重导出：`utils::ChaCha8Rng`、`utils::Rng`、`utils::SeedableRng`。全局算法用 `ChaCha8Rng::seed_from_u64(seed)` 创建可复现流。
 

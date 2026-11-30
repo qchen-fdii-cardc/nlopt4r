@@ -61,18 +61,18 @@ Valid domains:
 
 | Quantity | Allowed range |
 | --- | --- |
-| `StrongWolfeOptions` | \(0<c_1<c_2<1\), `initial_step ≤ maximum_step` |
-| `NewtonCgOptions::cg_tolerance` | \((0,1)\) |
-| `SteihaugOptions::relative_tolerance` | \((0,1)\) |
-| `TrustRegionOptions::acceptance_threshold` | \([0,0.75)\) |
-| `TrustRegionCgOptions::acceptance_threshold` | \([0,0.25)\) |
-| `LmOptions::acceptance_ratio` | \([0,1)\) |
-| `DeOptions::weight` | \((0,2]\) |
-| `DeOptions::crossover` | \([0,1]\) |
-| `PsoOptions::inertia` | \([0,1)\) |
-| `PsoOptions::velocity_limit` | \((0,1]\) |
-| `derivative_free::Options::initial_step` | \((0,1]\) |
-| `Broyden { phi }` | \([0,1]\) |
+| `StrongWolfeOptions` | \\(0<c_1<c_2<1\\), `initial_step ≤ maximum_step` |
+| `NewtonCgOptions::cg_tolerance` | \\((0,1)\\) |
+| `SteihaugOptions::relative_tolerance` | \\((0,1)\\) |
+| `TrustRegionOptions::acceptance_threshold` | \\([0,0.75)\\) |
+| `TrustRegionCgOptions::acceptance_threshold` | \\([0,0.25)\\) |
+| `LmOptions::acceptance_ratio` | \\([0,1)\\) |
+| `DeOptions::weight` | \\((0,2]\\) |
+| `DeOptions::crossover` | \\([0,1]\\) |
+| `PsoOptions::inertia` | \\([0,1)\\) |
+| `PsoOptions::velocity_limit` | \\((0,1]\\) |
+| `derivative_free::Options::initial_step` | \\((0,1]\\) |
+| `Broyden { phi }` | \\([0,1]\\) |
 
 ## 20.4 Report types
 
@@ -90,10 +90,10 @@ Valid domains:
 
 | Solver family | `gradient_norm` |
 | --- | --- |
-| Unconstrained and trust region | \(\lVert\nabla f\rVert\) |
-| Bounded projected gradient | Gradient mapping \(\lVert x-P(x-g)\rVert\) |
-| Adaptive QR LM | \(\lVert D^{-1}J^\top r\rVert\) |
-| Constrained methods | Lagrangian stationarity norm \(\lVert\nabla_xL\rVert\) |
+| Unconstrained and trust region | \\(\lVert\nabla f\rVert\\) |
+| Bounded projected gradient | Gradient mapping \\(\lVert x-P(x-g)\rVert\\) |
+| Adaptive QR LM | \\(\lVert D^{-1}J^\top r\rVert\\) |
+| Constrained methods | Lagrangian stationarity norm \\(\lVert\nabla_xL\rVert\\) |
 | QP | KKT stationarity norm |
 | Scalar search | No gradient evaluation, NaN in error checkpoints |
 

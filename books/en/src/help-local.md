@@ -17,15 +17,15 @@ pub fn minimize<P: Evaluator + ?Sized>(
 
 | Variant | Direction/model | Memory |
 | --- | --- | --- |
-| `SteepestDescent` | \(d=-g\) | \(O(n)\) |
-| `NormalizedGradient` | \(d=-g/\lVert g\rVert\) | \(O(n)\) |
-| `FletcherReeves` | Conjugate gradient, restart every \(n+1\) steps | \(O(n)\) |
-| `DampedNewton` | Dense Newton system + Armijo | \(O(n^2)\) |
-| `ModifiedNewton` | Positive-definite shifted Hessian | \(O(n^2)\) |
-| `Bfgs` | Dense inverse BFGS | \(O(n^2)\) |
-| `Dfp` | Dense inverse DFP | \(O(n^2)\) |
-| `Sr1` | Symmetric rank-one inverse update | \(O(n^2)\) |
-| `Broyden { phi }` | Broyden convex family, 0 for DFP and 1 for BFGS | \(O(n^2)\) |
+| `SteepestDescent` | \\(d=-g\\) | \\(O(n)\\) |
+| `NormalizedGradient` | \\(d=-g/\lVert g\rVert\\) | \\(O(n)\\) |
+| `FletcherReeves` | Conjugate gradient, restart every \\(n+1\\) steps | \\(O(n)\\) |
+| `DampedNewton` | Dense Newton system + Armijo | \\(O(n^2)\\) |
+| `ModifiedNewton` | Positive-definite shifted Hessian | \\(O(n^2)\\) |
+| `Bfgs` | Dense inverse BFGS | \\(O(n^2)\\) |
+| `Dfp` | Dense inverse DFP | \\(O(n^2)\\) |
+| `Sr1` | Symmetric rank-one inverse update | \\(O(n^2)\\) |
+| `Broyden { phi }` | Broyden convex family, 0 for DFP and 1 for BFGS | \\(O(n^2)\\) |
 
 `Options` combines two settings:
 
@@ -66,7 +66,7 @@ pub fn armijo<P: Evaluator + ?Sized>(
 
 - one value/gradient request at the starting point, then value-only requests at trial points;
 - `Step` fields: `alpha` (accepted step), `value` (trial value), `evaluations` (trial count, with the starting call counted separately);
-- the direction satisfies \(g^\top d<0\); exhausted backtracking returns `Error::LineSearchFailed { evaluations, last_step }`.
+- the direction satisfies \\(g^\top d<0\\); exhausted backtracking returns `Error::LineSearchFailed { evaluations, last_step }`.
 
 `ArmijoOptions` defaults:
 
@@ -91,8 +91,8 @@ pub fn projected_gradient<P: Evaluator + ?Sized>(
 Properties:
 
 - the initial point projects into the box, and every callback point is feasible;
-- the direction is \(d=P(x-\alpha g)-x\), with backtracking along the feasible polyline;
-- `Solution::gradient_norm` is the gradient-mapping norm \(\lVert x-P(x-g)\rVert\), zero at active boundary points;
+- the direction is \\(d=P(x-\alpha g)-x\\), with backtracking along the feasible polyline;
+- `Solution::gradient_norm` is the gradient-mapping norm \\(\lVert x-P(x-g)\rVert\\), zero at active boundary points;
 - uses the gradient tolerance of `Options::stopping` and the Armijo parameters of `Options::line_search`.
 
 Computing the mapping norm separately:
@@ -131,9 +131,9 @@ pub fn lbfgs<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-- stores `history_size` correction pairs with \(O(m n)\) memory;
+- stores `history_size` correction pairs with \\(O(m n)\\) memory;
 - outer steps use the strong Wolfe conditions, and the accepted point's value/gradient is reused directly;
-- correction pairs with curvature below \(s^\top y>10^{-10}\lVert s\rVert\lVert y\rVert\) are skipped;
+- correction pairs with curvature below \\(s^\top y>10^{-10}\lVert s\rVert\lVert y\rVert\\) are skipped;
 - an anomalous direction resets the history and falls back to steepest descent.
 
 `LbfgsOptions` defaults:
@@ -185,7 +185,7 @@ pub fn newton_cg<P: HessianVector + ?Sized>(
 ```
 
 - the inner truncated CG caps iterations at `min(max_cg_iterations, n)`;
-- the inner termination condition is \(\lVert r\rVert\le\texttt{cg\_tolerance}\cdot\lVert g\rVert\);
+- the inner termination condition is \\(\lVert r\rVert\le\texttt{cg\_tolerance}\cdot\lVert g\rVert\\);
 - a direction of curvature at or below zero ends the inner loop, and the outer loop runs a strong Wolfe search along the resulting direction;
 - each Hessian-vector product counts in `evaluations.hessian`.
 
@@ -237,8 +237,8 @@ pub fn minimize<P: Evaluator + ?Sized>(
 ) -> Result<Solution, Error>
 ```
 
-- each step solves the quadratic subproblem \(\min g^\top d+\tfrac12 d^\top B d\), \(\lVert d\rVert\le\Delta\), globally via eigendecomposition;
-- the ratio \(\rho=\text{actual decrease}/\text{model decrease}\) above `acceptance_threshold` accepts the step;
+- each step solves the quadratic subproblem \\(\min g^\top d+\tfrac12 d^\top B d\\), \\(\lVert d\rVert\le\Delta\\), globally via eigendecomposition;
+- the ratio \\(\rho=\text{actual decrease}/\text{model decrease}\\) above `acceptance_threshold` accepts the step;
 - a subproblem solution on the radius boundary with ratio at least 0.75 doubles the radius, and a low ratio halves it.
 
 `TrustRegionOptions` defaults:
@@ -261,7 +261,7 @@ assert!((step.step.norm() - 1.0).abs() < 1e-8);
 Ok::<(), nlopt4r::Error>(())
 ```
 
-`TrustRegionStep` fields: `step` (displacement), `value` (model change \(g^\top d+\tfrac12d^\top Bd\)), `multiplier` (multiplier \(\lambda\ge0\) satisfying \((B+\lambda I)d=-g\)).
+`TrustRegionStep` fields: `step` (displacement), `value` (model change \\(g^\top d+\tfrac12d^\top Bd\\)), `multiplier` (multiplier \\(\lambda\ge0\\) satisfying \\((B+\lambda I)d=-g\\)).
 
 ## 16.7 Steihaug matrix-free trust region
 
@@ -322,7 +322,7 @@ pub fn minimize_scalar_with_options<F: Fn(f64) -> f64>(
 ```
 
 - `ScalarMethod::GoldenSection` and `ScalarMethod::Parabolic` (Brent-protected interpolation);
-- interval defaults: absolute \(10^{-8}\), relative \(\sqrt{\varepsilon_{\text{mach}}}\);
+- interval defaults: absolute \\(10^{-8}\\), relative \\(\sqrt{\varepsilon_{\text{mach}}}\\);
 - `ScalarSolution` fields: `x`, `value`, `bracket`, `iterations`, `status`, `termination_reason`, `evaluations`.
 
 ```rust
