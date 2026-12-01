@@ -24,7 +24,7 @@ Both directions satisfy the descent condition \\(g_k^\top d_k<0\\). Armijo backt
 
 ![Steepest-descent path on a quadratic](images/steepest-descent-zigzag.svg)
 
-Figure 3-1 Exact line-search steepest descent on f(x)=½(x₁²+10x₂²): consecutive search directions satisfy gₖ₊₁ᵀgₖ=0, and the polyline alternates near the two coordinate axes; the dashed line is the Newton step from x₀, which reaches x* in one step on a quadratic. Table 3.1 in section 3.1 of the textbook records iteration counts for the same quadratic from several starting points.
+Figure 3-1 Exact line-search steepest descent on \\(f(x)=\tfrac12(x\_1^2+10x\_2^2)\\): consecutive search directions satisfy \\(g\_{k+1}^\top g\_k=0\\), and the polyline alternates near the two coordinate axes; the dashed line is the Newton step from \\(x\_0\\), which reaches \\(x^*\\) in one step on a quadratic. Table 3.1 in section 3.1 of the textbook records iteration counts for the same quadratic from several starting points.
 
 ## 3.2 Fletcher–Reeves conjugate gradients
 

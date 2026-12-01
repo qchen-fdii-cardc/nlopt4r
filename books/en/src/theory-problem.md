@@ -78,7 +78,7 @@ $$
 nlopt4r reports three diagnostics separately:
 
 - Lagrangian stationarity \\(\|\nabla_x L\|_2\\) in `ConstrainedSolution::solution.gradient_norm`;
-- feasibility violation \\(\max\bigl(\|h\|_\infty,\ \|(-g)_+\|_\infty\bigr)\\) in `constraint_violation`;
+- feasibility violation \\(\max\bigl(\lVert h\rVert\_\\infty,\ \lVert(-g)\_+\rVert\_\infty\bigr)\\) in `constraint_violation`;
 - complementarity \\(\bigl(\sum_i \min(g_i,\lambda_i)^2\bigr)^{1/2}\\) in `complementarity`.
 
 Convergence requires all three within tolerance: stationarity uses `gradient_tolerance`; feasibility and complementarity use `ConstrainedOptions::feasibility_tolerance` with default \\(10^{-6}\\).

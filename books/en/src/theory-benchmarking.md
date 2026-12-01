@@ -106,7 +106,7 @@ Five of the 20-dimensional Rosenbrock Rust runs report explicit errors from stro
 
 The shift/rotate pairing experiment (instance seed 42, dimension 2, budget 4000, 2160 records) shows: the external pattern search on shifted sphere, coupled QP and Rastrigin moves from a single hit to 96, 85–93 calls or a miss; Rastrigin's DE/PSO hit counts vary with orientation; sphere keeps its results under rotation. These records describe one instance seed's observations.
 
-The noise pairing experiment (instance seed 42, noise seed 17, 2520 records) shows: at σ=\\(10^{-6}\\), visit hits and recommendation hits stay close; at σ=0.01, Gaussian gives 118 visit hits and 0 recommendation hits over 360 runs, Uniform gives 208 visit hits and 5 recommendation hits, and Laplace gives 80 visit hits and 0 recommendation hits.
+The noise pairing experiment (instance seed 42, noise seed 17, 2520 records) shows: at \\(\sigma=10^{-6}\\), visit hits and recommendation hits stay close; at \\(\sigma=0.01\\), Gaussian gives 118 visit hits and 0 recommendation hits over 360 runs, Uniform gives 208 visit hits and 5 recommendation hits, and Laplace gives 80 visit hits and 0 recommendation hits.
 
 ## 13.6 Coverage and validation
 

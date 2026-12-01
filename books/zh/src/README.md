@@ -45,11 +45,11 @@ nlopt4r = "1.0.1"
 
 全书使用统一的数学记号：
 
-- `x ∈ R^n` 为决策变量，`f(x)` 为目标函数，`g = ∇f(x)` 为梯度，`H = ∇²f(x)` 为 Hessian。
-- 标准约束形式为 `h(x) = 0`（等式）与 `g(x) ≥ 0`（不等式），每个约束对应 Jacobian 的一行。
-- 拉格朗日函数为 `L(x, μ, λ) = f(x) − μᵀh(x) − λᵀg(x)`，其中 `λ ≥ 0`。
-- 最小二乘的目标为 `f(x) = ‖r(x)‖² / 2`，梯度为 `g = Jᵀr`，Jacobian `J` 的形状为“残差数 × 变量数”。
-- 二次规划的目标为 `xᵀHx/2 + cᵀx`，等式 `Ae x = be`，不等式 `Ai x ≥ bi`。
+- \\(x\in\mathbb{R}^n\\) 为决策变量，\\(f(x)\\) 为目标函数，\\(g=\nabla f(x)\\) 为梯度，\\(H=\nabla^2 f(x)\\) 为 Hessian。
+- 标准约束形式为 \\(h(x)=0\\)（等式）与 \\(g(x)\ge0\\)（不等式），每个约束对应 Jacobian 的一行。
+- 拉格朗日函数为 \\(L(x,\mu,\lambda)=f(x)-\mu^\top h(x)-\lambda^\top g(x)\\)，其中 \\(\lambda\ge0\\)。
+- 最小二乘的目标为 \\(f(x)=\lVert r(x)\rVert^2/2\\)，梯度为 \\(g=J^\top r\\)，Jacobian \\(J\\) 的形状为“残差数 × 变量数”。
+- 二次规划的目标为 \\(x^\top Hx/2+c^\top x\\)，等式 \\(A\_e x=b\_e\\)，不等式 \\(A\_i x\ge b\_i\\)。
 - 评价计数 `EvaluationCounts` 分类记录目标、梯度、Hessian、约束、残差、Jacobian 与子问题模型的调用次数。
 
 ## 站点与语言切换

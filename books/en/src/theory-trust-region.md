@@ -32,7 +32,7 @@ When \\(H_k\\) is indefinite and \\(g_k\\) is orthogonal to the minimal-eigenval
 
 ![Geometry of the trust-region subproblem](images/trust-region-geometry.svg)
 
-Figure 5-1 Subproblem with g=(3,2.4), H=diag(1,4), Δ=1.5: the unconstrained minimizer of q (hollow dot) lies outside the circle, the solution d* lies on the boundary with multiplier λ≈1.106, the thin lines are q contours, and the dashed line is the boundary tangent. Sections 6.1 and 6.3 of the textbook discuss interior solutions, boundary solutions and the multiplier of the same subproblem.
+Figure 5-1 Subproblem with \\(g=(3,2.4)\\), \\(H=\operatorname{diag}(1,4)\\), \\(\Delta=1.5\\): the unconstrained minimizer of \\(q\\) (hollow dot) lies outside the circle, the solution \\(d^*\\) lies on the boundary with multiplier \\(\lambda\approx1.106\\), the thin lines are \\(q\\) contours, and the dashed line is the boundary tangent. Sections 6.1 and 6.3 of the textbook discuss interior solutions, boundary solutions and the multiplier of the same subproblem.
 
 ## 5.2 Dense spectral solver
 

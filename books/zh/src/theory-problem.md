@@ -78,7 +78,7 @@ $$
 nlopt4r 把三类诊断量分别报告：
 
 - 拉格朗日驻点范数 \\(\|\nabla_x L\|_2\\)，存入 `ConstrainedSolution::solution.gradient_norm`；
-- 可行性偏差 \\(\max\bigl(\|h\|_\infty,\ \|(-g)_+\|_\infty\bigr)\\)，存入 `constraint_violation`；
+- 可行性偏差 \\(\max\bigl(\lVert h\rVert\_\infty,\ \lVert(-g)\_+\rVert\_\infty\bigr)\\)，存入 `constraint_violation`；
 - 互补性 \\(\bigl(\sum_i \min(g_i,\lambda_i)^2\bigr)^{1/2}\\)，存入 `complementarity`。
 
 收敛要求三类量同时满足容差：驻点范数使用 `gradient_tolerance`，可行性与互补性使用 `ConstrainedOptions::feasibility_tolerance`（默认 \\(10^{-6}\\)）。

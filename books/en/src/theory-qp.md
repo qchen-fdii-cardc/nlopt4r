@@ -55,7 +55,7 @@ Equality multipliers and inequality multipliers are reported separately; inequal
 
 ![Active-set iteration geometry](images/qp-active-set.svg)
 
-Figure 10-1 Feasible set x₁≥0, x₂≥0, x₁+x₂≤3 with objective ½‖x−(3.4,1.2)‖²: the step from x⁰ meets the blocking constraint x₁+x₂=3 at the blocking point, which joins the active set, and the iterate then moves along the constraint to x*=(3,0.8); thin lines are objective contours. Section 11.2 of the textbook gives the step formula and algorithm of the active-set method.
+Figure 10-1 Feasible set \\(x\_1\ge0\\), \\(x\_2\ge0\\), \\(x\_1+x\_2\le3\\) with objective \\(\tfrac12\lVert x-(3.4,1.2)\rVert^2\\): the step from \\(x^0\\) meets the blocking constraint \\(x\_1+x\_2=3\\) at the blocking point, which joins the active set, and the iterate then moves along the constraint to \\(x^*=(3,0.8)\\); thin lines are objective contours. Section 11.2 of the textbook gives the step formula and algorithm of the active-set method.
 
 ## 10.3 Phase I
 

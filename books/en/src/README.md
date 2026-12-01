@@ -45,11 +45,11 @@ Chapters 16–19 contain the complete entry-point list, parameters and examples.
 
 The book uses one notation set:
 
-- `x ∈ R^n` is the decision variable, `f(x)` the objective, `g = ∇f(x)` the gradient and `H = ∇²f(x)` the Hessian.
-- The standard constraint form is `h(x) = 0` (equalities) and `g(x) ≥ 0` (inequalities); each constraint occupies one Jacobian row.
-- The Lagrangian is `L(x, μ, λ) = f(x) − μᵀh(x) − λᵀg(x)` with `λ ≥ 0`.
-- Least squares minimizes `f(x) = ‖r(x)‖² / 2`, with gradient `g = Jᵀr` and Jacobian `J` of shape "residuals × variables".
-- Quadratic programming minimizes `xᵀHx/2 + cᵀx` subject to `Ae x = be` and `Ai x ≥ bi`.
+- \\(x\in\mathbb{R}^n\\) is the decision variable, \\(f(x)\\) the objective, \\(g=\nabla f(x)\\) the gradient and \\(H=\nabla^2 f(x)\\) the Hessian.
+- The standard constraint form is \\(h(x)=0\\) (equalities) and \\(g(x)\ge0\\) (inequalities); each constraint occupies one Jacobian row.
+- The Lagrangian is \\(L(x,\mu,\lambda)=f(x)-\mu^\top h(x)-\lambda^\top g(x)\\) with \\(\lambda\ge0\\).
+- Least squares minimizes \\(f(x)=\lVert r(x)\rVert^2/2\\), with gradient \\(g=J^\top r\\) and Jacobian \\(J\\) of shape "residuals × variables".
+- Quadratic programming minimizes \\(x^\top Hx/2+c^\top x\\) subject to \\(A\_e x=b\_e\\) and \\(A\_i x\ge b\_i\\).
 - `EvaluationCounts` records objective, gradient, Hessian, constraint, residual, Jacobian and subproblem-model calls in separate fields.
 
 ## Site and language switching

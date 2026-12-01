@@ -62,7 +62,7 @@ $$
 $$
 </div>
 
-with penalty parameter \\(\pi\ge\max(\|\mu\|_\infty,\|\lambda\|_\infty)+1\\); each iteration sets it to the larger of its current value and the current multiplier bound plus one.
+with penalty parameter \\(\pi\ge\max(\lVert\mu\rVert\_\infty,\lVert\lambda\rVert\_\infty)+1\\); each iteration sets it to the larger of its current value and the current multiplier bound plus one.
 
 ## 11.2 Feasibility restoration
 
@@ -124,7 +124,7 @@ $$
 
 ![Quadratic-penalty minimizer path](images/penalty-path.svg)
 
-Figure 11-1 Quadratic-penalty minimizer path for the equality constraint x₁²+x₂²=1 and objective (x₁−2)²+(x₂−1)²: with ρ=0.25, 0.5, 1, 4, 16, x(ρ) approaches x*=(0.894,0.447) along the feasible curve; with no multiplier update the augmented objective reduces to this penalty. Sections 9.1 and 9.3 of the textbook derive the exterior penalty and multiplier methods, and section 9.4 lists the multphr.m program.
+Figure 11-1 Quadratic-penalty minimizer path for the equality constraint \\(x\_1^2+x\_2^2=1\\) and objective \\((x\_1-2)^2+(x\_2-1)^2\\): with \\(\rho=0.25,0.5,1,4,16\\), \\(x(\rho)\\) approaches \\(x^*=(0.894,0.447)\\) along the feasible curve; with no multiplier update the augmented objective reduces to this penalty. Sections 9.1 and 9.3 of the textbook derive the exterior penalty and multiplier methods, and section 9.4 lists the multphr.m program.
 
 The outer flow:
 

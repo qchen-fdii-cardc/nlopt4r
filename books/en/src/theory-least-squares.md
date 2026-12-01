@@ -30,7 +30,7 @@ $$
 
 ![Gauss–Newton and damped LM steps](images/least-squares-gn-lm.svg)
 
-Figure 7-1 Three directions from x₀=(2,1) on f(x)=½(x₁²+4x₂²): the GN step reaches the unconstrained minimizer directly, while the LM steps for μ=0.5 and μ=2 shorten and rotate toward the negative gradient. Section 7.2 of the textbook tunes step length and direction with the damping parameter, and section 7.3 lists the lmm.m program.
+Figure 7-1 Three directions from \\(x\_0=(2,1)\\) on \\(f(x)=\tfrac12(x\_1^2+4x\_2^2)\\): the GN step reaches the unconstrained minimizer directly, while the LM steps for \\(\mu=0.5\\) and \\(\mu=2\\) shorten and rotate toward the negative gradient. Section 7.2 of the textbook tunes step length and direction with the damping parameter, and section 7.3 lists the lmm.m program.
 
 The legacy implementation takes
 
