@@ -132,12 +132,11 @@ pub fn equality_constrained(
 docs.rs API：[`minimize`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/fn.minimize.html)、[`equality_constrained`](https://docs.rs/nlopt4r/1.0.1/nlopt4r/quadratic/fn.equality_constrained.html)。
 
 - `minimize`：活动集迭代；初始点可行时直接进入主循环，不可行时先运行第一阶段
-<div class="math">
+    <div class="math">
 $$
-  \min t\quad\text{s.t.}\quad A_e x=b_e,\ A_i x+t\mathbf 1\ge b_i,\ t\ge0,
+\min t\quad\text{s.t.}\quad A_e x=b_e,\ A_i x+t\mathbf 1\ge b_i,\ t\ge0,
 $$
-</div>
-  起点 \\(t=\text{违度量}(x_0)+1\\)；
+    </div>起点 \\(t=\text{违度量}(x_0)+1\\)；
 - 两个阶段各自获得 `max_iterations` 许可，共享严格的 `max_evaluations`；
 - `equality_constrained` 直接求解 KKT 系统，包含相容的秩亏情形；LU 失败时切换到 SVD 最小范数解。
 
